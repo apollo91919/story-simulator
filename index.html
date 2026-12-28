@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>跑團推進器</title>
+<meta name="description" content="在手機上讀寫跑團 SQLite 資料庫、組裝 Prompt、匯入回合 JSON">
+<meta name="theme-color" content="#131938">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="跑團推進器">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<!-- Tailwind CSS 官方瀏覽器版（固定版本，避免日後改版跑掉） -->
+<script async src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.17/dist/index.global.js"></script>
+<style>
+/* 元件樣式放在 components 層：Tailwind 工具類別可以覆蓋；就算 Tailwind CDN 載入失敗，畫面仍可使用
+   視覺主題：泥金手抄本。群青底、金箔線、銀月色文字；視窗外框為九宮格 SVG */
+@layer theme, base, components, utilities;
+@layer components {
+  :root{
+    --bg:#131938; --card:#1b2349; --card2:#252f5c; --well:#0f142d; --line:#46538a; --gold-line:#8f7a48;
+    --ink:#ece6d6; --dim:#afb8d8; --accent:#e5c578; --accent-ink:#231a05; --moon:#8fd0bd;
+    --warn:#f2a873; --warn-bg:#3a2738; --bad:#f5a3a6; --bad-bg:#43203c;
+    --f-ui:system-ui,sans-serif; --f-story:serif; --f-disp:serif; --w-disp:400; --fs-story:18px; --hh:4rem;
+    --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M10 1H38A9 9 0 0 0 47 10V38A9 9 0 0 0 38 47H10A9 9 0 0 0 1 38V10A9 9 0 0 0 10 1Z' fill='%231b2349' stroke='%23c4a55f' stroke-width='1'/%3E%3Cpath d='M12.5 4.5H35.5A8 8 0 0 0 43.5 12.5V35.5A8 8 0 0 0 35.5 43.5H12.5A8 8 0 0 0 4.5 35.5V12.5A8 8 0 0 0 12.5 4.5Z' fill='none' stroke='%2356609a' stroke-width='.75'/%3E%3Cpath d='M4 1l3 3-3 3-3-3zM4 41l3 3-3 3-3-3zM44 1l3 3-3 3-3-3zM44 41l3 3-3 3-3-3z' fill='%23e5c578'/%3E%3C/svg%3E"); --plate:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 0.5H19L23.5 5V19L19 23.5H5L0.5 19V5Z' fill='%23222b57' stroke='%2356639f'/%3E%3C/svg%3E"); --plate-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 0.5H19L23.5 5V19L19 23.5H5L0.5 19V5Z' fill='%23e5c578' stroke='%23f6e3ad'/%3E%3Cpath d='M7.5 3.0H16.5L21.0 7.5V16.5L16.5 21.0H7.5L3.0 16.5V7.5Z' fill='none' stroke='%23a4854a' stroke-width='.6'/%3E%3C/svg%3E"); --plate-warn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 0.5H19L23.5 5V19L19 23.5H5L0.5 19V5Z' fill='%23f2a873' stroke='%23fbd2b4'/%3E%3Cpath d='M7.5 3.0H16.5L21.0 7.5V16.5L16.5 21.0H7.5L3.0 16.5V7.5Z' fill='none' stroke='%23b4704a' stroke-width='.6'/%3E%3C/svg%3E");
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hh)}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-size:1rem;font-family:var(--f-ui);overflow-wrap:anywhere}
+  h1,h2,h3,p{margin:0}
+  button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  summary::marker{color:var(--accent)}
+  header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--gold-line);
+    padding:calc(env(safe-area-inset-top) + .55rem) 1rem .6rem}
+  header.top::after{content:"";position:absolute;left:50%;bottom:-.3rem;width:.5rem;height:.5rem;background:var(--accent);
+    box-shadow:0 0 0 .2rem var(--bg);transform:translateX(-50%) rotate(45deg)}
+  /* 頁首字級設上限，介面放大時不會吃掉半個畫面 */
+  header.top .h{font-size:min(1.3rem,24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .dim{font-size:min(.875rem,15px);line-height:1.4}
+  header.top .tag{font-size:min(.8rem,14px)}
+  header.top .btn{font-size:min(.9rem,16px);padding-inline:.6rem;min-height:44px}
+  .wrap{max-width:44rem;margin:0 auto}
+  main{padding:1.1rem 1rem calc(env(safe-area-inset-bottom) + 6.5rem)}
+  nav.tabs{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--well);border-top:1px solid var(--gold-line);
+    padding-bottom:env(safe-area-inset-bottom)}
+  nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+  nav.tabs button{position:relative;background:none;border:0;min-height:3.7rem;padding:.45rem 0 .35rem;color:var(--dim);font-size:.8rem;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem}
+  nav.tabs button[aria-current=page]{color:var(--accent);font-weight:600}
+  nav.tabs button[aria-current=page]::before{content:"";position:absolute;top:-.3rem;left:50%;width:.5rem;height:.5rem;
+    background:var(--accent);transform:translateX(-50%) rotate(45deg)}
+  nav.tabs svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  /* 主要視窗：凹角金框 */
+  .card{border:1px solid transparent;border-image:var(--frame) 16 fill/16px stretch;background:none;padding:1.15rem 1.1rem;margin-bottom:1.1rem}
+  /* 可點的清單：素面切角 */
+  button.card{display:block;width:100%;text-align:left;border-image:var(--plate) 8 fill/8px stretch;padding:.9rem 1rem;margin-bottom:.75rem}
+  button.card:active,.btn:active,.opt:active{filter:brightness(1.18)}
+  .h{font-family:var(--f-disp);font-size:1.3rem;font-weight:var(--w-disp);line-height:1.4}
+  .dim{color:var(--dim);font-size:.875rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.95rem;padding:.5rem 1rem;
+    border:1px solid transparent;border-image:var(--plate) 8 fill/8px stretch;background:none;color:var(--ink);font-weight:600;text-align:center}
+  .btn.pri{border-image-source:var(--plate-gold);color:var(--accent-ink)}
+  .btn.warn{border-image-source:var(--plate-warn);color:#2b1406}
+  .btn.full{width:100%}
+  .btn.sm{min-height:2.75rem;padding:.3rem .8rem;font-size:.9rem;font-weight:500;white-space:nowrap}
+  .opt{display:block;width:100%;text-align:left;background:var(--card2);border:0;border-left:3px solid var(--gold-line);
+    padding:.7rem .85rem;min-height:2.75rem;font-size:.95rem;line-height:1.5}
+  label.f{display:block;margin-bottom:.85rem}
+  label.f>span,.lab{display:block;font-size:.875rem;color:var(--dim);margin-bottom:.25rem}
+  input,select,textarea{width:100%;font:inherit;font-size:max(16px,1rem);color:var(--ink);background:var(--well);border:1px solid var(--line);
+    border-radius:2px;padding:.6rem .7rem;min-height:2.75rem}
+  textarea{line-height:1.6;resize:vertical}
+  textarea[data-k=Content],textarea.prose-in{font-family:var(--f-story);font-size:max(16px,var(--fs-story));line-height:1.85}
+  input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent)}
+  label.check{display:flex;align-items:center;gap:.7rem;min-height:2.75rem;cursor:pointer}
+  label.check input{width:1.35rem;height:1.35rem;min-height:0;flex:none;accent-color:var(--accent)}
+  input::placeholder,textarea::placeholder{color:#8590b8}
+  pre.prompt{white-space:pre-wrap;margin:0;font:inherit;font-size:.875rem;line-height:1.65;background:var(--well);
+    border:1px solid var(--line);border-radius:2px;padding:.8rem;max-height:22rem;overflow:auto}
+  .tag{display:inline-block;font-size:.8rem;line-height:1.5;padding:.05rem .5rem;border-radius:2px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+  .tag.on{color:var(--moon);border-color:#4a7d7c}
+  .tag.off{color:var(--warn);border-color:#8a5f4f}
+  .tag.bad{color:var(--bad);border-color:#8d4c5b}
+  .tag.gold{color:var(--accent);border-color:var(--gold-line)}
+  .note{border-radius:2px;padding:.75rem .9rem;font-size:.925rem;background:var(--card2);margin-bottom:.75rem}
+  .note.w{background:var(--warn-bg);box-shadow:inset 0 0 0 1px #8a5f4f}
+  .note.b{background:var(--bad-bg);box-shadow:inset 0 0 0 1px #8d4c5b}
+  .note ul,.plain{margin:.3rem 0 0;padding-left:1.15rem;list-style:"◆ "}
+  .note li,.plain li{margin:.25rem 0}
+  .note li::marker,.plain li::marker{color:var(--accent);font-size:.7em}
+  .story{font-family:var(--f-story);font-size:var(--fs-story);line-height:1.95;white-space:pre-wrap}
+  .story.lead::first-letter{font-family:var(--f-disp);font-size:2.1em;line-height:1;color:var(--accent);padding-right:.06em}
+  .clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .bar{height:.6rem;background:var(--well);clip-path:polygon(.3rem 0,calc(100% - .3rem) 0,100% 50%,calc(100% - .3rem) 100%,.3rem 100%,0 50%)}
+  .bar i{display:block;height:100%;background:var(--c,var(--accent))}
+  .attr{background:var(--well);padding:.6rem .8rem;border-bottom:2px solid var(--c)}
+  .attr b{font-family:var(--f-disp);font-weight:var(--w-disp);font-size:2rem;line-height:1.2}
+  .attr .tier{color:var(--c);font-size:.9rem;white-space:nowrap}
+  details.fold{border-top:1px solid var(--line)}
+  details.fold>summary{cursor:pointer;padding:.8rem 0;font-weight:600;min-height:2.75rem}
+  /* 章節：收合的書冊；段落沿著一條時間線排列 */
+  .tome{border-top:1px solid var(--gold-line)}
+  .tome:last-of-type{border-bottom:1px solid var(--gold-line)}
+  .tome>summary{position:sticky;top:var(--hh);z-index:5;cursor:pointer;list-style:none;display:flex;align-items:center;gap:.8rem;
+    background:var(--bg);padding:.95rem .1rem;min-height:3.5rem}
+  .tome>summary::-webkit-details-marker{display:none}
+  .tome>summary::before{content:"";flex:none;width:.7rem;height:.7rem;border:1.5px solid var(--accent);transform:rotate(45deg);transition:background .2s}
+  .tome[open]>summary::before{background:var(--accent)}
+  .tome[open]>summary{border-bottom:1px solid var(--line)}
+  .thread{list-style:none;margin:0 0 1rem .4rem;padding:.4rem 0 0;border-left:1px solid var(--gold-line)}
+  .thread li{position:relative;padding-left:1.1rem}
+  .thread li::before{content:"";position:absolute;left:-.22rem;top:1.35rem;width:.4rem;height:.4rem;background:var(--accent);transform:rotate(45deg)}
+  .seg{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2a3462;padding:.8rem 0;scroll-margin:calc(var(--hh) + 5rem) 0 6rem}
+  .seg:focus:not(:focus-visible){outline:0}
+  button.seg:active{background:var(--card)}
+  li:last-child>.seg{border-bottom:0}
+  .ava{width:3rem;height:3.6rem;flex:none;border-radius:1.5rem 1.5rem 2px 2px;background:var(--well);border:1px solid var(--gold-line);
+    display:grid;place-items:center;font-family:var(--f-disp);font-size:1.4rem;color:var(--accent);overflow:hidden}
+  .ava img{width:100%;height:100%;object-fit:cover}
+  .row{display:flex;gap:.6rem;align-items:center}
+  .row>.grow{flex:1;min-width:0}
+  .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .75rem}
+  .stack>*+*{margin-top:.7rem}
+  .sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+  .sheet .shead{display:flex;align-items:center;gap:.6rem;border-bottom:1px solid var(--gold-line);
+    padding:calc(env(safe-area-inset-top) + .5rem) .75rem .5rem}
+  .sheet .sbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:1.1rem 1.1rem calc(env(safe-area-inset-bottom) + 2rem)}
+  .sheet .sfoot{border-top:1px solid var(--gold-line);padding:.6rem 1rem calc(env(safe-area-inset-bottom) + .6rem);background:var(--well)}
+  /* 地圖：目前地點在圓心，下層地點沿環排列；可在框內拖曳 */
+  .chart{overflow:auto;max-height:64dvh;background:var(--well);border:1px solid var(--gold-line);overscroll-behavior:contain;margin-bottom:1rem}
+  .chart>div{position:relative;margin:0 auto;animation:chartin .28s ease-out}
+  .chart svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold-line)}
+  @keyframes chartin{from{opacity:0;transform:scale(.86)}}
+  .place{position:absolute;width:5.4rem;transform:translate(-50%,-1.375rem);background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:.1rem;font-size:.8rem;line-height:1.3;text-align:center}
+  .place .pt{position:relative;width:2.75rem;height:2.75rem;display:grid;place-items:center}
+  .place .pt::before{content:"";width:.95rem;height:.95rem;transform:rotate(45deg);border:1.5px solid var(--accent);background:var(--well)}
+  .place.been .pt::before{background:var(--accent)}
+  .place .pt i{position:absolute;width:.32rem;height:.32rem;border-radius:50%;background:var(--dim)}
+  .place.here .pt{border:1.5px solid var(--moon);border-radius:50%}
+  .place.here .nm{color:var(--moon);font-weight:600}
+  .place .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;background:var(--well);padding:0 .15rem}
+  .center{position:absolute;transform:translate(-50%,-50%);width:4.9rem;height:4.9rem;border-radius:50%;border:1.5px solid var(--accent);background:var(--card2);display:grid;place-items:center;text-align:center;
+    font-family:var(--f-disp);font-size:.95rem;line-height:1.25;padding:.3rem;overflow:hidden}
+  .center.here{border-color:var(--moon);box-shadow:0 0 0 .2rem var(--well),0 0 0 .3rem var(--moon)}
+  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:0 .15rem;margin-bottom:.5rem}
+  .crumb button{background:none;border:0;color:var(--accent);min-height:2.75rem;padding:0 .35rem;text-decoration:underline;text-underline-offset:.2em}
+  .crumb b{padding:0 .35rem}
+  .tree{margin:0;padding:0 0 0 1rem;list-style:none;border-left:1px solid var(--line)}
+  .tree.top{padding-left:0;border:0}
+  .tree summary{display:flex;align-items:center;gap:.4rem;cursor:pointer;list-style:none}
+  .tree summary::-webkit-details-marker{display:none}
+  .tree summary::before{content:"＋";color:var(--accent);width:1.75rem;line-height:2.75rem;text-align:center;flex:none}
+  .tree details[open]>summary::before{content:"－"}
+  .tree .leaf{padding-left:2.15rem}
+  .link{background:none;border:0;text-align:left;min-height:2.75rem;padding:0 .2rem}
+  /* JSON 調整畫面 */
+  .jgrp{border:0;border-left:2px solid var(--line);margin:0 0 .85rem;padding:0 0 0 .8rem;min-width:0}
+  .jgrp>legend{padding:0;color:var(--dim);font-size:.875rem;margin-bottom:.35rem}
+  textarea[data-p]{field-sizing:content;max-height:70vh}
+  /* 文字設定：貼在畫面下緣，不蓋暗背景，調整時可以直接看到效果 */
+  dialog.panel{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:44rem;max-height:56dvh;overflow:auto;color:var(--ink);background:var(--card);
+    border:0;border-top:2px solid var(--accent);padding:1rem 1.1rem calc(env(safe-area-inset-bottom) + 1rem)}
+  dialog.panel::backdrop{background:none}
+  .toast{position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5.2rem);z-index:60;max-width:32rem;margin:0 auto;
+    background:var(--ink);color:#1a1f3c;border-radius:2px;padding:.7rem 1rem;font-weight:600;text-align:center}
+  .toast.b{background:#f7bcbb;color:#3a0f1c}
+  /* 魔法陣：歡迎頁靜止；寫入成功時刻印一次 */
+  .circle{display:block;fill:none;stroke:var(--accent);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+  .hero-circle{width:min(15rem,62vw);margin:.75rem auto 1.25rem}
+  .seal{position:fixed;inset:0;z-index:55;display:grid;place-items:center;pointer-events:none;background:#131938cc;animation:sealbg 1.7s ease-out both}
+  .seal>div{position:relative;width:min(19rem,78vw)}
+  .seal p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--f-disp);font-size:min(1.4rem,24px);line-height:1.35;animation:sealtx .5s .35s ease-out both}
+  .seal .ring{transform-origin:100px 100px;animation:sealin 1s cubic-bezier(.2,.8,.2,1) both}
+  .seal .ring.r2{animation-name:sealin2}
+  @keyframes sealin{from{transform:rotate(-70deg) scale(1.35);opacity:0}}
+  @keyframes sealin2{from{transform:rotate(60deg) scale(.6);opacity:0}}
+  @keyframes sealtx{from{opacity:0}}
+  @keyframes sealbg{0%{opacity:0}12%,72%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.seal,.seal *,.chart>div{animation:none!important}}
+  [hidden]{display:none!important}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row">
+  <div class="grow">
+    <h1 class="h" id="hdTitle">跑團推進器</h1>
+    <div class="dim" id="hdSub">尚未載入資料庫</div>
+  </div>
+  <span class="tag" id="hdState" role="status">未載入</span>
+  <button class="btn sm" data-act="display">文字</button>
+</div></header>
+
+<main><div class="wrap" id="view"></div></main>
+
+<nav class="tabs" aria-label="主要分頁"><div class="wrap" id="tabs"></div></nav>
+<div id="sheetHost"></div>
+<dialog class="panel" id="panel" aria-labelledby="panelT"></dialog>
+<div id="toastHost" aria-live="polite"></div>
+<input type="file" id="filePick" hidden>
+
+<script>
+'use strict';
+/* ════════════════════════════════════════════════════════════════
+   0. 常數與小工具
+   ════════════════════════════════════════════════════════════════ */
+const SQLJS_CDN = ['https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/', 'https://unpkg.com/sql.js@1.10.3/dist/'];
+
+// 已知枚舉值，大小寫原樣保留。下拉選單 = 這份清單 ∪ 資料庫內已出現的值
+const ENUM = {
+  CharacterType: ['Player'],
+  ItemType: ['equipment', 'Weapon', 'Misc', 'Accessory'],
+  SkillType: ['被動技能'],
+  QuestStatus: ['進行中'],
+  GlossaryType: ['概念'],
+  OffscreenMode: ['depart'],
+  OffscreenActionType: ['stay'],
+  OffscreenStatus: ['offscreen', 'present'],
+  LogType: ['time_change', 'location_discovered', 'npc_discovered', 'glossary_discovered', 'intelligence_acquired',
+    'npc_memory_added', 'npc_update', 'scene_end', 'npc_offscreen_state', 'npc_offscreen_plan', 'quest_created',
+    'quest_history_added', 'offscreen_rejected', 'item_gained', 'bestiary_recorded'],
+};
+const OFF_DEFAULT = { Enabled: true, CompanionsTrackedByDefault: true, MissThreshold: 2, HistoryCount: 3,
+  MaxSchedulePerSegment: 3, MaxActionMinutes: 1440, ReturnSummarySegmentsApi: 3 };
+const TIER_DEFAULT = [['普通人', 0, 17], ['熟練者', 18, 25], ['專業級', 26, 35], ['菁英級', 36, 55], ['史詩級', 56, 63],
+  ['傳說級', 64, 70], ['神話級', 71, 80], ['神聖級', 81, 90], ['神祇級', 91, 100], ['至高級', 101, 110]];
+// 時段名稱：spec = 需求文件；desktop = 由電腦版匯出的故事文本歸納；預設 auto = 看資料庫裡實際用哪一套
+const TOD = {
+  spec: h => h < 5 ? '深夜' : h < 12 ? '上午' : h < 14 ? '中午' : h < 18 ? '下午' : '晚上',
+  desktop: h => h < 5 ? '深夜' : h < 7 ? '清晨' : h < 12 ? '上午' : h < 13 ? '中午' : h < 18 ? '下午' : h < 19 ? '傍晚' : '夜晚',
+};
+const TOD_ALL = ['清晨', '上午', '中午', '下午', '傍晚', '晚上', '夜晚', '深夜'];
+
+const S = { SQL: null, db: null, name: '', pid: null, tab: 'go', wal: false, exported: true, savedAt: null, saveErr: false,
+  undo: null, skip: new Set(), turn: null, jsErr: '', loc: null, locView: 'map', locQ: '', mapFrom: 'tool', segChap: '', open: new Set(), lastRead: null, npcQ: '', npcF: 'all', preview: null, pending: null, imgDead: false };
+const DISP_DEFAULT = { fDisp: 'classic', fUi: 'sys', fStory: 'serif', sUi: 16, sStory: 18 };
+const SET = Object.assign({ tod: 'auto', tz: 'utc', view: 'sum', ...DISP_DEFAULT }, lsGet('trpg.settings', {}));
+if (!(SET.v >= 3)) Object.assign(SET, { v: 3, tod: 'auto' }); // 舊版設定升級
+let draft = lsGet('trpg.draft', { action: '', json: '' });
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const p2 = n => String(n).padStart(2, '0');
+function lsGet(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* 無痕模式等情況 */ } }
+function jp(s, d = null) { // 寬鬆 JSON 解析（也接受被多包一層的字串）
+  if (s == null || s === '') return d;
+  if (typeof s !== 'string') return s;
+  try { const v = JSON.parse(s); return typeof v === 'string' && /^\s*[[{]/.test(v) ? JSON.parse(v) : (v ?? d); } catch { return d; }
+}
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const arr = v => Array.isArray(v) ? v : [];
+const normKey = s => String(s).toLowerCase().replace(/[_\s-]/g, '');
+// 依序找欄位；snake_case / camelCase / PascalCase 視為相同
+function pick(o, ...keys) {
+  if (!isObj(o)) return undefined;
+  const m = {}; for (const k in o) m[normKey(k)] ??= o[k];
+  for (const k of keys) { const v = m[normKey(k)]; if (v !== undefined && v !== null && v !== '') return v; }
+  return undefined;
+}
+function toast(msg, bad = false) {
+  const h = $('#toastHost'); h.innerHTML = `<div class="toast ${bad ? 'b' : ''}">${esc(msg)}</div>`;
+  clearTimeout(toast.t); toast.t = setTimeout(() => h.innerHTML = '', bad ? 6000 : 2600);
+}
+// .NET DateTime 7 位小數
+function stamp(d = new Date()) {
+  if (SET.tz === 'local') d = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return d.toISOString().replace('T', ' ').replace('Z', '0000');
+}
+function uuid() {
+  const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+  return [...b].map((x, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + x.toString(16).padStart(2, '0')).join('');
+}
+// 遊戲時間 → 'YYYY-MM-DD HH:MM:SS'；只有 HH:mm 時用 base 的日期；無法辨識回傳 null
+function gameDT(v, base) {
+  if (v == null) return null;
+  const s = String(v).trim().replace('T', ' ').replace(/\//g, '-');
+  let m = /^(\d{1,6})-(\d{1,2})-(\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (!m && base) { const t = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(s); if (t) { const b = String(base).slice(0, 10).split('-'); m = [0, ...b, t[1], t[2], t[3]]; } }
+  if (!m) return null;
+  const [y, mo, d, h, mi, se] = [m[1], m[2], m[3], m[4] || 0, m[5] || 0, m[6] || 0].map(Number);
+  if (mo < 1 || mo > 12 || d < 1 || d > new Date(Date.UTC(2000 + y % 400, mo, 0)).getUTCDate() || h > 23 || mi > 59 || se > 59) return null;
+  return `${String(y).padStart(4, '0')}-${p2(mo)}-${p2(d)} ${p2(h)}:${p2(mi)}:${p2(se)}`;
+}
+const gms = s => { const g = gameDT(s); return g ? Date.parse(g.replace(' ', 'T') + 'Z') : NaN; };
+const hm = s => { const g = gameDT(s); return g ? g.slice(0, 16) : String(s ?? ''); }; // 顯示到分鐘
+const weekday = s => { const t = gms(s); return isNaN(t) ? '' : '星期' + '日一二三四五六'[new Date(t).getUTCDay()]; };
+function todScheme() {
+  if (TOD[SET.tod]) return SET.tod; if (!S.db) return 'spec';
+  const n = v => D.val(`SELECT COUNT(*) FROM StorySegments WHERE TimeOfDay IN (${v})`);
+  return n("'清晨','傍晚','夜晚'") > n("'晚上'") ? 'desktop' : 'spec';
+}
+function todOf(dt) {
+  const k = todScheme(), h = dt.slice(11, 13);
+  // 自動模式：同一個小時在資料庫裡已有用語就直接沿用（排除另一套才有的詞）
+  const seen = SET.tod === 'auto' ? D.val(`SELECT TimeOfDay FROM StorySegments WHERE SUBSTR(GameDate,12,2)=? AND TimeOfDay<>'' AND TimeOfDay NOT IN (${k === 'desktop' ? "'晚上'" : "'清晨','傍晚','夜晚'"}) GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1`, [h]) : null;
+  return seen ?? TOD[k](+h);
+}
+
+/* ── 文字設定：字型只在被選用時才從 CDN 下載，而且只抓畫面用到的字 ── */
+const FONT_CDN = 'https://cdn.jsdelivr.net/npm/@fontsource/';
+const FONTS = {
+  sys: { l: '系統黑體（不需下載）', css: [], f: 'system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif' },
+  serif: { l: '思源宋體', css: ['noto-serif-tc@5.3.2/400.css', 'noto-serif-tc@5.3.2/700.css'], f: '"Noto Serif TC","Songti TC","PMingLiU",serif' },
+  classic: { l: '仙人掌明體（古典）', css: ['cactus-classical-serif@5.3.2/400.css'], f: '"Cactus Classical Serif","Noto Serif TC","Songti TC","PMingLiU",serif', w: 400 },
+  kai: { l: '霞鶩文楷（手寫）', css: ['lxgw-wenkai-tc@5.3.2/400.css', 'lxgw-wenkai-tc@5.3.2/700.css'], f: '"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",serif' },
+  choc: { l: '朱古力黑體（圓潤）', css: ['chocolate-classical-sans@5.3.2/400.css'], f: '"Chocolate Classical Sans","PingFang TC","Noto Sans TC",sans-serif' },
+};
+const SIZES = { sUi: ['介面大小', 14, 22], sStory: ['故事內文大小', 14, 32] };
+function applyDisplay() {
+  const r = document.documentElement.style, F = k => FONTS[SET[k]] || FONTS[DISP_DEFAULT[k]];
+  for (const k in SIZES) SET[k] = Math.min(SIZES[k][2], Math.max(SIZES[k][1], +SET[k] || DISP_DEFAULT[k]));
+  r.setProperty('--f-disp', F('fDisp').f); r.setProperty('--w-disp', F('fDisp').w || 700); r.setProperty('--f-ui', F('fUi').f); r.setProperty('--f-story', F('fStory').f);
+  r.fontSize = SET.sUi + 'px'; r.setProperty('--fs-story', SET.sStory + 'px');
+  for (const u of new Set(['fDisp', 'fUi', 'fStory'].flatMap(k => F(k).css))) if (!document.querySelector(`link[data-font="${u}"]`)) {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FONT_CDN + u; l.dataset.font = u; document.head.append(l); }
+}
+function drawPanel() {
+  const sel = (k, l) => `<label class="f"><span>${l}</span><select data-disp="${k}">${Object.entries(FONTS).map(([v, f]) => `<option value="${v}" ${SET[k] === v ? 'selected' : ''}>${f.l}</option>`).join('')}</select></label>`;
+  const rng = k => `<div class="mb-3"><div class="row"><label class="grow" for="r-${k}">${SIZES[k][0]}</label><output class="dim" id="o-${k}">${SET[k]}</output></div>
+    <div class="row"><button class="btn sm" data-act="size" data-k="${k}" data-v="-1" aria-label="${SIZES[k][0]}縮小">－</button><input class="grow" type="range" id="r-${k}" data-disp="${k}" min="${SIZES[k][1]}" max="${SIZES[k][2]}" step="1" value="${SET[k]}"><button class="btn sm" data-act="size" data-k="${k}" data-v="1" aria-label="${SIZES[k][0]}放大">＋</button></div></div>`;
+  $('#panel').innerHTML = `<div class="row mb-3"><h2 class="h grow" id="panelT">文字設定</h2><button class="btn sm" data-act="closePanel">完成</button></div>
+    ${$('.sheet .story') ? '' : '<p class="story mb-3">銀月升上塔樓，書頁自己翻開了。</p>'}${rng('sStory')}${rng('sUi')}${S.tab === 'story' && !sheet ? '<div class="lab">劇情頁</div>' + viewBtns() : ''}${sel('fStory', '故事字體')}${sel('fUi', '介面字體')}${sel('fDisp', '標題字體')}
+    <button class="btn full" data-act="resetDisp">恢復預設文字</button>`;
+}
+function setDisp(k, v) { SET[k] = k in SIZES ? +v : v; applyDisplay(); lsSet('trpg.settings', SET); if (k in SIZES) { $('#r-' + k).value = SET[k]; $('#o-' + k).textContent = SET[k]; } }
+
+/* ── 魔法陣 ── */
+const RUNES = ['M0 0V9M0 1.5L4 0M0 5L4 3.5', 'M0 9V0L4 3V9', 'M0 0V9M0 2.5L3.5 4.5L0 6.5', 'M0 9V0L4 2.5L0 5L4 9', 'M4 0L0 4.5L4 9', 'M0 0L4 9M4 0L0 9', 'M0 0V9M4 0V9M0 3.5L4 5.5', 'M2 0V9M0 3L2 0L4 3'];
+function circleSVG(cls = '') {
+  const pt = (r, a) => [100 + r * Math.sin(a * Math.PI / 180), 100 - r * Math.cos(a * Math.PI / 180)].map(n => n.toFixed(1)).join(' ');
+  const V = Array.from({ length: 7 }, (_, i) => pt(68, i * 360 / 7)), star = 'M' + [0, 2, 4, 6, 1, 3, 5].map(i => V[i]).join('L') + 'Z'; // 七芒星
+  return `<svg class="circle ${cls}" viewBox="0 0 200 200" aria-hidden="true"><g class="ring"><circle cx="100" cy="100" r="97"/><circle cx="100" cy="100" r="92" stroke-width=".5"/><circle cx="100" cy="100" r="73"/>
+    ${Array.from({ length: 24 }, (_, i) => `<path transform="rotate(${i * 15} 100 100) translate(98 13.500)" d="${RUNES[(i * 5) % 8]}"/>`).join('')}</g>
+    <g class="ring r2"><path d="${star}" stroke-width=".8"/>${V.map(v => { const [x, y] = v.split(' '); return `<circle cx="${x}" cy="${y}" r="5" fill="#131938"/>`; }).join('')}<circle cx="100" cy="100" r="41" fill="#131938"/><circle cx="100" cy="100" r="37.5" stroke-width=".5"/></g>
+    ${cls ? '<path d="M100 78L112 97L100 122L88 97ZM88 97H112M100 78L95 97L100 122L105 97Z" fill="#1b2349"/>' : ''}</svg>`;
+}
+function playSeal(no) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return toast(`已寫入第 ${no} 段並暫存`);
+  const h = $('#toastHost'); h.innerHTML = `<div class="seal"><div>${circleSVG()}<p>第 ${no} 段<br>已寫入</p></div></div>`;
+  clearTimeout(toast.t); toast.t = setTimeout(() => h.innerHTML = '', 1700);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   1. SQLite 存取層：只做 SELECT / INSERT / UPDATE，永不碰 Schema
+   ════════════════════════════════════════════════════════════════ */
+const schemaCache = new Map();
+const D = {
+  q(sql, params = []) {
+    const st = S.db.prepare(sql);
+    try { st.bind(params); const out = []; while (st.step()) out.push(st.getAsObject()); return out; } finally { st.free(); }
+  },
+  one(sql, p) { return D.q(sql, p)[0] || null; },
+  val(sql, p) { const r = D.one(sql, p); return r ? Object.values(r)[0] : null; },
+  cols(t) { if (!schemaCache.has(t)) schemaCache.set(t, D.q(`PRAGMA table_info("${t}")`)); return schemaCache.get(t); },
+  has(t, c) { const k = D.cols(t); return c ? k.some(x => x.name === c) : k.length > 0; },
+  pk(t) { return D.cols(t).find(c => c.pk)?.name; },
+  tables: () => D.q("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '\\_\\_EF%' ESCAPE '\\' ORDER BY name").map(r => r.name),
+  fks: t => D.q(`PRAGMA foreign_key_list("${t}")`),
+  distinct(t, c) { return D.has(t, c) ? D.q(`SELECT DISTINCT "${c}" v FROM "${t}" WHERE "${c}" IS NOT NULL AND "${c}"<>'' LIMIT 40`).map(r => r.v) : []; },
+  isInt: c => /INT/i.test(c.type),
+  // 文字主鍵：沿用資料庫既有的編號風格（GUID 或 PREFIX_xxx）
+  newId(t, c) {
+    const s = String(D.val(`SELECT "${c}" FROM "${t}" ORDER BY rowid DESC LIMIT 1`) ?? '');
+    if (/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(s)) return /[A-F]/.test(s) ? uuid().toUpperCase() : uuid();
+    const pre = /^([A-Za-z]+[_-])/.exec(s)?.[1] ?? { Intelligence: 'INTEL_', Quests: 'QUEST_', Glossary: 'TERM_', NPCs: 'NPC_', Locations: 'LOC_', Items: 'ITEM_' }[t];
+    return pre ? pre + uuid().replace(/-/g, '').slice(0, 10).toUpperCase() : uuid().toUpperCase();
+  },
+  // NOT NULL 但呼叫端沒給值時的安全值：日期→現在；數字→0；文字→表內重複出現的短值（多半是枚舉），否則空字串
+  fallback(t, c) {
+    if (/(At|Date)$/.test(c.name) && !D.isInt(c)) return stamp();
+    if (/INT|REAL|NUM|DEC|FLOA|DOUB|BOOL/i.test(c.type)) return 0;
+    const r = D.one(`SELECT "${c.name}" v, COUNT(*) n FROM "${t}" WHERE LENGTH("${c.name}") BETWEEN 1 AND 30 GROUP BY 1 ORDER BY 2 DESC LIMIT 1`);
+    return r && (r.n > 1 || /(Type|Status|Category)$/.test(c.name)) ? r.v : '';
+  },
+  insert(t, o) {
+    const cols = D.cols(t); if (!cols.length) throw new Error(`資料庫裡沒有 ${t} 資料表`);
+    const n = [], v = []; let id;
+    for (const c of cols) {
+      let x = o[c.name]; if (typeof x === 'boolean') x = +x;
+      if (c.pk) { if (x == null) { if (D.isInt(c)) continue; x = D.newId(t, c.name); } id = x; }
+      else if (x == null) { if (c.dflt_value != null && (x === undefined || c.notnull)) continue; if (c.notnull) x = D.fallback(t, c); else if (x === undefined) continue; }
+      n.push(`"${c.name}"`); v.push(x);
+    }
+    S.db.run(`INSERT INTO "${t}" (${n.join(',')}) VALUES (${n.map(() => '?').join(',')})`, v);
+    return id ?? D.val('SELECT last_insert_rowid()');
+  },
+  update(t, id, o) { // 只寫入傳進來的欄位，其餘完全不動
+    const n = [], v = [];
+    for (const c of D.cols(t)) {
+      if (c.pk || !(c.name in o) || o[c.name] === undefined) continue;
+      let x = o[c.name]; if (typeof x === 'boolean') x = +x;
+      if (x === null && c.notnull) x = /INT|REAL|NUM|DEC|FLOA|DOUB|BOOL/i.test(c.type) ? 0 : '';
+      n.push(`"${c.name}"=?`); v.push(x);
+    }
+    if (!n.length) return;
+    if (D.has(t, 'UpdatedAt') && !('UpdatedAt' in o)) { n.push('"UpdatedAt"=?'); v.push(stamp()); }
+    S.db.run(`UPDATE "${t}" SET ${n.join(',')} WHERE "${D.pk(t)}"=?`, [...v, id]);
+    if (S.db.getRowsModified() !== 1) throw new Error(`${t} 更新失敗：找不到 ${id}`);
+  },
+  tx(fn, dry = false) {
+    S.db.run('BEGIN');
+    try { const r = fn(); S.db.run(dry ? 'ROLLBACK' : 'COMMIT'); return r; }
+    catch (e) { try { S.db.run('ROLLBACK'); } catch { /* 已自動回滾 */ } throw e; }
+  },
+};
+function openBytes(bytes) {
+  const db = new S.SQL.Database(bytes);
+  try { db.exec('SELECT COUNT(*) FROM sqlite_master'); } catch (e) { db.close(); throw e; }
+  if (S.db) S.db.close();
+  S.db = db; schemaCache.clear(); db.run('PRAGMA foreign_keys=ON');
+}
+function exportBytes() { const b = S.db.export(); S.db.run('PRAGMA foreign_keys=ON'); return b; } // export() 會重設 PRAGMA
+
+/* ════════════════════════════════════════════════════════════════
+   2. IndexedDB 自動暫存
+   ════════════════════════════════════════════════════════════════ */
+const IDB = {
+  open() { return IDB.p ??= new Promise((ok, no) => { const r = indexedDB.open('trpg-db-editor', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => { IDB.p = null; no(r.error); }; }); },
+  async run(mode, f) { const db = await IDB.open(); return new Promise((ok, no) => { const t = db.transaction('kv', mode); const r = f(t.objectStore('kv'));
+    t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); },
+  get: k => IDB.run('readonly', s => s.get(k)), put: (k, v) => IDB.run('readwrite', s => s.put(v, k)), del: k => IDB.run('readwrite', s => s.delete(k)),
+};
+async function persist(exported = false) {
+  S.exported = exported; S.savedAt = Date.now();
+  try {
+    await IDB.put('autosave', { bytes: exportBytes(), name: S.name, savedAt: S.savedAt, exported, pid: S.pid, wal: S.wal });
+    S.saveErr = false; S.pending = null;
+    try { sessionStorage.setItem('trpg.alive', '1'); } catch { /* 可忽略 */ }
+  } catch (e) { S.saveErr = true; toast('自動暫存失敗，請立刻匯出 .db：' + (e?.message || e), true); }
+  header();
+}
+// 所有寫入都走這裡：交易 → 暫存 → 重畫
+async function mutate(fn, msg) {
+  let r; try { r = D.tx(fn); } catch (e) { toast('沒有寫入：' + humanErr(e), true); return { ok: false }; }
+  S.undo = null; IDB.del('undo').catch(() => {});
+  S.preview = null;
+  if (msg) toast(msg);
+  await persist(); render(); return { ok: true, r };
+}
+function humanErr(e) {
+  const m = e?.message || String(e);
+  if (/FOREIGN KEY/i.test(m)) return '有欄位指向不存在的資料（外鍵不符），整批已取消。';
+  if (/NOT NULL constraint failed: (\S+)/i.test(m)) return `${RegExp.$1} 不可為空，整批已取消。`;
+  if (/UNIQUE constraint failed: (.+)/i.test(m)) return `${RegExp.$1} 重複，整批已取消。`;
+  return m;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3. 領域查詢
+   ════════════════════════════════════════════════════════════════ */
+const player = () => D.one('SELECT * FROM Players WHERE PlayerID=?', [S.pid]);
+const offCfg = p => { const c = jp(p?.OffscreenConfigJson, {}); const o = { ...OFF_DEFAULT }; for (const k in o) { const v = pick(c, k); if (v !== undefined) o[k] = v; } return o; };
+const SEG_FROM = `FROM StorySegments s LEFT JOIN Chapters c ON c.ChapterID=s.ChapterID WHERE s.PlayerID=?`;
+const SEG_DESC = `ORDER BY COALESCE(c.ChapterNumber,0) DESC, s.SegmentNumber DESC, s.rowid DESC`;
+const lastSeg = () => D.one(`SELECT s.* ${SEG_FROM} ${SEG_DESC} LIMIT 1`, [S.pid]);
+const npcsOf = () => D.has('NPCs') ? D.q('SELECT * FROM NPCs WHERE PlayerID=? ORDER BY Name', [S.pid]) : [];
+const locName = id => id == null ? null : D.val('SELECT Name FROM Locations WHERE LocationID=?', [id]);
+// 段落排名（最新 = 0）；用名次而非 SegmentNumber 相減，跨章重編號時也正確
+function segRank() { const m = new Map(); D.q(`SELECT s.SegmentID id ${SEG_FROM} ${SEG_DESC}`, [S.pid]).forEach((r, i) => m.set(String(r.id), i)); return m; }
+// 以 rowid（寫入順序）判斷新舊，不受手機與電腦時區差影響
+function offStates() {
+  const m = new Map(); if (!D.has('NPCOffscreenStates')) return m;
+  for (const r of D.q('SELECT * FROM NPCOffscreenStates WHERE PlayerID=? ORDER BY rowid', [S.pid])) { if (!m.has(r.NPCID)) m.set(r.NPCID, []); m.get(r.NPCID).push(r); }
+  return m;
+}
+const offActions = id => D.has('NPCOffscreenActions') ? D.q('SELECT * FROM NPCOffscreenActions WHERE PlayerID=? AND NPCID=? ORDER BY rowid', [S.pid, id]) : [];
+function lastBatch(id) {
+  const a = offActions(id); if (!a.length) return [];
+  const src = a[a.length - 1].SourceSegmentID;
+  return (src == null ? a.slice(-1) : a.filter(x => x.SourceSegmentID === src)).sort((x, y) => (x.Seq ?? 0) - (y.Seq ?? 0));
+}
+function monthName(dt) {
+  if (!D.has('WorldCalendars')) return '';
+  const cal = D.one('SELECT * FROM WorldCalendars WHERE PlayerID=? ORDER BY COALESCE(IsActive,0) DESC, rowid DESC LIMIT 1', [S.pid]);
+  if (!cal?.Months) return '';
+  const n = +dt.slice(5, 7); let ms = jp(cal.Months, null);
+  if (ms === null) ms = /[,，、;；\n]/.test(cal.Months) ? cal.Months.split(/[,，、;；\n]+/).map(s => s.trim()) : null;
+  if (isObj(ms)) ms = pick(ms, 'Months', 'List') ?? ms;
+  if (isObj(ms)) { const v = ms[n] ?? ms[p2(n)]; return typeof v === 'string' ? v : String(pick(v, 'Name', 'MonthName', 'Title') ?? ''); }
+  if (!Array.isArray(ms)) return '';
+  const byNo = ms.find(m => +pick(m, 'Number', 'MonthNumber', 'Index', 'Month', 'Order') === n);
+  const hasNo = ms.some(m => pick(m, 'Number', 'MonthNumber', 'Index', 'Month', 'Order') !== undefined && !isNaN(+pick(m, 'Number', 'MonthNumber', 'Index', 'Month', 'Order')));
+  const zero = hasNo && ms.some(m => +pick(m, 'Index') === 0);
+  const m = byNo && !zero ? byNo : ms[n - 1];
+  return typeof m === 'string' ? m : String(pick(m, 'Name', 'MonthName', 'Title') ?? '');
+}
+const optText = a => typeof a === 'string' ? a : String(pick(a, 'text', 'action', 'description', 'content', 'label', 'title', 'name') ?? JSON.stringify(a));
+function matchLocation(name) {
+  const norm = s => String(s ?? '').toLowerCase().replace(/[\s·・,，、\-—–>＞/／|｜()（）「」]/g, ''), t = norm(name);
+  if (!t || !D.has('Locations')) return null;
+  const L = D.q('SELECT LocationID, Name FROM Locations').map(l => ({ ...l, n: norm(l.Name) })).filter(l => l.n);
+  const exact = L.find(l => l.n === t); if (exact) return exact;
+  // 「鷹巢堡・寢宮」這類寫法：挑出現在最後面、名稱最長的既有地點；反向（既有名稱包含輸入）則取最短
+  const inside = L.filter(l => l.n.length >= 2 && t.includes(l.n)).sort((a, b) => (t.lastIndexOf(b.n) + b.n.length) - (t.lastIndexOf(a.n) + a.n.length) || b.n.length - a.n.length);
+  if (inside.length) return inside[0];
+  return t.length >= 2 ? L.filter(l => l.n.includes(t)).sort((a, b) => a.n.length - b.n.length)[0] || null : null;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   4. Prompt 組裝
+   ════════════════════════════════════════════════════════════════ */
+function buildPrompt(action) {
+  const p = player(), cfg = offCfg(p), seg = lastSeg(), npcs = npcsOf(), st = offStates(), rank = segRank(), L = [];
+  const now = gameDT(p.CurrentGameDate) || String(p.CurrentGameDate ?? '');
+  const latest = id => { const a = st.get(id); return a ? a[a.length - 1] : null; };
+  L.push('--- 當前場景狀態 (Current Scene State) ---');
+  L.push('【時間】: ' + [now.slice(0, 10), monthName(now), weekday(now), p.CurrentTimeOfDay, now.slice(11, 16)].filter(Boolean).join(' '));
+  L.push('【地點】: ' + (locName(p.CurrentLocationID) ?? '未知'));
+
+  // 同伴還沒有任何狀態紀錄時視為同行，否則新加入的同伴永遠不會出現
+  const comp = npcs.filter(n => +n.IsCompanion === 1 && (latest(n.NPCID)?.Status ?? 'present') === 'present');
+  if (comp.length) {
+    L.push('【同行中】: ' + comp.map(n => `${n.Name} (${n.NPCID})`).join('、'));
+    L.push('- 同行者必須列入 present_npcs；若本段劇情中與主角分開，請改以 offscreen_npcs 宣告 depart。');
+  }
+  if (cfg.Enabled) {
+    const back = [];
+    for (const n of npcs) {
+      const s = latest(n.NPCID); if (!s || s.Status !== 'present' || !s.ReturnedAt) continue;
+      const r = rank.get(String(s.SegmentID)); if (r === undefined || r >= cfg.ReturnSummarySegmentsApi) continue;
+      const out = [...st.get(n.NPCID)].reverse().find(x => x.Status === 'offscreen') || {};
+      const since = s.Since || out.Since, a = gms(since), b = gms(s.ReturnedAt);
+      const acts = offActions(n.NPCID).filter(x => { const t = gms(x.StartAt); return isNaN(t) || isNaN(a) || (t >= a && (isNaN(b) || t <= b)); });
+      back.push(`▸ ${n.Name} (${n.NPCID})｜${hm(since) || '時間不明'} 離開 → ${hm(s.ReturnedAt)} 回歸`,
+        `- 離場目的：${s.Goal || out.Goal || '(未記錄)'}`,
+        `- 經過：${acts.slice(-cfg.HistoryCount).map(x => x.Summary).filter(Boolean).join('；') || '(無紀錄)'}`);
+    }
+    if (back.length) L.push('【剛回歸的同伴】(主角尚不知道細節，只能透過對話得知；請保持一致，勿編造不符的經歷)', ...back);
+  }
+  if (+p.IsHighPressure === 1) L.push('【當前啟用模式】：⚔️ 高壓生存模式',
+    '- 系統提示 (高壓生存)：NPC 體能不再是無限的。你必須嚴格追蹤隊員消耗，透過產生 segment.present_npcs.combat_summary 來更新 ShortTermLog。');
+  if (cfg.Enabled) {
+    const off = [];
+    for (const n of npcs) {
+      const s = latest(n.NPCID); if (s?.Status !== 'offscreen') continue;
+      const batch = lastBatch(n.NPCID).filter(x => isNaN(gms(s.Since)) || isNaN(gms(x.EndAt)) || gms(x.EndAt) >= gms(s.Since));
+      off.push(`▸ ${n.Name} (${n.NPCID})｜行動中`, `- 離場目的：${s.Goal || '(未記錄)'} (自 ${hm(s.Since)} @ ${s.SinceLocation || '不明'})`,
+        `- 目前進度：${s.Progress || '(剛離開，尚無進度)'}`);
+      if (batch.length) { off.push('- 本批行動：'); batch.forEach(x => off.push(`▶ ${hm(x.StartAt)} - ${hm(x.EndAt)} 在 ${x.Location || '不明'}：${x.Summary || ''} (${x.Status || ''})`)); }
+      const end = batch.map(x => x.EndAt).filter(x => !isNaN(gms(x))).sort((a, b) => gms(a) - gms(b)).pop();
+      off.push(end && gms(end) > gms(now)
+        ? `- 無需輸出排程 (排程至 ${hm(end)}，晚於當前時間)；除非本段劇情影響此角色 (mode: interrupt)`
+        : `- 【系統提示】此角色當前排程已結束，請在 offscreen_npcs 中為其安排下一段合理行動（最多 ${cfg.MaxSchedulePerSegment} 筆，單筆上限 ${cfg.MaxActionMinutes} 分鐘）。`);
+    }
+    if (off.length) L.push('【場外同步】(上帝視角：主角不知情，正文嚴禁引用；僅供排程與避免矛盾)', ...off);
+  }
+  const pres = arr(jp(seg?.PresentNpcs, []));
+  const byId = new Map(npcs.map(n => [n.NPCID, n.Name]));
+  if (pres.length) L.push('【場景中的其他實體】:', ...pres.map(n => typeof n === 'string' ? `- ${n}`
+    : `- ${pick(n, 'name', 'npc_name') ?? byId.get(pick(n, 'npc_id', 'id')) ?? pick(n, 'npc_id', 'id') ?? '未知'}：${pick(n, 'action', 'current_action', 'description') ?? '(未描述)'}`));
+  const enc = arr(jp(seg?.ActiveEncounters, []));
+  if (enc.length) {
+    L.push('【當前場景敵對威脅與戰況】:');
+    for (const e of enc) {
+      const a = pick(e, 'attributes', 'stats', 'attrs'), g = (...k) => (isObj(a) ? pick(a, ...k) : undefined) ?? pick(e, ...k) ?? '?';
+      L.push(`- ⚔️ [交戰中] ${typeof e === 'string' ? e : pick(e, 'name', 'enemy_name') ?? '未知'} (狀態: ${pick(e, 'status', 'state') ?? '不明'})`,
+        `  - 即時屬性: 力量: ${g('strength', 'str', '力量')} | 敏捷: ${g('agility', 'agi', '敏捷')} | 體質: ${g('endurance', 'constitution', 'con', 'end', '體質')} | 智力: ${g('intelligence', 'int', '智力')}`);
+    }
+    L.push('- 系統提示：場景中正爆發敵對戰鬥，請在劇情中保持緊張節奏與攻防推演，並在行動建議中提供應戰或應變選項。');
+  }
+  L.push('', '--- 當前場景狀態 END ---', '', '--- 玩家執行的動作 ---', action || '');
+  return L.join('\n');
+}
+
+/* ════════════════════════════════════════════════════════════════
+   5. 回合 JSON 解析與匯入
+   ════════════════════════════════════════════════════════════════ */
+function parseTurn(text) {
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('找不到 JSON 物件，請確認整段都有貼上。');
+  const raw = text.slice(a, b + 1);
+  try { return { j: JSON.parse(raw), fixed: false }; } catch { /* 往下修補 */ }
+  // 修補 AI 常見的兩種毛病：字串裡的裸換行、結尾多餘逗號
+  let out = '', inStr = false, escd = false;
+  for (const ch of raw) {
+    if (inStr) {
+      if (escd) { escd = false; out += ch; } else if (ch === '\\') { escd = true; out += ch; } else if (ch === '"') { inStr = false; out += ch; }
+      else out += ch === '\n' ? '\\n' : ch === '\r' ? '' : ch === '\t' ? '\\t' : ch;
+    } else { if (ch === '"') inStr = true; if (ch === '}' || ch === ']') out = out.replace(/,\s*$/, ''); out += ch; }
+  }
+  try { return { j: JSON.parse(out), fixed: true }; }
+  catch (e) {
+    const pos = +(/position (\d+)/.exec(e.message)?.[1] ?? NaN);
+    throw new Error('JSON 格式有誤' + (isNaN(pos) ? '：' + e.message : `，問題在這附近：「…${out.slice(Math.max(0, pos - 25), pos + 15)}…」`) + '。常見原因是內容沒貼完整，或對白用了未跳脫的英文雙引號。');
+  }
+}
+const npcName = e => { const v = typeof e === 'string' ? e : pick(e, 'npc_name', 'name', 'character_name', 'npc', 'character'); return typeof v === 'string' ? v.trim() : undefined; };
+/* ── 把一筆 journey_log 攤平：data、npc、item… 這類包一層的物件都展開，外層的 type（紀錄類型）不混進欄位 ── */
+const WRAP = new Set(['data', 'structureddata', 'payload', 'details', 'npc', 'item', 'quest', 'location', 'term', 'glossary', 'entry', 'memory', 'monster', 'creature', 'bestiary', 'intelligence', 'intel', 'updates', 'update', 'changes', 'fields']);
+function logSrc(log) {
+  const { type, log_type, logType, ...rest } = log, o = {};
+  const add = x => { for (const k in x) { const v = WRAP.has(normKey(k)) && typeof x[k] === 'string' && /^\s*\{/.test(x[k]) ? jp(x[k], x[k]) : x[k]; if (isObj(v) && WRAP.has(normKey(k))) add(v); else o[k] = v; } };
+  add(rest); return o;
+}
+/* ── 依資料表「實際的欄位」組出一列：JSON 有同名欄位就帶入，alias 補常見的別名 ── */
+function toRow(t, src, alias, ctx, skip = []) {
+  const o = {}, no = new Set(['PlayerID', 'CreatedAt', 'UpdatedAt', 'ImagePath', 'PortraitPath', ...skip]), fk = new Map(D.fks(t).map(f => [f.from, f]));
+  for (const c of D.cols(t)) {
+    if (c.pk || no.has(c.name)) continue;
+    if (/SegmentID$/.test(c.name)) { if (ctx.segId != null) o[c.name] = ctx.segId; continue; }
+    let v = pick(src, ...(alias[c.name] || []), c.name);
+    if (v === undefined) {
+      if (c.name === 'GameDate' || (c.notnull && c.dflt_value == null && /Date$/.test(c.name))) o[c.name] = ctx.when;
+      else if (!ctx.update && /^Is(Active|Discovered|Known|Unlocked|Alive|Visible)$/.test(c.name)) o[c.name] = 1;
+      continue;
+    }
+    if (Array.isArray(v)) { // 清單：Related… 或原本就存 JSON 的欄位存成 JSON，其餘用頓號串起來
+      const old = D.val(`SELECT "${c.name}" FROM "${t}" WHERE "${c.name}"<>'' ORDER BY rowid DESC LIMIT 1`);
+      v = /^Related|Json$|IDs?$/i.test(c.name) || /^\s*[[{]/.test(old ?? '') || v.some(x => typeof x === 'object') ? JSON.stringify(v) : v.join('、');
+    } else if (typeof v === 'object') v = JSON.stringify(v);
+    else if (/^Related/.test(c.name) && typeof v === 'string' && !/^\s*\[/.test(v)) v = JSON.stringify([v]);
+    if (/INT|REAL|NUM|DEC|FLOA|DOUB|BOOL/i.test(c.type)) {
+      if (typeof v === 'boolean' || /^(true|false)$/i.test(v)) v = /true/i.test(String(v)) ? 1 : 0;
+      const n = Number(v); if (!Number.isFinite(n)) { ctx.warn.push(`${t}.${c.name} 需要數字，JSON 給的是「${v}」，改用預設值。`); continue; }
+      v = D.isInt(c) ? Math.round(n) : n;
+    } else v = typeof v === 'boolean' ? String(+v) : /Date$/.test(c.name) ? gameDT(v, ctx.when) || String(v) : String(v);
+    if (/(Type|Status)$/.test(c.name) && c.name !== 'CurrentStatus') { // 枚舉類欄位：大小寫對齊既有值；沒出現過就提醒
+      const known = [...new Set([...D.distinct(t, c.name).map(String), ...({ QuestsStatus: ENUM.QuestStatus, GlossaryType: ENUM.GlossaryType }[t + c.name] || (c.name === 'ItemType' ? ENUM.ItemType : []))])], hit = known.find(k => k.toLowerCase() === String(v).toLowerCase());
+      if (hit !== undefined) v = hit; else if (known.length) ctx.warn.push(`${t}.${c.name} 的「${v}」是資料庫裡沒出現過的值，電腦版可能不認得。`);
+    }
+    const f = fk.get(c.name);
+    if (f && !D.one(`SELECT 1 FROM "${f.table}" WHERE "${f.to || D.pk(f.table)}"=?`, [v])) { ctx.warn.push(`${t}.${c.name} 指向不存在的「${v}」，已略過這個欄位。`); continue; }
+    o[c.name] = v;
+  }
+  return o;
+}
+// JSON 給的編號可用就沿用，不合格則由資料庫風格自動產生
+function goodId(t, v) { const c = D.cols(t).find(x => x.pk); return v == null || typeof v === 'object' || /^(new|null|none|unknown|tbd|undefined|n\/a|-+|\?+)$/i.test(v) || (c && D.isInt(c) && !/^\d+$/.test(v)) ? undefined : v; }
+const findRow = (t, nameCol, id, name) => { const own = D.has(t, 'PlayerID'); return (id != null && D.one(`SELECT * FROM "${t}" WHERE "${D.pk(t)}"=?`, [id])) || (name && D.one(`SELECT * FROM "${t}" WHERE "${nameCol}"=? ${own ? 'AND PlayerID=?' : ''}`, own ? [name, S.pid] : [name])) || null; };
+const nameColOf = t => ['Name', 'ItemName', 'MonsterName', 'CreatureName', 'Title'].find(c => D.has(t, c));
+// 物品、圖鑑的資料表名稱不在需求文件裡，依實際資料庫尋找
+function findTable(re, prefer) { const L = D.tables().filter(t => re.test(t) && !/log|histor|template|config|setting/i.test(t) && nameColOf(t)); return prefer.map(p => L.find(t => t.toLowerCase() === p)).find(Boolean) ?? L.find(t => D.has(t, 'PlayerID')) ?? L[0]; }
+const OWNER = ['PlayerID', 'CharacterID', 'OwnerID', 'HolderID'], QTY = ['Quantity', 'Count', 'Amount', 'Qty', 'StackCount'];
+function itemTables() {
+  const base = findTable(/item|inventor|equipment/i, ['items', 'playeritems', 'inventoryitems', 'inventory', 'inventories']); if (!base) return null;
+  const owner = t => OWNER.find(c => D.has(t, c)), qty = t => QTY.find(c => D.has(t, c));
+  // 物品本體與持有紀錄分成兩張表的設計
+  const link = owner(base) && qty(base) ? null : D.tables().find(t => t !== base && !/log|histor/i.test(t) && owner(t) && D.fks(t).some(f => f.table === base));
+  return { base, link, owner, qty };
+}
+const ALIAS = {
+  NPCs: { Name: ['npc_name', 'name'], Title: ['npc_title', 'title', 'occupation', 'role', 'identity'], Profile: ['profile', 'description', 'background', 'bio', 'introduction'], ProfileSummary: ['profile_summary', 'summary'], Appearance: ['appearance', 'looks'],
+    SpeechStyle: ['speech_style', 'speaking_style', 'speech_pattern'], CurrentStatus: ['current_status', 'status', 'current_action', 'action'], AttitudeScore: ['attitude_score', 'attitude'], TrustScore: ['trust_score', 'trust'], Goals: ['goals', 'goal'] },
+  NPCMemories: { EventDescription: ['event_description', 'memory_content', 'memory', 'content', 'event', 'description', 'summary'], ImportanceLevel: ['importance_level', 'importance'] },
+  Quests: { Title: ['quest_title', 'quest_name', 'title', 'name'], Description: ['quest_description', 'description'], CompletionGoal: ['completion_goal', 'goal', 'objective', 'objectives'], QuestType: ['quest_type', 'category', 'type'], RewardCopper: ['reward_copper', 'reward'], Status: ['quest_status', 'status'] },
+  Glossary: { Name: ['term_name', 'term', 'name', 'title'], Type: ['term_type', 'glossary_type', 'type', 'category'], Description: ['description', 'definition', 'content'] },
+  Locations: { Name: ['location_name', 'name', 'title'], Description: ['location_description', 'description', 'content'] },
+  Items: { Name: ['item_name', 'name', 'title'], ItemName: ['item_name', 'name'], Title: ['item_name', 'name'], Description: ['item_description', 'description'], ItemType: ['item_type', 'type', 'category'], Type: ['item_type', 'type', 'category'], Rarity: ['rarity', 'quality', 'grade'], ...Object.fromEntries(QTY.map(q => [q, ['quantity', 'count', 'amount', 'qty']])) },
+  Bestiary: { Name: ['monster_name', 'creature_name', 'name', 'title'], Description: ['description', 'content'] },
+};
+function makeResolver(npcs) {
+  return e => {
+    const id = typeof e === 'string' ? e : pick(e, 'npc_id', 'character_id', 'id'), nm = npcName(e);
+    const t = [id, nm].filter(Boolean).map(String);
+    return npcs.find(n => t.includes(n.NPCID)) || npcs.find(n => t.includes(n.Name)) || npcs.find(n => t.some(x => x.includes(`(${n.NPCID})`)))
+      || (() => { const c = npcs.filter(n => nm && String(nm).length >= 2 && n.Name && (n.Name.includes(nm) || String(nm).includes(n.Name))); return c.length === 1 ? c[0] : undefined; })();
+  };
+}
+function nextSegNo(chId) {
+  // 若資料庫本來就逐章重新編號，延續該做法；否則全域遞增
+  const perCh = D.val(`SELECT COUNT(*) FROM (SELECT 1 FROM StorySegments WHERE PlayerID=? GROUP BY SegmentNumber HAVING COUNT(DISTINCT ChapterID)>1)`, [S.pid]) > 0;
+  return (perCh ? D.val('SELECT MAX(SegmentNumber) FROM StorySegments WHERE PlayerID=? AND ChapterID=?', [S.pid, chId])
+    : D.val('SELECT MAX(SegmentNumber) FROM StorySegments WHERE PlayerID=?', [S.pid])) + 1 || 1;
+}
+/* 在呼叫端的交易內執行。預覽 = 同一支函式跑完後 ROLLBACK，所以看到的摘要就是實際會發生的事 */
+function applyTurn(j, skip = new Set()) {
+  const sum = [], warn = [], seg = j.segment;
+  if (!isObj(seg)) throw new Error('JSON 裡沒有 segment 物件。');
+  if (typeof seg.content !== 'string' || !seg.content.trim()) throw new Error('segment.content 是空的。');
+  const p = player(), cfg = offCfg(p), prev = lastSeg(), ts = stamp(), npcs = npcsOf(), resolve = makeResolver(npcs);
+  const chId = p.CurrentChapterID ?? D.val('SELECT ChapterID FROM Chapters WHERE PlayerID=? ORDER BY COALESCE(IsActive,0) DESC, ChapterNumber DESC LIMIT 1', [S.pid]);
+  if (chId == null) throw new Error('找不到目前章節，請先在電腦版建立章節。');
+  if (prev && prev.Content === seg.content) warn.push('內容和最新一段完全相同，可能已經匯入過了。');
+
+  /* ── 時間與地點 ── */
+  const cur = gameDT(p.CurrentGameDate), gd = pick(seg, 'gameDate'), gt = pick(seg, 'gameTime');
+  let when = gameDT(gt ? `${String(gd ?? cur ?? '').slice(0, 10)} ${gt}` : gd, cur);
+  if (gd && !when) throw new Error(`無法辨識遊戲時間：${gd} ${gt ?? ''}`);
+  if (!when) { when = cur; warn.push('JSON 沒有遊戲時間，沿用目前時間。'); }
+  if (!when) throw new Error('JSON 和資料庫都沒有有效的遊戲時間。');
+  if (cur && when < cur) warn.push(`時間倒退：${hm(cur)} → ${hm(when)}`);
+  const ctx = { warn, when, segId: null }, logs = arr(j.journey_logs).filter(isObj).map(log => ({ log, src: logSrc(log), type: String(log.type ?? log.log_type ?? log.logType ?? 'unknown') }));
+  // 每一筆各自包在 SAVEPOINT 裡：單筆有問題只放棄那一筆，並在預覽說明原因
+  const attempt = (label, fn) => { S.db.run('SAVEPOINT one'); try { const m = fn(); S.db.run('RELEASE one'); if (m) sum.push(m); } catch (e) { S.db.run('ROLLBACK TO one'); S.db.run('RELEASE one'); warn.push(`${label} 沒有寫進主表（只留在 JourneyLogs）：${humanErr(e)}`); } };
+  // 新增「有名稱」的資料；同編號或同名已存在就不重複建立
+  const addNamed = (t, src, label, extra = {}, alias = ALIAS[t]) => {
+    if (!D.has(t)) throw new Error(`資料庫沒有 ${t} 資料表。`);
+    const nc = nameColOf(t), row = { ...toRow(t, src, alias, ctx), ...extra }, id = goodId(t, pick(src, D.pk(t), 'id')); if (!row[nc]) throw new Error('JSON 沒有名稱。');
+    if (findRow(t, nc, id, row[nc])) return `${label}「${row[nc]}」已存在，沒有重複新增`;
+    D.insert(t, { ...row, [D.pk(t)]: id, PlayerID: S.pid, CreatedAt: ts, UpdatedAt: ts }); return `新增${label}：${row[nc]}`;
+  };
+  /* ── 新地點要先建，本段的 LocationID 才對得到 ── */
+  for (const x of logs.filter(x => x.type === 'location_discovered')) attempt('地點', () => {
+    const par = pick(x.src, 'parent_location_id', 'parent_location', 'parent_location_name', 'parent'), pl = par == null ? null : D.one('SELECT LocationID FROM Locations WHERE LocationID=?', [par]) ?? matchLocation(par);
+    const src = Object.fromEntries(Object.entries(x.src).filter(([k]) => normKey(k) !== 'parentlocationid')); return addNamed('Locations', src, '地點', pl ? { ParentLocationID: pl.LocationID } : {}); });
+  const tod = todOf(when), ln = pick(seg, 'locationName'), loc = matchLocation(ln);
+  if (ln && !loc) warn.push(`地點「${ln}」在 Locations 找不到，LocationID 寫入 NULL，主角位置維持不變。`);
+
+  /* ── 高壓模式：有指令就照指令，沒有則延續目前狀態 ── */
+  const cmds = arr(j.narrative_commands); let hp = +p.IsHighPressure === 1 ? 1 : 0;
+  for (const c of cmds) {
+    if (c?.type === 'high_pressure') { const a = pick(c.data, 'active') ?? pick(c, 'active'); hp = a === true || a === 1 || a === 'true' ? 1 : 0; }
+    else warn.push(`narrative_commands「${c?.type ?? '未知'}」沒有對應的處理，已略過。`);
+  }
+
+  /* ── StorySegments ── */
+  // combat_summary 物件必須先轉成字串，再整包 stringify（電腦版的格式）
+  const present = arr(seg.present_npcs), pOut = present.map(n => isObj(n) && isObj(n.combat_summary) ? { ...n, combat_summary: JSON.stringify(n.combat_summary) } : n);
+  const offs = arr(seg.offscreen_npcs), no = nextSegNo(chId);
+  const conf = D.has('StorySegments', 'IsConfirmed') ? D.val('SELECT IsConfirmed FROM StorySegments WHERE PlayerID=? AND IsConfirmed IS NOT NULL GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1', [S.pid]) : null;
+  const segId = D.insert('StorySegments', {
+    ChapterID: chId, PlayerID: S.pid, SegmentNumber: no, Content: seg.content, Summary: seg.summary ?? null,
+    Thought: j._thought === undefined ? null : JSON.stringify(j._thought), GameDate: when, TimeOfDay: tod, LocationID: loc?.LocationID ?? null,
+    PresentNpcs: JSON.stringify(pOut), OffscreenNpcs: offs.length ? JSON.stringify(offs) : null,
+    ActiveEncounters: JSON.stringify(arr(seg.active_encounters)), AvailableActions: JSON.stringify(arr(seg.actions)),
+    IsHighPressure: hp, IsConfirmed: conf ?? 1, CreatedAt: ts, UpdatedAt: ts,
+  });
+  ctx.segId = segId;
+  sum.push(`新增第 ${no} 段劇情（${seg.content.length} 字）`);
+  sum.push(`時間：${hm(p.CurrentGameDate)} → ${hm(when)}（${tod}）`);
+  if (!arr(seg.actions).length) warn.push('segment.actions 是空的，下一回合不會有快速選項。');
+
+  /* ── Players（連同位置一起更新，否則下一回合 Prompt 的【地點】會是舊的）── */
+  const up = { CurrentGameDate: when, CurrentTimeOfDay: tod, CurrentSegmentID: segId, IsHighPressure: hp, UpdatedAt: ts };
+  if (loc) { up.CurrentLocationID = loc.LocationID; if (String(loc.LocationID) !== String(p.CurrentLocationID)) sum.push(`地點：${locName(p.CurrentLocationID) ?? '未知'} → ${loc.Name}`); }
+  D.update('Players', S.pid, up);
+  if (hp !== (+p.IsHighPressure || 0)) sum.push(hp ? '開啟高壓生存模式' : '解除高壓生存模式');
+
+  /* ── JourneyLogs ── */
+  const known = new Set([...ENUM.LogType, ...D.distinct('JourneyLogs', 'LogType')]);
+  const addLog = (type, desc, data) => D.insert('JourneyLogs', { SegmentID: segId, PlayerID: S.pid, LogType: type, Description: desc,
+    StructuredData: JSON.stringify(data), IsApplied: 1, AppliedAt: ts, CreatedAt: ts });
+  for (const x of logs) {
+    x.desc = String(pick(x.src, 'description', 'event_description', 'title', 'summary', 'content', 'name') ?? x.type); addLog(x.type, x.desc, x.log);
+    if (!known.has(x.type)) warn.push(`紀錄類型「${x.type}」不在已知清單，電腦版可能不認得。`);
+  }
+
+  /* ── 新 NPC：npc_discovered，以及劇情、場外或紀錄裡提到但資料庫沒有的人 ── */
+  const newNpcs = [], isHero = e => { const id = pick(e, 'npc_id', 'character_id', 'id'), nm = npcName(e); return id === S.pid || nm === p.Name || /^(我|你|主角|玩家|player)$/i.test(nm ?? ''); };
+  const createNpc = src => {
+    const name = npcName(src); if (!name || /^NPC[_-]\w+$/i.test(name) || isHero(isObj(src) ? src : { name: src })) return null;
+    if (!newNpcs.some(x => x.name === name)) newNpcs.push({ name, on: !skip.has(name) }); if (skip.has(name)) return null;
+    const o = isObj(src) ? src : { name }, id = D.insert('NPCs', { IsCompanion: 0, IsOffscreenTracked: 0, ...toRow('NPCs', o, ALIAS.NPCs, ctx), NPCID: goodId('NPCs', pick(o, 'npc_id', 'character_id')), PlayerID: S.pid, Name: name, UpdatedAt: ts, CreatedAt: ts });
+    const n = D.one('SELECT * FROM NPCs WHERE NPCID=?', [id]); npcs.push(n); return n;
+  };
+  const strict = src => npcs.find(n => n.NPCID === pick(src, 'npc_id', 'character_id')) || npcs.find(n => n.Name === npcName(src));
+  const needNpc = e => { // 找得到就用既有的；名字只是相近時會提醒
+    const n = resolve(e), nm = npcName(e);
+    if (n) { if (nm && nm !== n.Name && nm !== n.NPCID && !(isObj(e) && pick(e, 'npc_id') === n.NPCID)) { const m = `「${nm}」視為既有的 NPC「${n.Name}」。若是不同人，請在 journey_logs 加上 npc_discovered。`; if (!warn.includes(m)) warn.push(m); } return n; }
+    return createNpc(e);
+  };
+  for (const x of logs.filter(x => x.type === 'npc_discovered')) attempt('NPC', () => {
+    const old = strict(x.src); if (old) return `NPC「${old.Name}」已存在，沒有重複新增`;
+    if (!npcName(x.src)) throw new Error('JSON 沒有 NPC 名字。'); createNpc(x.src); });
+  for (const e of [...present, ...offs]) attempt('NPC', () => { needNpc(e); });
+
+  /* ── 其餘紀錄寫進對應的主表 ── */
+  const cnt = { quest: 0, intelNew: 0, intelUp: 0 }, only = {};
+  const HANDLE = {
+    npc_memory_added: ({ src }) => {
+      const n = needNpc(src); if (!n) throw new Error(`找不到 NPC「${npcName(src) ?? pick(src, 'npc_id') ?? '未指定'}」。`);
+      const row = toRow('NPCMemories', src, ALIAS.NPCMemories, ctx, ['NPCID']); if (!row.EventDescription) throw new Error('JSON 沒有記憶內容。');
+      row.ImportanceLevel ??= D.val('SELECT ImportanceLevel FROM NPCMemories WHERE ImportanceLevel IS NOT NULL GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1') ?? 1;
+      D.insert('NPCMemories', { ...row, MemoryID: goodId('NPCMemories', pick(src, 'memory_id')), NPCID: n.NPCID, PlayerID: S.pid, CreatedAt: ts, UpdatedAt: ts }); return `新增 ${n.Name} 的記憶：${String(row.EventDescription).slice(0, 24)}`;
+    },
+    npc_update: ({ src }) => {
+      const n = needNpc(src); if (!n) throw new Error(`找不到 NPC「${npcName(src) ?? pick(src, 'npc_id') ?? '未指定'}」。`);
+      const now = D.one('SELECT * FROM NPCs WHERE NPCID=?', [n.NPCID]), o = { ...src }, f = pick(src, 'field', 'attribute', 'column'); if (typeof f === 'string') o[f] = pick(src, 'new_value', 'value', 'to');
+      for (const [c, k] of [['AttitudeScore', 'attitude'], ['TrustScore', 'trust']]) { // 「+5」或 …_change / …_delta 視為增減量
+        const abs = pick(o, c, k), d = pick(o, k + '_change', k + '_delta', k + '_score_change', k + '_score_delta') ?? (/^[+-]\d/.test(String(abs)) && typeof abs === 'string' ? abs : undefined);
+        if (d !== undefined && Number.isFinite(+d)) { for (const q of Object.keys(o)) if ([normKey(c), k].includes(normKey(q))) delete o[q]; o[c] = (+now[c] || 0) + +d; }
+      }
+      const row = toRow('NPCs', o, { ...ALIAS.NPCs, Profile: ['profile'], ProfileSummary: ['profile_summary'], CurrentStatus: ['current_status', 'new_status', 'status'] }, { ...ctx, update: true }, ['Name']), ch = Object.keys(row).filter(c => String(row[c] ?? '') !== String(now[c] ?? ''));
+      if (!Object.keys(row).length) throw new Error(`${n.Name} 的更新內容沒有能對應的欄位。`); if (!ch.length) return `${n.Name} 的資料與現況相同`;
+      D.update('NPCs', n.NPCID, Object.fromEntries(ch.map(c => [c, row[c]]))); return `更新 ${n.Name}：${ch.join('、')}`;
+    },
+    quest_created: ({ src }) => { const o = { ...src }; if (pick(o, 'quest_status', 'status') === undefined || !known2('Quests', 'Status').includes(pick(o, 'quest_status', 'status'))) { for (const k of Object.keys(o)) if (['status', 'queststatus'].includes(normKey(k))) delete o[k]; o.status = '進行中'; } return addNamed('Quests', o, '任務'); },
+    glossary_discovered: ({ src }) => addNamed('Glossary', pick(src, ...ALIAS.Glossary.Type) === undefined ? { ...src, type: '概念' } : src, '詞條'),
+    bestiary_recorded: ({ src }) => { const t = findTable(/bestiar|monster|creature|beast/i, ['bestiary', 'bestiaries', 'monsters']); if (!t) throw new Error('資料庫裡找不到圖鑑資料表。'); return addNamed(t, src, '圖鑑', {}, { ...ALIAS.Bestiary, [nameColOf(t)]: ALIAS.Bestiary.Name }); },
+    item_gained: ({ src }) => {
+      const T = itemTables(); if (!T) throw new Error('資料庫裡找不到物品資料表。');
+      const name = pick(src, 'item_name', 'name', 'title'); if (!name) throw new Error('JSON 沒有物品名稱。');
+      const who = pick(src, 'npc_id', 'npc_name', 'owner', 'owner_name', 'recipient'), n = who === undefined || isHero({ npc_id: who, name: String(who) }) ? null : resolve(String(who));
+      const own = t => { const o = {}, c = T.owner(t), tc = ['CharacterType', 'OwnerType', 'HolderType'].find(k => D.has(t, k)); if (!n) { if (c) o[c] = S.pid; if (tc) o[tc] = 'Player'; return o; }
+        const nt = tc && D.distinct(t, tc).find(v => /npc/i.test(v)); if (D.has(t, 'NPCID')) o.NPCID = n.NPCID; else if (nt && c !== 'PlayerID') { o[c] = n.NPCID; o[tc] = nt; } else throw new Error(`無法判斷電腦版如何記錄「${n.Name}」持有的物品。`); return o; };
+      const q = +pick(src, 'quantity', 'count', 'amount', 'qty') || 1, hold = T.link ?? T.base, qc = T.qty(hold), nc = nameColOf(T.base), row = toRow(T.base, src, ALIAS.Items, ctx), where = own(hold), W = Object.entries(where);
+      if (row.ItemType === undefined && D.has(T.base, 'ItemType')) row.ItemType = 'Misc';
+      const add = (t, o) => D.insert(t, { ...o, CreatedAt: ts, UpdatedAt: ts }), to = `（${hold}）`;
+      let id; if (T.link) { id = findRow(T.base, nc, goodId(T.base, pick(src, 'item_id')), name)?.[D.pk(T.base)] ?? add(T.base, { ...row, ...(T.owner(T.base) ? own(T.base) : {}), [D.pk(T.base)]: goodId(T.base, pick(src, 'item_id')) }); where[D.fks(T.link).find(f => f.table === T.base).from] = id; }
+      else if (!T.owner(T.base)) warn.push(`${T.base} 沒有持有者欄位，物品已新增，但看不出屬於誰。`);
+      const same = Object.entries(T.link ? where : { ...where, [nc]: name }), old = qc && !/equip|weapon|accessor/i.test(row.ItemType ?? '') && D.one(`SELECT * FROM "${hold}" WHERE ${same.map(([c]) => `"${c}"=?`).join(' AND ')}`, same.map(e => e[1]));
+      if (old) { D.update(hold, old[D.pk(hold)], { [qc]: (+old[qc] || 0) + q }); return `物品「${name}」數量 ${old[qc]} → ${(+old[qc] || 0) + q}${to}`; }
+      add(hold, T.link ? { ...toRow(hold, src, ALIAS.Items, ctx), ...where, ...(qc ? { [qc]: q } : {}) } : { ...row, ...where, [nc]: String(name), [D.pk(T.base)]: findRow(T.base, nc, goodId(T.base, pick(src, 'item_id')), null) ? undefined : goodId(T.base, pick(src, 'item_id')), ...(qc ? { [qc]: q } : {}) });
+      return `新增${n ? ` ${n.Name} 的` : ''}物品：${name} ×${q}${to}`;
+    },
+    quest_history_added: ({ src, desc }) => {
+      const qid = pick(src, 'quest_id'), qt = pick(src, 'quest_title', 'quest_name', 'title');
+      const q = D.one('SELECT QuestID, Title FROM Quests WHERE QuestID=? OR (PlayerID=? AND Title=?)', [qid ?? null, S.pid, qt ?? null]);
+      if (!q) throw new Error(`任務「${qid ?? qt ?? '未指定'}」不存在。`);
+      D.insert('QuestHistory', { ...toRow('QuestHistory', src, { EventDescription: ['event_description', 'description', 'event', 'content'], GameDate: ['game_date', 'date'] }, ctx, ['QuestID']), QuestID: q.QuestID, CreatedAt: ts,
+        EventDescription: String(pick(src, 'event_description', 'description', 'event', 'content') ?? desc) }); cnt.quest++;
+    },
+    intelligence_acquired: ({ src, desc }) => {
+      // 不用 INSERT OR REPLACE：它會先刪除整列，讓 IsLocked、CreatedAt 等欄位遺失。改為「存在則只更新 JSON 有給的欄位」
+      let id = pick(src, 'intelligence_id', 'intel_id', 'id'); if (id !== undefined && goodId('Intelligence', id) === undefined) { warn.push(`情報編號「${id}」不合格式，改用自動編號。`); id = undefined; }
+      const al = { Title: ['title', 'name'], Content: ['content', 'description'], Status: ['status'] }, row = toRow('Intelligence', src, al, { ...ctx, update: true });
+      if (id !== undefined && D.one('SELECT 1 FROM Intelligence WHERE IntelligenceID=?', [id])) { D.update('Intelligence', id, { ...row, UpdatedAt: ts }); cnt.intelUp++; }
+      else { D.insert('Intelligence', { IsActive: 1, IsLocked: 0, ...row, IntelligenceID: id, PlayerID: S.pid, Title: row.Title ?? desc, Status: row.Status ?? '進行中', CreatedAt: ts, UpdatedAt: ts }); cnt.intelNew++; }
+    },
+  };
+  const known2 = (t, c) => [...ENUM.QuestStatus, ...D.distinct(t, c)];
+  // 這些類型本來就只是紀錄：時間、段落、離場狀態已由 segment 直接處理
+  const INFO = ['npc_discovered', 'location_discovered', 'time_change', 'scene_end', 'offscreen_rejected', 'npc_offscreen_state', 'npc_offscreen_plan'];
+  const LABEL = { npc_memory_added: 'NPC 記憶', npc_update: 'NPC 更新', quest_created: '任務', glossary_discovered: '詞條', bestiary_recorded: '圖鑑', item_gained: '物品', quest_history_added: '任務紀錄', intelligence_acquired: '情報' };
+  for (const x of [...logs.filter(x => x.type === 'quest_created'), ...logs.filter(x => x.type !== 'quest_created')]) { // 任務先建，同批的任務紀錄才接得上
+    if (HANDLE[x.type]) attempt(`${LABEL[x.type]}「${x.desc.slice(0, 20)}」`, () => HANDLE[x.type](x)); else if (!INFO.includes(x.type)) only[x.type] = (only[x.type] || 0) + 1;
+  }
+  for (const x of newNpcs) if (x.on) sum.push(`新增 NPC：${x.name}`);
+  if (cnt.quest) sum.push(`新增 ${cnt.quest} 筆任務紀錄`);
+  if (cnt.intelNew) sum.push(`新增 ${cnt.intelNew} 筆情報`);
+  if (cnt.intelUp) sum.push(`更新 ${cnt.intelUp} 筆既有情報`);
+  if (logs.length) sum.push(`寫入 ${logs.length} 筆 JourneyLogs`);
+
+  /* ── 場外同步與同伴狀態機 ── */
+  if (!cfg.Enabled) { if (offs.length) warn.push('場外同步已停用（OffscreenConfigJson.Enabled=false），offscreen_npcs 只保存在段落裡。'); }
+  else if (D.has('NPCOffscreenStates')) {
+    const states = offStates(), last = id => { const a = states.get(id); return a ? a[a.length - 1] : null; };
+    const here = new Set(present.map(resolve).filter(Boolean).map(n => n.NPCID)), placeNow = loc?.Name ?? ln ?? locName(p.CurrentLocationID);
+    const modeOf = e => String(pick(e, 'mode', 'offscreen_mode') ?? '').toLowerCase(), leaving = new Set();
+    offs.forEach(e => { const n = resolve(e); if (n && modeOf(e) === 'depart') leaving.add(n.NPCID); });
+    const newState = o => D.insert('NPCOffscreenStates', { PlayerID: S.pid, SegmentID: segId, CreatedAt: ts, ...o });
+    let miss = 0;
+    for (const n of npcs) {
+      if (leaving.has(n.NPCID)) continue; // 本段明確宣告離場，交給下面處理
+      const st = last(n.NPCID), was = st?.Status ?? 'present';
+      const tracked = +n.IsOffscreenTracked === 1 || (+n.IsCompanion === 1 && cfg.CompanionsTrackedByDefault);
+      if (here.has(n.NPCID)) {
+        if (was === 'offscreen') { // 帶著離場資訊回歸，供【剛回歸的同伴】使用
+          newState({ NPCID: n.NPCID, Status: 'present', MissCount: 0, Since: st.Since, SinceLocation: st.SinceLocation, Goal: st.Goal, Progress: st.Progress, ReturnedAt: when });
+          sum.push(`${n.Name} 回歸`);
+        } else if (tracked && st && st.MissCount) D.update('NPCOffscreenStates', st.StateID, { MissCount: 0 }); // 有出場就重新計數
+      } else if (tracked) {
+        const mc = (st?.MissCount || 0) + 1; miss++;
+        if (was === 'present' && mc >= cfg.MissThreshold) {
+          newState({ NPCID: n.NPCID, Status: 'offscreen', MissCount: mc, Since: when, SinceLocation: placeNow });
+          sum.push(`${n.Name} 連續 ${mc} 段未出場 → 轉為離場`);
+        } else if (st) D.update('NPCOffscreenStates', st.StateID, { MissCount: mc });
+        else newState({ NPCID: n.NPCID, Status: 'present', MissCount: mc });
+      }
+    }
+    if (miss) sum.push(`更新 ${miss} 位 NPC 的離場計數`);
+
+    let acts = 0; const seqOf = {}, seq0 = D.val('SELECT MIN(Seq) FROM NPCOffscreenActions') === 0 ? 0 : 1; // 沿用既有的起始序號
+    for (const e of offs) {
+      const n = resolve(e); if (!n) { warn.push(`offscreen_npcs 的「${pick(e, 'name', 'npc_name', 'npc_id', 'id') ?? '未知'}」在 NPCs 找不到，已略過。`); continue; }
+      const mode = modeOf(e) || 'depart', goal = pick(e, 'goal', 'purpose', 'reason'), prog = pick(e, 'progress'), st = last(n.NPCID);
+      if (modeOf(e) === 'depart' && here.has(n.NPCID)) warn.push(`${n.Name} 同時出現在 present_npcs 與 offscreen_npcs（depart），以離場為準。`);
+      // 行動可以寫成陣列，也可以直接攤在這一層
+      const listed = pick(e, 'actions', 'schedule', 'schedules', 'plan', 'plans');
+      const list = Array.isArray(listed) ? listed : isObj(listed) ? [listed] : pick(e, 'summary', 'action', 'start_at', 'end_at') !== undefined ? [e] : [];
+      if (modeOf(e) === 'depart' && st?.Status !== 'offscreen') {
+        newState({ NPCID: n.NPCID, Status: 'offscreen', MissCount: 0, Since: gameDT(pick(e, 'since', 'start_at') ?? pick(list[0], 'start_at', 'start'), when) || when,
+          SinceLocation: pick(e, 'since_location', 'from_location') ?? pick(list[0], 'from_location') ?? placeNow, Goal: goal ?? null, Progress: prog ?? null });
+        sum.push(`${n.Name} 離場${goal ? '：' + goal : ''}`);
+      } else if (st?.Status === 'offscreen' && (goal !== undefined || prog !== undefined)) {
+        const cur2 = D.one('SELECT * FROM NPCOffscreenStates WHERE NPCID=? AND PlayerID=? ORDER BY rowid DESC LIMIT 1', [n.NPCID, S.pid]);
+        if (cur2.Status === 'offscreen') D.update('NPCOffscreenStates', cur2.StateID, { Goal: goal, Progress: prog });
+      }
+      if (list.length > cfg.MaxSchedulePerSegment) warn.push(`${n.Name} 的排程有 ${list.length} 筆，超過上限 ${cfg.MaxSchedulePerSegment} 筆（仍會寫入）。`);
+      for (const a of list) {
+        const o = isObj(a) ? a : { summary: String(a) }, s0 = gameDT(pick(o, 'start_at', 'start', 'start_time'), when) || when;
+        const mins = +pick(o, 'duration_minutes', 'minutes', 'duration');
+        const e0 = gameDT(pick(o, 'end_at', 'end', 'end_time'), s0) || (mins ? new Date(gms(s0) + mins * 60000).toISOString().slice(0, 19).replace('T', ' ') : s0);
+        const len = (gms(e0) - gms(s0)) / 60000, place = pick(o, 'location', 'location_name', 'to_location');
+        if (len > cfg.MaxActionMinutes) warn.push(`${n.Name} 有一筆行動長達 ${len} 分鐘，超過上限 ${cfg.MaxActionMinutes}（仍會寫入）。`);
+        if (len < 0) warn.push(`${n.Name} 有一筆行動的結束時間早於開始時間（仍會寫入）。`);
+        seqOf[n.NPCID] = (seqOf[n.NPCID] ?? seq0 - 1) + 1;
+        D.insert('NPCOffscreenActions', { PlayerID: S.pid, NPCID: n.NPCID, SourceSegmentID: segId, Seq: seqOf[n.NPCID], Mode: pick(o, 'mode') ?? mode, ActionType: pick(o, 'action_type', 'type') ?? 'stay',
+          FromLocation: pick(o, 'from_location', 'from') ?? null, Location: place ?? null, LocationID: matchLocation(place)?.LocationID ?? null, StartAt: s0, EndAt: e0,
+          Summary: String(pick(o, 'summary', 'description', 'action', 'content') ?? goal ?? ''), Status: 'active', CreatedAt: ts });
+        acts++;
+      }
+      addLog('npc_offscreen_plan', `${n.Name}：${goal ?? pick(list[0], 'summary', 'description', 'action') ?? '場外行動'}`, e);
+    }
+    if (acts) sum.push(`新增 ${acts} 筆場外行動`);
+  }
+  const onlyTxt = Object.entries(only).map(([k, v]) => `${k}×${v}`).join('、');
+  if (onlyTxt) warn.push(`以下類型沒有對應的資料表，只寫入 JourneyLogs：${onlyTxt}`);
+  return { sum, warn, segId, no, newNpcs };
+}
+/* ── 步驟一：把 JSON 攤成表單。每次輸入都直接改 S.turn.j 並同步回草稿，中途離開也不會遺失 ── */
+const LOG_L = { time_change: '時間變化', location_discovered: '發現地點', npc_discovered: '認識 NPC', glossary_discovered: '發現詞條', intelligence_acquired: '取得情報', npc_memory_added: 'NPC 記憶', npc_update: 'NPC 更新', scene_end: '場景結束',
+  npc_offscreen_state: '場外狀態', npc_offscreen_plan: '場外行動', quest_created: '新任務', quest_history_added: '任務紀錄', offscreen_rejected: '場外駁回', item_gained: '獲得物品', bestiary_recorded: '圖鑑' };
+const LOG_NEW = { npc_memory_added: { npc_name: '', event_description: '', importance_level: 1 }, npc_discovered: { name: '', title: '', description: '' }, npc_update: { npc_name: '', current_status: '' }, item_gained: { item_name: '', item_type: 'Misc', quantity: 1, item_description: '' },
+  quest_created: { title: '', description: '', completion_goal: '' }, quest_history_added: { quest_title: '', event_description: '' }, intelligence_acquired: { title: '', content: '', source: '' }, location_discovered: { name: '', description: '', parent_location: '' }, glossary_discovered: { name: '', description: '' } };
+const JL = { content: '內容', summary: '摘要', gamedate: '日期', gametime: '時間', locationname: '地點', location: '地點', name: '名稱', npcid: 'NPC 編號', npcname: 'NPC', id: '編號', action: '動作', actions: '行動', combatsummary: '戰鬥摘要', staminadelta: '體力變化', injurystate: '傷勢', morale: '士氣', tacticalnote: '戰術備註',
+  title: '標題', description: '說明', status: '狀態', type: '類型', questid: '任務編號', questtitle: '任務', eventdescription: '發生了什麼', importancelevel: '重要度', importance: '重要度', itemname: '物品', itemtype: '物品類型', itemdescription: '物品說明', quantity: '數量', source: '來源', credibility: '可信度', category: '分類', magnitude: '重要程度',
+  relatedlocations: '相關地點', relatedcharacters: '相關角色', parentlocation: '上層地點', goal: '目的', progress: '進度', mode: '模式', startat: '開始', endat: '結束', attributes: '屬性', strength: '力量', agility: '敏捷', endurance: '體質', intelligence: '智力', updates: '更新內容', currentstatus: '目前狀態', completiongoal: '完成條件', rewardcopper: '獎勵（銅幣）',
+  personality: '個性', appearance: '外貌', active: '啟用', data: '資料', timeofday: '時段', presentnpcs: '在場 NPC', offscreennpcs: '場外 NPC', activeencounters: '交戰中的敵人', memory: '記憶', item: '物品', npc: 'NPC', quest: '任務', term: '詞條', profile: '背景' };
+const jAt = (o, p) => p.reduce((x, k) => x?.[k], o), jPath = p => `data-p="${esc(JSON.stringify(p))}"`, realKey = (o, k) => Object.keys(o).find(x => normKey(x) === normKey(k)) ?? k;
+const jLabel = k => typeof k === 'number' ? `第 ${k + 1} 項` : JL[normKey(k)] ? `${JL[normKey(k)]}` : String(k);
+const rmBtn = p => `<button class="btn sm" data-act="jDel" ${jPath(p)}>移除</button>`;
+function jField(p, v, label = jLabel(p.at(-1))) {
+  if (Array.isArray(v)) return `<fieldset class="jgrp"><legend>${esc(label)}</legend>${v.map((x, i) => isObj(x) ? `<div class="note"><div class="row mb-1.5"><b class="grow">${esc(npcName(x) || `第 ${i + 1} 項`)}</b>${rmBtn([...p, i])}</div>${jObj([...p, i], x)}</div>`
+    : `<div class="row mb-2"><div class="grow">${jInput([...p, i], x, `${label} ${i + 1}`)}</div>${rmBtn([...p, i])}</div>`).join('')}<button class="btn sm" data-act="jAdd" ${jPath(p)}>＋ 加入一項</button></fieldset>`;
+  if (isObj(v)) return `<fieldset class="jgrp"><legend>${esc(label)}</legend>${jObj(p, v) || '<p class="dim">（空的）</p>'}</fieldset>`;
+  return `<label class="f"><span>${esc(label)}</span>${jInput(p, v)}</label>`;
+}
+function jInput(p, v, aria) {
+  const at = `${jPath(p)} data-ty="${v === null ? 'null' : typeof v}" ${aria ? `aria-label="${esc(aria)}"` : ''}`, k = normKey(p.at(-1)), t = v === null ? '' : String(v);
+  if (typeof v === 'boolean') return `<select ${at}><option value="true" ${v ? 'selected' : ''}>是</option><option value="false" ${v ? '' : 'selected'}>否</option></select>`;
+  if (typeof v === 'string' && (t.length > 20 || t.includes('\n') || /content|description|summary|action|note|goal|reason|status|memory/.test(k) || typeof p.at(-1) === 'number')) return `<textarea ${at} rows="${Math.min(12, Math.max(2, Math.ceil(t.length / 20)))}">\n${esc(t)}</textarea>`;
+  return `<input ${at} ${typeof v === 'number' ? 'inputmode="decimal"' : ''} ${/location/.test(k) && !/id$/.test(k) ? 'list="locs"' : ''} value="${esc(t)}">`;
+}
+const jObj = (p, o, skip = []) => Object.keys(o).filter(k => !skip.includes(normKey(k))).map(k => jField([...p, k], o[k])).join('');
+function loadTurn() {
+  if (!draft.json.trim()) throw new Error('請先貼上 AI 回傳的 JSON。');
+  const { j, fixed } = parseTurn(draft.json);
+  if (!isObj(j.segment)) throw new Error('JSON 裡沒有 segment 物件。');
+  for (const n of arr(j.segment.present_npcs)) if (isObj(n) && typeof n.combat_summary === 'string' && isObj(jp(n.combat_summary))) n.combat_summary = jp(n.combat_summary);
+  S.turn = { j, fixed }; S.preview = null;
+}
+function syncTurn() { draft.json = JSON.stringify(S.turn.j, null, 2); saveDraft(); const e = $('#js'); if (e) e.value = draft.json; }
+function locHint() {
+  const sg = S.turn.j.segment, ln = pick(sg, 'locationName'), box = $('#locHint'); if (!box) return;
+  const isNew = arr(S.turn.j.journey_logs).some(l => isObj(l) && l.type === 'location_discovered' && pick(logSrc(l), ...ALIAS.Locations.Name) === ln), m = matchLocation(ln);
+  box.innerHTML = !ln ? '沒有填地點，主角位置維持不變。' : isNew ? '這是新地點，會一起加進地圖。' : m ? `對應到：${esc(locPath(m.LocationID))}` : `資料庫沒有這個地點，寫入後不會出現在地圖上。<br><button class="btn sm mt-1.5" data-act="jNewLoc">加為新地點</button>`;
+}
+function openReview() {
+  const old = sheet?.review ? { y: $('.sbody', sheet.root).scrollTop, o: $$('details[data-dk]', sheet.root).filter(d => d.open).map(d => d.dataset.dk) } : S.turn.view, open = new Set(old?.o ?? ['act', 'npc', 'log']);
+  const j = S.turn.j, g = j.segment, P = k => ['segment', realKey(g, k)], val = k => { const v = g[realKey(g, k)]; return v ?? ''; }, res = makeResolver(npcsOf());
+  const fold = (k, l, n, html) => `<details class="fold" data-dk="${k}" ${open.has(k) ? 'open' : ''}><summary>${l}${n === null ? '' : `（${n}）`}</summary><div class="pb-3">${html}</div></details>`;
+  const A = k => arr(g[k]), known = ['content', 'summary', 'gamedate', 'gametime', 'locationname', 'actions', 'presentnpcs', 'offscreennpcs', 'activeencounters'], rest = jObj(['segment'], g, known), other = jObj([], j, ['segment', 'thought', 'journeylogs', 'narrativecommands']);
+  const npc = (k, l) => A(k).map((n, i) => { const p = ['segment', k, i], hit = res(n); return `<div class="note"><div class="row mb-1.5"><b class="grow">${esc(npcName(n) || '未命名')} ${hit ? '<span class="tag on">資料庫已有</span>' : '<span class="tag off">新 NPC</span>'}</b>${rmBtn(p)}</div>${isObj(n) ? jObj(p, n) : jInput(p, n, l)}</div>`; }).join('');
+  openSheet('調整內容（1/2）', `<datalist id="locs">${locOpts().map(l => `<option value="${esc(l.l)}">`).join('')}</datalist>
+    ${S.turn.fixed ? '<div class="note">JSON 有換行或多餘逗號的問題，已自動修正。</div>' : ''}
+    <label class="f"><span>正文</span><textarea class="prose-in" ${jPath(P('content'))} data-ty="string" rows="12">\n${esc(val('content'))}</textarea></label>
+    <label class="f"><span>摘要</span><textarea ${jPath(P('summary'))} data-ty="string" rows="3">\n${esc(val('summary'))}</textarea></label>
+    <div class="g2"><label class="f"><span>日期</span><input ${jPath(P('gameDate'))} data-ty="string" value="${esc(val('gameDate'))}" placeholder="2826-11-15"></label><label class="f"><span>時間</span><input ${jPath(P('gameTime'))} data-ty="string" value="${esc(val('gameTime'))}" placeholder="19:05"></label></div>
+    <label class="f mb-0"><span>地點</span><input ${jPath(P('locationName'))} data-ty="string" list="locs" id="jLoc" value="${esc(val('locationName'))}"></label><div class="dim mt-1 mb-4" id="locHint"></div>
+    ${fold('act', '建議行動', A('actions').length, `${A('actions').map((a, i) => `<div class="row mb-2"><div class="grow">${isObj(a) ? jObj(['segment', 'actions', i], a) : jInput(['segment', 'actions', i], a, `建議行動 ${i + 1}`)}</div>${rmBtn(['segment', 'actions', i])}</div>`).join('')}<button class="btn sm" data-act="jAdd" ${jPath(['segment', 'actions'])}>＋ 加入行動</button>`)}
+    ${fold('npc', '在場 NPC', A('present_npcs').length, `${npc('present_npcs', 'NPC')}<button class="btn sm" data-act="jAdd" ${jPath(['segment', 'present_npcs'])}>＋ 加入 NPC</button>`)}
+    ${A('offscreen_npcs').length ? fold('off', '場外 NPC', A('offscreen_npcs').length, npc('offscreen_npcs', '場外 NPC')) : ''}
+    ${A('active_encounters').length ? fold('enc', '交戰中的敵人', A('active_encounters').length, jField(['segment', 'active_encounters'], A('active_encounters'), '')) : ''}
+    ${fold('log', '紀錄', arr(j.journey_logs).length, `${arr(j.journey_logs).map((l, i) => { if (!isObj(l)) return ''; const q = logSrc(l), t = String(l.type ?? l.log_type ?? '未知'), d = pick(q, 'name', 'npc_name', 'item_name', 'title', 'term', 'description', 'event_description', 'content', 'memory');
+      return `<details class="note" data-dk="log${i}" ${open.has('log' + i) ? 'open' : ''}><summary class="min-h-8 cursor-pointer"><b>${esc(LOG_L[t] ?? t)}</b> ${esc(typeof d === 'object' ? '' : String(d ?? '').slice(0, 30))}</summary><div class="mt-3">${jObj(['journey_logs', i], l, ['type', 'logtype'])}${rmBtn(['journey_logs', i])}</div></details>`; }).join('')}
+      <select id="jLogNew" aria-label="加入一筆紀錄"><option value="">＋ 加入一筆紀錄…</option>${Object.keys(LOG_NEW).map(k => `<option value="${k}">${LOG_L[k]}</option>`).join('')}</select>`)}
+    ${arr(j.narrative_commands).length ? fold('cmd', '劇情指令', j.narrative_commands.length, jField(['narrative_commands'], j.narrative_commands, '')) : ''}
+    ${rest || other ? fold('etc', '其他欄位', null, rest + other) : ''}
+    ${j._thought !== undefined ? fold('th', 'AI 思考紀錄', null, jField(['_thought'], j._thought, '')) : ''}`,
+    '<button class="btn pri full" data-act="toConfirm">下一步：確認異動</button>', { review: true });
+  locHint(); if (old) $('.sbody', sheet.root).scrollTop = old.y;
+}
+/* ── 步驟二：試跑一次再 ROLLBACK，列出真正會發生的異動 ── */
+function cleanTurn(j) { // 去掉使用者加了卻沒填的空白項目
+  const c = JSON.parse(JSON.stringify(j)), g = c.segment;
+  if (Array.isArray(g.actions)) g.actions = g.actions.filter(a => isObj(a) ? optText(a).trim() : String(a ?? '').trim());
+  if (Array.isArray(g.present_npcs)) g.present_npcs = g.present_npcs.filter(n => npcName(n) || pick(n, 'npc_id', 'id'));
+  return c;
+}
+function openConfirm(keep) {
+  const y = keep ? $('.sbody', sheet.root).scrollTop : 0; if (sheet?.review) S.turn.view = { y: $('.sbody', sheet.root).scrollTop, o: $$('details[data-dk]', sheet.root).filter(d => d.open).map(d => d.dataset.dk) };
+  try { const j = cleanTurn(S.turn.j); S.preview = { ...D.tx(() => applyTurn(j, S.skip), true), j }; } catch (e) { S.preview = { err: humanErr(e) }; }
+  showConfirm(); $('.sbody', sheet.root).scrollTop = y;
+}
+function showConfirm() {
+  const pv = S.preview;
+  openSheet('確認異動（2/2）', `<div id="pv">${pv.err ? `<div class="note b"><b>無法寫入，資料庫沒有變動</b><p>${esc(pv.err)}</p></div>` : `<div class="note"><b>確認後會執行</b><ul>${pv.sum.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      ${pv.newNpcs.length ? `<div class="note"><b>資料庫裡還沒有的 NPC</b><p class="dim">打勾的會新增到 NPCs。路人不想留就取消。</p>${pv.newNpcs.map(n => `<label class="check"><input type="checkbox" data-npc="${esc(n.name)}" ${n.on ? 'checked' : ''}><span>${esc(n.name)}</span></label>`).join('')}</div>` : ''}
+      ${pv.warn.length ? `<div class="note w"><b>請留意</b><ul>${pv.warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`}</div>`,
+    `<div class="g2"><button class="btn" data-act="closeSheet">回去調整</button><button class="btn pri" data-act="commit" ${pv.err ? 'disabled' : ''}>確認寫入</button></div>`, { onBack: openReview });
+}
+function startReview() { S.jsErr = ''; try { loadTurn(); } catch (e) { S.jsErr = humanErr(e); render(); $('#jsErr')?.scrollIntoView({ block: 'center' }); return; } render(); openReview(); }
+async function doCommit(btn) {
+  const pv = S.preview; if (!pv?.j) return; btn.disabled = true;
+  const before = exportBytes();
+  let r; try { r = D.tx(() => applyTurn(pv.j, S.skip)); }
+  catch (e) { S.preview = { err: humanErr(e) }; return showConfirm(); }
+  S.undo = { bytes: before, no: r.no, draft: { ...draft } }; IDB.put('undo', S.undo).catch(() => {});
+  draft = { action: '', json: '' }; lsSet('trpg.draft', draft); S.preview = null; S.turn = null; S.skip = new Set(); closeSheet(true);
+  await persist(); render(); scrollTo(0, 0); if (!S.saveErr) playSeal(r.no);
+}
+async function doUndo() {
+  if (!S.undo || !confirm(`復原第 ${S.undo.no} 段的寫入，回到寫入前的狀態？`)) return;
+  openBytes(S.undo.bytes); draft = S.undo.draft; lsSet('trpg.draft', draft); S.undo = null; IDB.del('undo').catch(() => {});
+  await persist(); render(); toast('已復原到寫入前');
+}
+
+/* ════════════════════════════════════════════════════════════════
+   6. 檔案匯入 / 匯出 / 恢復
+   ════════════════════════════════════════════════════════════════ */
+async function importFile(f) {
+  if (!f) return;
+  const hasWork = S.db ? !S.exported : S.pending && !S.pending.exported;
+  if (hasWork && !confirm('目前有尚未匯出的進度。匯入新檔會蓋掉它，確定要繼續嗎？')) return;
+  try {
+    const b = new Uint8Array(await f.arrayBuffer());
+    if (/-(wal|shm)$/i.test(f.name)) throw new Error('這是 SQLite 的附屬檔，請選擇主要的 .db 檔。');
+    if (new TextDecoder().decode(b.slice(0, 15)) !== 'SQLite format 3') throw new Error('這不是 SQLite 資料庫檔。');
+    const probe = new S.SQL.Database(b); let miss;
+    try { const t = new Set((probe.exec("SELECT name FROM sqlite_master WHERE type='table'")[0]?.values || []).flat()); miss = ['Players', 'Chapters', 'StorySegments', 'NPCs', 'JourneyLogs'].filter(x => !t.has(x)); if (!miss.length && !probe.exec('SELECT 1 FROM Players LIMIT 1').length) throw new Error('Players 資料表是空的。'); } finally { probe.close(); }
+    if (miss.length) throw new Error('缺少資料表：' + miss.join('、'));
+    openBytes(b);
+    Object.assign(S, { name: f.name.replace(/\.(db|sqlite3?)$/i, '').replace(/(_\d{8}_\d{4})+$/, ''), wal: b[18] === 2, preview: null, undo: null, turn: null, jsErr: '', loc: null, locQ: '', segChap: '', open: new Set(), lastRead: null });
+    IDB.del('undo').catch(() => {});
+    S.pid = D.val(`SELECT PlayerID FROM Players ORDER BY ${D.has('Players', 'UpdatedAt') ? 'UpdatedAt DESC,' : ''} rowid DESC LIMIT 1`);
+    await persist(true); // 內容與原檔相同，視為沒有未匯出的變更
+    navigator.storage?.persist?.().catch(() => {});
+    S.tab = 'go'; render(); if (!S.saveErr) toast('已載入 ' + f.name);
+  } catch (e) { toast('無法匯入：' + (e?.message || e), true); render(); }
+}
+async function restore(silent) {
+  try {
+    const a = await IDB.get('autosave'); if (!a) return toast('沒有可恢復的暫存', true);
+    openBytes(a.bytes); Object.assign(S, { name: a.name, pid: a.pid, wal: a.wal, exported: a.exported, savedAt: a.savedAt, pending: null });
+    S.undo = await IDB.get('undo').catch(() => null) || null;
+    try { sessionStorage.setItem('trpg.alive', '1'); } catch { /* 可忽略 */ }
+    render(); toast(silent ? '已接回剛才的進度' : '已恢復上次的進度');
+  } catch (e) { toast('恢復失敗：' + (e?.message || e), true); }
+}
+const outName = () => { const d = new Date(); return `${S.name}_${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}.db`; };
+async function doExport(share) {
+  const name = outName(), bytes = exportBytes();
+  if (share) {
+    try { await navigator.share({ files: [new File([bytes], name, { type: 'application/octet-stream' })] }); }
+    catch (e) { if (e.name !== 'AbortError') toast('分享失敗：' + e.message, true); return; }
+  } else {
+    const u = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' })), a = Object.assign(document.createElement('a'), { href: u, download: name });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+  }
+  await persist(true); render(); toast('已匯出 ' + name);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   7. 通用表單：只回傳「真的被改過」的欄位
+   ════════════════════════════════════════════════════════════════ */
+const fText = (k, l) => ({ k, l, t: 'text' }), fArea = (k, l, r = 4) => ({ k, l, t: 'area', r }), fNum = (k, l) => ({ k, l, t: 'num' }),
+  fBool = (k, l) => ({ k, l, t: 'bool' }), fDate = (k, l) => ({ k, l, t: 'date' }), fJson = (k, l, r = 4) => ({ k, l, t: 'json', r }), fSel = (k, l, o, x = true) => ({ k, l, t: 'sel', o, x });
+function formHTML(fields, row, table) {
+  return fields.filter(f => D.has(table, f.k)).map(f => {
+    const v = row[f.k], at = `data-k="${f.k}"`; let el;
+    if (f.t === 'area' || f.t === 'json') el = `<textarea ${at} rows="${f.r}" ${f.t === 'json' ? 'spellcheck="false"' : ''}>\n${esc(v)}</textarea>`;
+    else if (f.t === 'bool') el = `<select ${at}><option value="1" ${+v === 1 ? 'selected' : ''}>是</option><option value="0" ${+v === 1 ? '' : 'selected'}>否</option></select>`;
+    else if (f.t === 'sel') {
+      const o = f.o.map(x => isObj(x) ? x : { v: x, l: x }); if (v != null && v !== '' && !o.some(x => String(x.v) === String(v))) o.unshift({ v, l: v });
+      el = `<select ${at} ${f.x ? 'data-custom' : ''}><option value="">（未設定）</option>${o.map(x => `<option value="${esc(x.v)}" ${v != null && String(x.v) === String(v) ? 'selected' : ''}>${esc(x.l)}</option>`).join('')}${f.x ? '<option value="__custom">＋ 自訂值…</option>' : ''}</select>`;
+    } else el = `<input ${at} type="text" ${f.t === 'num' ? 'inputmode="decimal"' : ''} value="${esc(v)}" ${f.t === 'date' ? 'placeholder="2826-11-15 10:14:00"' : ''}>`;
+    return `<label class="f ${f.half && f.t !== 'date' ? '' : 'full'}"><span>${esc(f.l)}</span>${el}</label>`;
+  }).join('');
+}
+const half = (...fs) => fs.map(f => ({ ...f, half: true }));
+function mountForm(root) { $$('[data-k]', root).forEach(el => { el._o = el.value; }); }
+const dirtyForm = root => $$('input,textarea,select', root).some(el => el._o !== undefined && el.value !== el._o);
+function collect(root, fields, row, table, all = false) {
+  const out = {};
+  for (const f of fields) {
+    const el = $(`[data-k="${f.k}"]`, root); if (!el || (!all && el.value === el._o)) continue;
+    let v = el.value; const col = D.cols(table).find(c => c.name === f.k);
+    if (v === '' && f.t === 'sel' && col?.notnull) throw new Error(`「${f.l}」是必填欄位，請選擇或自訂一個值`);
+    if (v === '') { out[f.k] = row[f.k] === '' ? '' : null; if (all && f.t !== 'num') out[f.k] = undefined; continue; }
+    if (f.t === 'num' || f.t === 'bool') { v = Number(v); if (!Number.isFinite(v)) throw new Error(`「${f.l}」要填數字`); if (D.isInt(col) && !Number.isInteger(v)) throw new Error(`「${f.l}」要填整數`); }
+    else if (f.t === 'date') { const g = gameDT(v); if (!g) throw new Error(`「${f.l}」格式應為 YYYY-MM-DD HH:MM:SS`); v = g; }
+    else if (f.t === 'json') { try { JSON.parse(v); } catch { throw new Error(`「${f.l}」不是有效的 JSON`); } }
+    if (typeof v === 'string' && String(row[f.k] ?? '').includes('\r\n')) v = v.replace(/\r?\n/g, '\r\n');
+    out[f.k] = v;
+  }
+  return out;
+}
+const enumOpts = (known, t, c) => [...new Set([...known, ...D.distinct(t, c).map(String)])];
+const todOpts = () => [...new Set([...TOD_ALL, ...D.distinct('StorySegments', 'TimeOfDay')])];
+const locOpts = () => D.has('Locations') ? D.q('SELECT LocationID v, Name l FROM Locations ORDER BY Name') : [];
+
+/* 全螢幕編輯頁；支援 Android 返回鍵 */
+let sheet = null;
+function openSheet(title, body, foot = '', opt = {}) {
+  const h = $('#sheetHost'), first = !sheet;
+  h.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="shead"><button class="btn sm" data-act="closeSheet">返回</button><h2 class="h grow min-w-0">${esc(title)}</h2><button class="btn sm" data-act="display">文字</button></div>
+    <div class="sbody"><div class="wrap">${body}</div></div>${foot ? `<div class="sfoot"><div class="wrap">${foot}</div></div>` : ''}</div>`;
+  sheet = opt; sheet.root = h.firstElementChild; mountForm(sheet.root); document.body.style.overflow = 'hidden';
+  if (first) { sheetFrom = document.activeElement; history.pushState({ sheet: 1 }, ''); }
+  $('[data-act=closeSheet]', h).focus({ preventScroll: true });
+}
+let sheetFrom = null;
+function killSheet() { sheet = null; $('#sheetHost').innerHTML = ''; document.body.style.overflow = ''; if (sheetFrom?.isConnected) sheetFrom.focus({ preventScroll: true });
+  if (S.tab === 'story' && S.lastRead) { const b = segEl(S.lastRead); b?.scrollIntoView({ block: 'nearest' }); b?.focus({ preventScroll: true }); S.lastRead = null; } } // 回到剛才讀到的那一段
+function closeSheet(force) { if (sheet) { sheet.force = force; history.back(); } }
+addEventListener('popstate', () => {
+  if (!sheet) return;
+  if (!sheet.force && sheet.onBack) { history.pushState({ sheet: 1 }, ''); sheet.onBack(); return; }
+  if (!sheet.force && (dirtyForm(sheet.root) || sheet.touched) && !confirm('有尚未儲存的修改，確定要離開？')) { history.pushState({ sheet: 1 }, ''); return; }
+  killSheet();
+});
+const saveBtn = (act, label = '儲存', data = '') => `<button class="btn pri full" data-act="${act}" ${data}>${label}</button>`;
+
+/* ════════════════════════════════════════════════════════════════
+   8. 畫面
+   ════════════════════════════════════════════════════════════════ */
+const TABS = [['go', '推進', '<path d="M20 3C12 4 7.5 9 6.5 16.5L4 21M6.5 16.5c6 .5 11-4 13.5-13.5M9.5 12.5h5"/>'],
+  ['hero', '主角', '<path d="M20 3l-1.5 5.5-8 8-3-3 8-8zM5 12l7 7M8 16l-4.5 4.5"/>'],
+  ['story', '劇情', '<path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/>'],
+  ['npc', 'NPC', '<path d="M12 3C8 3 6 6.5 6 10c0 2-.5 3-1.5 4.5h15C18.5 13 18 12 18 10c0-3.5-2-7-6-7zM9.5 9.5a2.5 3 0 005 0M3.5 21c.5-3 2.5-5 5-6.5M20.5 21c-.5-3-2.5-5-5-6.5"/>'],
+  ['tool', '工具', '<path d="M3 11c0-4 2-6 4.5-6h9C19 5 21 7 21 11v8.5H3zM3 11h7M14 11h7M10 9.5h4v4h-4z"/>']];
+function header() {
+  $('#tabs').innerHTML = TABS.map(([k, l, s]) => `<button data-act="tab" data-v="${k}" ${S.tab === k || (k === 'tool' && S.tab === 'map') ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${l}</button>`).join('');
+  const t = $('#hdState');
+  if (!S.db) { $('#hdTitle').textContent = '跑團推進器'; $('#hdSub').textContent = S.SQL ? '尚未載入資料庫' : '正在載入 SQLite 引擎…'; t.textContent = '未載入'; t.className = 'tag'; return; }
+  const p = player();
+  $('#hdTitle').textContent = p.Name; $('#hdSub').textContent = `${hm(p.CurrentGameDate)} ${p.CurrentTimeOfDay ?? ''}`;
+  const c = new Date(S.savedAt || Date.now());
+  [t.textContent, t.className] = S.saveErr ? ['暫存失敗', 'tag bad'] : S.exported ? ['已同步', 'tag on'] : ['未匯出', 'tag off'];
+  t.title = `最後暫存 ${p2(c.getHours())}:${p2(c.getMinutes())}`;
+}
+function render() {
+  header(); const v = $('#view');
+  if (!S.db) { v.innerHTML = welcome(); return; }
+  try { v.innerHTML = { go: vGo, hero: vHero, story: vStory, map: vMap, npc: vNpc, tool: vTool }[S.tab](); mountForm(v); if (S.tab === 'npc') drawNpcs(); if (S.tab === 'map') drawMap(); }
+  catch (e) { console.error(e); v.innerHTML = `<div class="note b"><b>這一頁無法顯示</b><p>${esc(humanErr(e))}</p><p>資料沒有被更動，仍可到「工具」匯出。</p></div>`; }
+}
+const restoreCard = () => S.pending ? `<div class="note w"><b>${S.pending.exported ? '找到上次的暫存' : '找到上次未匯出的進度'}</b>
+  <p>${esc(S.pending.name)}，暫存於 ${esc(new Date(S.pending.savedAt).toLocaleString('zh-TW', { hour12: false }))}</p>
+  <button class="btn warn full mt-2.5" data-act="restore">恢復上次${S.pending.exported ? '' : '未匯出'}進度</button></div>` : '';
+function welcome() {
+  if (S.fatal) return `<div class="note b"><b>SQLite 引擎載入失敗</b><p>${esc(S.fatal)}</p><button class="btn full mt-2.5" data-act="reload">重新載入</button></div>`;
+  return `${circleSVG('hero-circle')}${restoreCard()}<div class="card stack"><h2 class="h">匯入資料庫開始</h2>
+  <p>選擇電腦版的 <b>.db</b> 檔。檔案只在這支手機的瀏覽器裡處理，不會上傳。</p>
+  <button class="btn pri full" data-act="import" ${S.SQL ? '' : 'disabled'}>${S.SQL ? '匯入 .db 檔案' : '準備中…'}</button>
+  <p class="dim">複製 .db 前請先關閉電腦版軟體，確保最新進度都已寫進檔案。</p></div>`;
+}
+/* ── 分頁 1：推進 ── */
+function vGo() {
+  const seg = lastSeg(), acts = arr(jp(seg?.AvailableActions, []));
+  return `${S.undo ? `<div class="note row"><span class="grow">第 ${S.undo.no} 段已寫入。</span><button class="btn sm" data-act="undo">復原這次寫入</button></div>` : ''}
+  <section class="card stack"><h2 class="h">1. 產生 Prompt</h2>
+    ${seg ? `<details class="fold"><summary>上一段：第 ${seg.SegmentNumber} 段</summary><div class="story pb-3">${esc(seg.Content)}</div></details>` : ''}
+    <label class="f mb-0"><span>玩家執行的動作</span><textarea id="act" rows="4" placeholder="輸入主角要做的事，或點選下方建議再修改">\n${esc(draft.action)}</textarea></label>
+    ${acts.length ? `<div class="stack">${acts.map((a, i) => `<button class="opt" data-act="useAct" data-i="${i}">${esc(optText(a))}</button>`).join('')}</div>` : '<p class="dim">上一段沒有建議行動。</p>'}
+    <button class="btn pri full" data-act="copy">📋 複製完整 Prompt</button>
+    <details class="fold" open><summary>Prompt 預覽</summary><pre class="prompt" id="pp" tabindex="0">${esc(buildPrompt(draft.action))}</pre></details>
+  </section>
+  <section class="card stack"><h2 class="h">2. 匯入 AI 回傳的 JSON</h2>
+    <label class="f mb-0"><span>貼上後會先逐欄顯示，調整好才寫進資料庫</span><textarea id="js" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="貼上整段回覆，前後多餘的文字會自動忽略">\n${esc(draft.json)}</textarea></label>
+    <div class="g2"><button class="btn" data-act="paste">從剪貼簿貼上</button><button class="btn" data-act="clearJson">清空</button></div>
+    ${S.jsErr ? `<div class="note b" id="jsErr"><b>無法讀取，資料庫沒有變動</b><p>${esc(S.jsErr)}</p></div>` : ''}
+    <button class="btn pri full" data-act="review">檢視並調整內容</button>
+  </section>`;
+}
+/* ── 分頁 2：主角 ── */
+// 階級顏色由低到高，像稀有度一樣一眼看出強弱
+const TIER_COLOR = ['#aab3cf', '#9ed6a4', '#6fcfc4', '#74bdf0', '#9aa8ff', '#c39bf5', '#ee93d3', '#ff9a94', '#ffb566', '#ffe08a'];
+function tierOf(p, v) {
+  const c = jp(p.AttributeConfigJson, {}); let T = arr(pick(c, 'Tiers')).map(t => [pick(t, 'Name', 'Label', 'Title', 'TierName'), +(pick(t, 'Min', 'MinValue', 'From', 'Start') ?? NaN), +(pick(t, 'Max', 'MaxValue', 'To', 'End') ?? NaN)]).filter(t => t[0]);
+  if (!T.length) T = TIER_DEFAULT;
+  if (T.every(t => isNaN(t[1]))) { let lo = 0; T = T.map(t => { const r = [t[0], lo, t[2]]; lo = t[2] + 1; return r; }); } // 只有上限
+  T = T.map((t, i) => isNaN(t[2]) ? [t[0], t[1], T[i + 1] ? T[i + 1][1] - 1 : Infinity] : t); // 只有下限
+  const i = T.findIndex(t => v >= t[1] && v <= t[2]);
+  return i >= 0 ? [T[i][0], TIER_COLOR[Math.min(9, Math.round(i * 9 / Math.max(1, T.length - 1)))]] : v > Math.max(...T.map(t => t[2])) ? ['超出上限', TIER_COLOR[9]] : ['未分級', TIER_COLOR[0]];
+}
+const HERO = () => [...half(fText('Name', '名稱'), fText('Race', '種族'), fNum('Age', '年齡'), fText('Gender', '性別')), fArea('Background', '背景', 4),
+  ...half(fDate('CurrentGameDate', '遊戲時間'), fSel('CurrentTimeOfDay', '時段', todOpts()), fSel('CurrentLocationID', '目前位置', locOpts(), false), fBool('IsHighPressure', '高壓生存模式'),
+    fNum('CurrentHP', 'HP'), fNum('MaxHP', 'HP 上限'), fNum('CurrentMP', 'MP'), fNum('MaxMP', 'MP 上限'), fNum('CurrentSP', 'SP'), fNum('MaxSP', 'SP 上限'),
+    fNum('CurrentStamina', 'Stamina'), fNum('MaxStamina', 'Stamina 上限'), fNum('Strength', '力量'), fNum('Agility', '敏捷'), fNum('Endurance', '體質'), fNum('Intelligence', '智力'), fNum('TotalCopper', '持有銅幣')),
+  fJson('OffscreenConfigJson', '場外同步設定（OffscreenConfigJson）', 5)];
+const grid = html => `<div class="g2">${html.replace(/class="f full"/g, 'class="f" style="grid-column:1/-1"')}</div>`;
+function vHero() {
+  const p = player(), all = D.q('SELECT PlayerID, Name FROM Players'), cfg = jp(p.AttributeConfigJson, {});
+  const bar = (l, a, b, c) => `<div><div class="row"><span class="grow">${l}</span><span class="dim">${esc(p[a] ?? '－')} / ${esc(p[b] ?? '－')}</span></div><div class="bar"><i style="--c:${c};width:${Math.max(0, Math.min(100, 100 * p[a] / p[b] || 0))}%"></i></div></div>`;
+  const at = (l, k) => { const [t, c] = tierOf(p, +p[k] || 0); return `<div class="attr" style="--c:${c}"><div class="dim">${l}</div><div class="row flex-wrap gap-y-0"><b class="grow">${esc(p[k] ?? '－')}</b><span class="tier">${esc(t)}</span></div></div>`; };
+  const cap = [['凡人上限', 'MortalMax'], ['絕對上限', 'AbsoluteMax']].map(([l, k]) => pick(cfg, k) !== undefined ? `${l} ${pick(cfg, k)}` : '').filter(Boolean).join('，');
+  const ses = D.has('GameSessions') ? D.q(`SELECT * FROM GameSessions ${D.has('GameSessions', 'PlayerID') ? 'WHERE PlayerID=?' : ''} ORDER BY rowid DESC LIMIT 5`, D.has('GameSessions', 'PlayerID') ? [S.pid] : []) : [];
+  return `${all.length > 1 ? `<label class="f"><span>目前主角</span><select id="pidSel">${all.map(x => `<option value="${esc(x.PlayerID)}" ${x.PlayerID === S.pid ? 'selected' : ''}>${esc(x.Name)}</option>`).join('')}</select></label>` : ''}
+  <section class="card stack"><h2 class="h">${esc(p.Name)}</h2><p class="dim">${esc([p.Race, p.Gender, p.Age != null ? p.Age + ' 歲' : ''].filter(Boolean).join('，'))}</p>
+    <p>${esc(hm(p.CurrentGameDate))} ${esc(weekday(p.CurrentGameDate))} ${esc(p.CurrentTimeOfDay ?? '')}<br>${locName(p.CurrentLocationID) ? `<button class="link underline" data-act="loc" data-jump="1" data-id="${esc(p.CurrentLocationID)}">${esc(locName(p.CurrentLocationID))}</button>` : '位置未知'}${+p.IsHighPressure === 1 ? ' <span class="tag bad">高壓生存模式</span>' : ''}</p>
+    ${bar('HP', 'CurrentHP', 'MaxHP', '#e8727c')}${bar('MP', 'CurrentMP', 'MaxMP', '#6ea6f5')}${bar('SP', 'CurrentSP', 'MaxSP', '#b18bf0')}${bar('Stamina', 'CurrentStamina', 'MaxStamina', '#7ccf9c')}
+    <div class="g2">${at('力量', 'Strength')}${at('敏捷', 'Agility')}${at('體質', 'Endurance')}${at('智力', 'Intelligence')}</div>${cap ? `<p class="dim">${esc(cap)}</p>` : ''}
+    <button class="btn full" data-act="editHero">編輯主角</button></section>
+  ${ses.length ? `<section class="card"><h2 class="h">遊戲存檔（GameSessions，唯讀）</h2>${ses.map(r => `<details class="fold"><summary>${esc(pick(r, 'SessionName', 'Name', 'Title') ?? Object.values(r)[0])}</summary>${Object.entries(r).map(([k, v]) => `<p class="dim">${esc(k)}：${esc(v instanceof Uint8Array ? `(二進位 ${v.length} bytes)` : String(v ?? 'NULL').slice(0, 300))}</p>`).join('')}</details>`).join('')}</section>` : ''}`;
+}
+/* ── 分頁 3：劇情 ── */
+const SEG_ASC = `ORDER BY COALESCE(c.ChapterNumber,0), s.SegmentNumber, s.rowid`;
+function chapterGroups() { // 依章節由小到大；找不到章節的段落集中到最後，不讓它們消失
+  const g = new Map(D.q('SELECT ChapterID id, COUNT(*) n, MIN(GameDate) a, MAX(GameDate) b FROM StorySegments WHERE PlayerID=? GROUP BY ChapterID', [S.pid]).map(r => [String(r.id), r]));
+  const out = D.q('SELECT ChapterID id, ChapterNumber no, Title t FROM Chapters WHERE PlayerID=? ORDER BY ChapterNumber, rowid', [S.pid]).map(c => { const x = g.get(String(c.id)); g.delete(String(c.id)); return { n: 0, ...x, ...c, l: `第 ${c.no} 章`, k: String(c.id) }; });
+  for (const [k, x] of g) out.push({ ...x, l: '未分章', t: '', k });
+  return out;
+}
+function segList(c) {
+  const full = SET.view === 'full', rows = D.q(`SELECT SegmentID, SegmentNumber, GameDate, TimeOfDay, Summary, ${full ? 'Content' : 'SUBSTR(Content,1,160)'} c FROM StorySegments WHERE PlayerID=? AND ChapterID IS ? ORDER BY SegmentNumber, rowid`, [S.pid, c.id]), last = String(lastSeg()?.SegmentID);
+  const top = r => `<span class="row flex-wrap gap-y-0"><b class="grow">第 ${esc(r.SegmentNumber)} 段${String(r.SegmentID) === last ? ' <span class="tag gold">最新</span>' : ''}</b><span class="dim">${esc(hm(r.GameDate))} ${esc(r.TimeOfDay ?? '')}</span></span>`;
+  return rows.length ? `<ol class="thread">${rows.map(r => full
+    ? `<li><article class="seg" tabindex="-1" data-sid="${esc(r.SegmentID)}">${top(r)}<div class="story lead my-3">${esc(r.c)}</div><button class="btn sm" data-act="seg" data-id="${esc(r.SegmentID)}">詳情與編輯</button></article></li>`
+    : `<li><button class="seg" data-act="seg" data-id="${esc(r.SegmentID)}" data-sid="${esc(r.SegmentID)}">${top(r)}<span class="clamp">${esc(r.Summary || r.c)}</span></button></li>`).join('')}</ol>` : '<p class="dim py-4">這一章還沒有劇情。</p>';
+}
+const segEl = id => $$('.seg').find(x => x.dataset.sid === String(id));
+const viewBtns = () => `<div class="grid grid-cols-2 gap-2 mb-4" role="group" aria-label="劇情顯示方式">${[['sum', '看摘要'], ['full', '看全文']].map(([k, l]) => `<button class="btn ${SET.view === k ? 'pri' : ''}" aria-pressed="${SET.view === k}" data-act="view" data-v="${k}">${l}</button>`).join('')}</div>`;
+function setView(v) { // 切換後停在原本讀到的那一段
+  const hh = $('header.top').offsetHeight + 70, at = S.tab === 'story' && scrollY > 200 ? $$('.seg').find(x => x.getBoundingClientRect().bottom > hh)?.dataset.sid : null;
+  SET.view = v; lsSet('trpg.settings', SET); if (S.db) render(); if (at) segEl(at)?.scrollIntoView(); if ($('#panel').open) drawPanel();
+}
+function vStory() {
+  const G = chapterGroups(), one = G.find(c => c.k === S.segChap), span = c => c.n ? [...new Set([c.a, c.b].map(x => hm(x).slice(0, 10)))].join(' 至 ') : '';
+  const head = `<label class="f"><span>章節</span><select id="chapSel"><option value="">全部章節</option>${G.map(c => `<option value="${esc(c.k)}" ${c === one ? 'selected' : ''}>${esc(c.l)}${c.t ? '：' + esc(c.t) : ''}</option>`).join('')}</select></label>
+    ${viewBtns()}${G.some(c => c.n) ? '<button class="btn full mb-4" data-act="latest">跳到最新一段</button>' : ''}`;
+  if (!G.length) return '<p class="card">這裡還沒有劇情。到「推進」匯入第一段。</p>';
+  if (one) return `${head}<h2 class="h">${esc(one.l)} ${esc(one.t ?? '')}</h2><p class="dim mb-2">共 ${one.n} 段${one.n ? '，' + esc(span(one)) : ''}</p>${segList(one)}`;
+  return head + G.map(c => `<details class="tome" data-ch="${esc(c.k)}" ${S.open.has(c.k) ? 'open' : ''}><summary><span class="grow min-w-0"><span class="h">${esc(c.l)} ${esc(c.t ?? '')}</span><br><span class="dim">共 ${c.n} 段${c.n ? '，' + esc(span(c)) : ''}</span></span></summary><div>${S.open.has(c.k) ? segList(c) : ''}</div></details>`).join('');
+}
+document.addEventListener('toggle', e => { // 點開才讀取該章段落
+  const d = e.target; if (!d.matches?.('.tome')) return; const k = d.dataset.ch, box = d.lastElementChild;
+  if (d.open) { S.open.add(k); if (!box.firstChild) box.innerHTML = segList(chapterGroups().find(c => c.k === k)); }
+  else { S.open.delete(k); if (d.getBoundingClientRect().top < $('header.top').offsetHeight) d.scrollIntoView(); }
+}, true);
+const segRow = id => D.one('SELECT * FROM StorySegments WHERE CAST(SegmentID AS TEXT)=?', [String(id)]);
+const pretty = v => { const j = jp(v); return j && typeof j === 'object' ? JSON.stringify(j, null, 2) : typeof j === 'string' ? j : v ?? ''; };
+const CS = [['stamina_delta', '體力變化'], ['injury_state', '傷勢'], ['morale', '士氣'], ['tactical_note', '戰術備註']];
+const csOf = n => { const c = isObj(n) ? n.combat_summary : null; return isObj(c) ? c : jp(c, null); };
+const npcLabel = n => typeof n === 'string' ? n : pick(n, 'name', 'npc_name') ?? npcsOf().find(x => x.NPCID === pick(n, 'npc_id', 'id'))?.Name ?? pick(n, 'npc_id', 'id') ?? '未知';
+function showSeg(id) {
+  const r = segRow(id), pn = arr(jp(r.PresentNpcs, [])), ac = arr(jp(r.AvailableActions, []));
+  const ids = D.q(`SELECT s.SegmentID id ${SEG_FROM} ${SEG_ASC}`, [S.pid]).map(x => String(x.id)), at = ids.indexOf(String(r.SegmentID)), ch = D.one('SELECT ChapterNumber n, Title t FROM Chapters WHERE ChapterID=?', [r.ChapterID]);
+  const step = (i, l) => `<button class="btn" data-act="seg" ${ids[i] === undefined ? 'disabled' : `data-id="${esc(ids[i])}"`}>${l}</button>`; S.lastRead = String(r.SegmentID);
+  openSheet(`第 ${r.SegmentNumber} 段`, `<p class="dim">${ch ? `第 ${esc(ch.n)} 章 ${esc(ch.t ?? '')}<br>` : ''}${esc(hm(r.GameDate))} ${esc(r.TimeOfDay ?? '')}　${esc(locName(r.LocationID) ?? '')}</p>
+    <div class="story lead mt-3 mb-6">${esc(r.Content)}</div>
+    ${r.Summary ? `<div class="note"><b>摘要</b><p>${esc(r.Summary)}</p></div>` : ''}
+    ${pn.length ? `<h3 class="h mt-4 mb-2">在場 NPC</h3>${pn.map(n => { const c = csOf(n); return `<div class="note"><b>${esc(npcLabel(n))}</b><p>${esc(pick(n, 'action', 'current_action') ?? '')}</p>${isObj(c) ? `<div class="g2 mt-1.5">${CS.map(([k, l]) => c[k] == null ? '' : `<div ${k === 'tactical_note' ? 'style="grid-column:1/-1"' : ''}><span class="dim">${l}</span><br>${esc(c[k])}</div>`).join('')}</div>` : ''}</div>`; }).join('')}` : ''}
+    ${ac.length ? `<h3 class="h mt-4 mb-2">建議行動</h3><ul class="plain">${ac.map(a => `<li>${esc(optText(a))}</li>`).join('')}</ul>` : ''}
+    ${r.PlayerChoice ? `<div class="note mt-4"><b>玩家選擇</b><p>${esc(r.PlayerChoice)}</p></div>` : ''}
+    ${r.Thought ? `<details class="fold mt-4"><summary>AI 思考紀錄</summary><pre class="prompt">${esc(pretty(r.Thought))}</pre></details>` : ''}`,
+    `<div class="grid grid-cols-3 gap-2">${step(at - 1, '上一段')}<button class="btn" data-act="editSeg" data-id="${esc(id)}">編輯</button>${step(at + 1, '下一段')}</div>`);
+}
+const SEG_F = () => [fArea('Content', '內容', 14), fArea('Summary', '摘要', 4), ...half(fDate('GameDate', '遊戲時間'), fSel('TimeOfDay', '時段', todOpts())), fArea('Thought', '思考紀錄（Thought）', 8)];
+const npcCard = (n, i) => { const c = csOf(n) || {}; return `<div class="note" data-np="${i}"><div class="row mb-1.5"><b class="grow">${esc(n === null ? '新增 NPC' : npcLabel(n))}</b><button class="btn sm" data-act="rmBlock">移除</button></div>
+  ${n === null ? `<label class="f"><span>NPC</span><select data-f="who">${npcsOf().map(x => `<option value="${esc(x.NPCID)}">${esc(x.Name)}</option>`).join('')}</select></label>` : ''}
+  <label class="f"><span>動作</span><textarea data-f="action" rows="2">\n${esc(pick(n, 'action') ?? '')}</textarea></label>
+  <div class="g2">${CS.map(([k, l]) => `<label class="f" style="margin:0;${k === 'tactical_note' ? 'grid-column:1/-1' : ''}"><span>${l}</span><input data-f="${k}" value="${esc(c[k])}"></label>`).join('')}</div></div>`; };
+const actRow = (a, i) => `<div class="row mb-2" data-ac="${i}"><textarea class="grow" data-f="t" rows="2" aria-label="建議行動">\n${esc(a === null ? '' : optText(a))}</textarea><button class="btn sm" data-act="rmBlock">移除</button></div>`;
+function editSeg(id) {
+  const r = segRow(id), pn = arr(jp(r.PresentNpcs, [])), ac = arr(jp(r.AvailableActions, [])), view = { ...r, Thought: pretty(r.Thought) };
+  openSheet(`編輯第 ${r.SegmentNumber} 段`, `${grid(formHTML(SEG_F(), view, 'StorySegments'))}
+    <h3 class="h my-2">在場 NPC</h3><div id="npBox">${pn.map(npcCard).join('')}</div><button class="btn full" data-act="addNp">＋ 加入 NPC</button>
+    <h3 class="h mt-5 mb-2">建議行動</h3><div id="acBox">${ac.map(actRow).join('')}</div><button class="btn full" data-act="addAc">＋ 加入行動</button>`,
+    saveBtn('saveSeg'), { id, r, view, pn, ac });
+  $$('[data-f]', sheet.root).forEach(el => el._o = el.value);
+}
+async function saveSeg() {
+  const { root, r, view, pn, ac, touched, id } = sheet, o = collect(root, SEG_F(), view, 'StorySegments');
+  if (typeof o.Thought === 'string' && r.Thought != null && jp(r.Thought) !== null) { // 原本是 JSON 就維持 JSON
+    if (typeof jp(r.Thought) === 'string') o.Thought = JSON.stringify(o.Thought); else try { o.Thought = JSON.stringify(JSON.parse(o.Thought)); } catch { throw new Error('「思考紀錄」不是有效的 JSON'); } }
+  const get = (b, k) => $(`[data-f="${k}"]`, b), ch = el => el.value !== el._o;
+  const npB = $$('[data-np]', root), acB = $$('[data-ac]', root);
+  if (touched || npB.some(b => $$('[data-f]', b).some(ch))) o.PresentNpcs = JSON.stringify(npB.map(b => {
+    const src = pn[+b.dataset.np]; let n = src;
+    if (src === undefined) { const w = get(b, 'who').value; n = { npc_id: w, name: npcsOf().find(x => x.NPCID === w)?.Name }; }
+    if ($$('[data-f]', b).every(el => !ch(el)) && src !== undefined) return src; // 沒改就原樣保留
+    n = isObj(n) ? { ...n } : { name: n };
+    if (ch(get(b, 'action'))) n[Object.keys(n).find(k => normKey(k) === 'action') ?? 'action'] = get(b, 'action').value;
+    if (CS.some(([k]) => ch(get(b, k)))) {
+      const c = { ...(csOf(n) || {}) };
+      for (const [k] of CS) { const el = get(b, k); if (!ch(el)) continue; const v = el.value; if (v === '') delete c[k]; else c[k] = k === 'stamina_delta' && /^[+-]?\d+(\.\d+)?$/.test(v) && typeof c[k] !== 'string' ? Number(v) : v; }
+      n.combat_summary = JSON.stringify(c); // 一律以字串寫回
+    }
+    return n;
+  }));
+  if (touched || acB.some(b => ch(get(b, 't')))) o.AvailableActions = JSON.stringify(acB.map(b => {
+    const src = ac[+b.dataset.ac], el = get(b, 't'); if (src !== undefined && !ch(el)) return src;
+    if (isObj(src)) { const key = ['text', 'action', 'description', 'content', 'label', 'title', 'name'].map(w => Object.keys(src).find(k => normKey(k) === w)).find(Boolean); return key ? { ...src, [key]: el.value } : el.value; }
+    return el.value.trim();
+  }).filter(x => x !== ''));
+  if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); }
+  if ((await mutate(() => D.update('StorySegments', r.SegmentID, o), '已儲存')).ok) showSeg(id);
+}
+/* ── 地圖：依 Locations.ParentLocationID 畫出上下層關係（資料庫沒有座標，方位與距離不代表實際地理）── */
+function locTree() {
+  const own = D.has('Locations', 'PlayerID'), T = new Map(D.has('Locations') ? D.q(`SELECT * FROM Locations ${own ? 'WHERE PlayerID=? OR PlayerID IS NULL' : ''} ORDER BY rowid`, own ? [S.pid] : []).map(r => [String(r.LocationID), { id: String(r.LocationID), name: r.Name || '未命名', r, kids: [], up: r.ParentLocationID == null || r.ParentLocationID === '' ? null : String(r.ParentLocationID), bad: false }]) : []);
+  for (const n of T.values()) { // 上層不存在或互相循環時，改放到最上層，避免地點消失
+    if (n.up !== null && !T.has(n.up)) { n.up = null; n.bad = true; }
+    const seen = new Set(); for (let p = n.up; p !== null && T.has(p) && !seen.has(p); p = T.get(p).up) { if (p === n.id) { n.up = null; n.bad = true; break; } seen.add(p); }
+  }
+  const top = []; for (const n of T.values()) (n.up === null ? top : T.get(n.up).kids).push(n);
+  const c = new Map(D.q('SELECT LocationID id, COUNT(*) n FROM StorySegments WHERE PlayerID=? AND LocationID IS NOT NULL GROUP BY LocationID', [S.pid]).map(r => [String(r.id), r.n]));
+  const sum = n => n.all = (n.own = c.get(n.id) || 0) + n.kids.reduce((a, k) => a + sum(k), 0); top.forEach(sum);
+  const path = id => { const a = []; for (let n = T.get(id); n; n = T.get(n.up)) a.unshift(n); return a; };
+  const cur = player().CurrentLocationID; return { T, top, path, cur: cur == null ? null : String(cur), curPath: new Set(cur == null ? [] : path(String(cur)).map(n => n.id)) };
+}
+const locPath = id => locTree().path(String(id)).map(n => n.name).join(' › ');
+function vMap() { // 從「工具」或主角頁的地點連結進入
+  return `<div class="row mb-4"><button class="btn sm" data-act="leaveMap">返回${S.mapFrom === 'hero' ? '主角' : '工具'}</button><h2 class="h grow">地圖</h2></div><label class="f"><span>搜尋地點</span><input id="locQ" type="search" value="${esc(S.locQ)}"></label>
+    <div class="grid grid-cols-2 gap-2 mb-4" role="group" aria-label="地圖顯示方式">${[['map', '看地圖'], ['list', '看清單']].map(([k, l]) => `<button class="btn ${S.locView === k ? 'pri' : ''}" aria-pressed="${S.locView === k}" data-act="locView" data-v="${k}">${l}</button>`).join('')}</div><div id="mapBox"></div>`;
+}
+function drawMap() {
+  const M = locTree(), box = $('#mapBox'), q = S.locQ.trim().toLowerCase();
+  if (!M.T.size) { box.innerHTML = '<p class="card">資料庫裡還沒有地點。</p><button class="btn full" data-act="editRow" data-t="Locations">＋ 新增地點</button>'; return; }
+  if (q) { const hit = [...M.T.values()].filter(n => [n.name, n.r.Description].some(x => String(x ?? '').toLowerCase().includes(q)));
+    box.innerHTML = hit.map(n => `<button class="opt mb-2" data-act="loc" data-jump="1" data-id="${esc(n.id)}"><b>${esc(n.name)}</b><span class="block dim">${esc(M.path(n.id).slice(0, -1).map(x => x.name).join(' › ') || '最上層')}</span></button>`).join('') || '<p class="card">找不到符合的地點。</p>'; return; }
+  const back = M.cur && M.T.has(M.cur) ? `<button class="btn full mb-4" data-act="loc" data-id="${esc(M.cur)}">回到主角所在地：${esc(M.T.get(M.cur).name)}</button>` : '';
+  if (S.locView === 'list') {
+    const li = n => { const nm = `<button class="link" data-act="loc" data-jump="1" data-id="${esc(n.id)}">${esc(n.name)}${n.id === M.cur ? ' <span class="tag on">主角在此</span>' : ''}${n.all ? ` <span class="dim">${n.all} 段</span>` : ''}</button>`; return n.kids.length ? `<li><details ${M.curPath.has(n.id) || M.top.length === 1 && n === M.top[0] ? 'open' : ''}><summary>${nm}</summary><ul class="tree">${n.kids.map(li).join('')}</ul></details></li>` : `<li class="leaf">${nm}</li>`; };
+    box.innerHTML = `<section class="card"><ul class="tree top">${M.top.map(li).join('')}</ul></section><button class="btn full" data-act="editRow" data-t="Locations">＋ 新增地點</button>`; return;
+  }
+  if (S.loc === null || (S.loc !== '' && !M.T.has(S.loc))) { const c = M.T.get(M.cur); S.loc = !c ? (M.top.length === 1 ? M.top[0].id : '') : c.kids.length ? c.id : c.up ?? (M.top.length === 1 ? c.id : ''); }
+  const f = S.loc === '' ? null : M.T.get(S.loc), kids = f ? f.kids : M.top, trail = f ? M.path(f.id) : [];
+  const world = M.top.length > 1 || !f, crumbs = [...(world ? [{ id: '', name: '全部區域' }] : []), ...trail];
+  /* 排版：7、13、19… 個一環，依比例分配，標籤不會互相蓋到 */
+  const k = SET.sUi / 16, n = kids.length, caps = []; for (let c = 7, t = 0; t < n; c += 6) { caps.push(c); t += c; }
+  const tot = caps.reduce((a, b) => a + b, 0); let left = n; const cnt = caps.map((c, i) => { const x = i === caps.length - 1 ? left : Math.min(left, Math.round(n * c / tot)); left -= x; return x; });
+  const R = i => (116 + 106 * i) * k, rm = R(Math.max(0, caps.length - 1)), W = Math.round(2 * (n ? rm + 46 * k : 90 * k)), cx = W / 2, cy = Math.round((n ? rm + 30 * k : 70 * k)), H = Math.round(cy + (n ? rm + 62 * k : 70 * k)); let at = 0; const pos = [];
+  cnt.forEach((c, i) => { for (let a = 0; a < c; a++, at++) { const g = (-90 + 360 / c * (a + (i % 2 ? .5 : 0))) * Math.PI / 180; pos.push([cx + R(i) * Math.cos(g), cy + R(i) * Math.sin(g), kids[at]]); } });
+  const dots = c => Array.from({ length: Math.min(8, c) }, (_, i) => { const g = (i * 360 / Math.min(8, c) - 90) * Math.PI / 180; return `<i style="left:calc(50% + ${(1.08 * Math.cos(g)).toFixed(2)}rem - .16rem);top:calc(50% + ${(1.08 * Math.sin(g)).toFixed(2)}rem - .16rem)"></i>`; }).join('');
+  box.innerHTML = `${crumbs.length > 1 ? `<nav class="crumb" aria-label="所在層級">${crumbs.map((c, i) => i === crumbs.length - 1 ? `<b aria-current="location">${esc(c.name)}</b>` : `<button data-act="loc" data-id="${esc(c.id)}">${esc(c.name)}</button><span class="dim">›</span>`).join('')}</nav>` : ''}
+    <div class="chart" tabindex="0" aria-label="地圖，可拖曳"><div style="width:${W}px;height:${H}px"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${cnt.map((_, i) => `<circle cx="${cx}" cy="${cy}" r="${R(i)}" stroke-opacity=".45" stroke-dasharray="2 6"/>`).join('')}${pos.map(([x, y]) => `<path d="M${cx} ${cy}L${x.toFixed(1)} ${y.toFixed(1)}" stroke-opacity="${n > 7 ? .3 : 1}"/>`).join('')}</svg>
+      <div class="center ${f && f.id === M.cur ? 'here' : ''}" style="left:${cx}px;top:${cy}px">${esc(f ? f.name : '全部區域')}</div>
+      ${pos.map(([x, y, n]) => `<button class="place ${n.all ? 'been' : ''} ${M.curPath.has(n.id) ? 'here' : ''}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px" data-act="loc" data-id="${esc(n.id)}" aria-label="${esc(n.name)}${n.kids.length ? `，內含 ${n.kids.length} 個地點` : ''}${M.curPath.has(n.id) ? '，主角在這裡' : ''}"><span class="pt">${dots(n.kids.length)}</span><span class="nm">${esc(n.name)}</span></button>`).join('')}</div></div>
+    <p class="dim mb-4">實心：發生過劇情。綠圈：主角在這裡。小圓點：裡面還有幾個地點。圖上只表示上下層關係，方位和距離不是實際地理。</p>
+    ${back && !(f && f.id === M.cur) ? back : ''}${f ? locCard(f, M) : ''}<button class="btn full mb-4" data-act="editRow" data-t="Locations" ${f ? `data-parent="${esc(f.id)}"` : ''}>＋ ${f ? `在「${esc(f.name)}」裡新增地點` : '新增地點'}</button>`;
+  const c = $('.chart', box); c.scrollLeft = (c.scrollWidth - c.clientWidth) / 2; c.scrollTop = Math.max(0, cy - c.clientHeight / 2);
+}
+function locCard(f, M) {
+  const segs = D.q('SELECT SegmentID, SegmentNumber, GameDate, Summary, SUBSTR(Content,1,80) c, PresentNpcs FROM StorySegments WHERE PlayerID=? AND CAST(LocationID AS TEXT)=? ORDER BY rowid DESC LIMIT 200', [S.pid, f.id]), res = makeResolver(npcsOf()), who = new Map();
+  for (const s of segs) for (const n of arr(jp(s.PresentNpcs, []))) { const x = res(n); if (x) who.set(x.NPCID, x.Name); }
+  const lc = D.fks('NPCs').find(k => k.table === 'Locations')?.from ?? D.cols('NPCs').find(c => /LocationID$/.test(c.name))?.name, now = lc ? D.q(`SELECT NPCID, Name FROM NPCs WHERE PlayerID=? AND CAST("${lc}" AS TEXT)=? ORDER BY Name`, [S.pid, f.id]) : [];
+  const extra = Object.entries(f.r).filter(([k, v]) => !['LocationID', 'ParentLocationID', 'Name', 'Description', 'PlayerID', 'CreatedAt', 'UpdatedAt'].includes(k) && v !== null && v !== '' && !(v instanceof Uint8Array));
+  const chips = L => `<div class="row flex-wrap">${L.map(([i, n]) => `<button class="btn sm" data-act="npc" data-id="${esc(i)}">${esc(n)}</button>`).join('')}</div>`;
+  return `<section class="card stack"><h2 class="h">${esc(f.name)}</h2><div class="row flex-wrap">${f.id === M.cur ? '<span class="tag on">主角在此</span>' : ''}<span class="tag">下層地點 ${f.kids.length}</span><span class="tag">劇情 ${f.own} 段${f.all > f.own ? `，含下層 ${f.all} 段` : ''}</span></div>
+    ${f.bad ? '<div class="note w">這個地點的上層資料不存在或互相循環，暫時放在最上層。可按「編輯地點」重新指定。</div>' : ''}
+    <p class="whitespace-pre-wrap">${esc(f.r.Description) || '<span class="dim">還沒有說明。</span>'}</p>
+    ${extra.map(([k, v]) => `<p><span class="dim">${esc(k)}</span><br><span class="whitespace-pre-wrap">${esc(pretty(String(v)))}</span></p>`).join('')}
+    ${now.length ? `<h3 class="dim">目前在這裡的 NPC</h3>${chips(now.map(n => [n.NPCID, n.Name]))}` : ''}${who.size ? `<h3 class="dim">在這裡出現過的 NPC</h3>${chips([...who])}` : ''}
+    ${segs.length ? `<details class="fold" ${segs.length <= 3 ? 'open' : ''}><summary>在這裡發生的劇情（${f.own}）</summary><div class="stack pb-3">${segs.slice(0, 30).map(s => `<button class="opt" data-act="seg" data-id="${esc(s.SegmentID)}"><b>第 ${esc(s.SegmentNumber)} 段</b> <span class="dim">${esc(hm(s.GameDate))}</span><span class="clamp line-clamp-2">${esc(s.Summary || s.c)}</span></button>`).join('')}${segs.length > 30 ? '<p class="dim">只列出最近 30 段。</p>' : ''}</div></details>` : ''}
+    <button class="btn full" data-act="editRow" data-t="Locations" data-id="${esc(f.id)}">編輯地點</button></section>`;
+}
+/* ── 分頁 4：NPC ── */
+function npcTags(n, s) {
+  const t = []; if (s?.Status === 'offscreen') t.push('<span class="tag off">離場中</span>'); else if (+n.IsCompanion === 1) t.push('<span class="tag on">同行</span>');
+  if (+n.IsOffscreenTracked === 1 || +n.IsCompanion === 1) { if (s?.Status !== 'offscreen' && s?.MissCount) t.push(`<span class="tag">未出場 ${s.MissCount} 段</span>`); if (+n.IsOffscreenTracked === 1) t.push('<span class="tag">追蹤</span>'); }
+  return t.join(' ');
+}
+// 圖片是 Windows 相對路徑；同站台剛好有放 Images 資料夾才會顯示，否則用姓名首字佔位。原欄位值永遠不改
+function avatar(n) {
+  const src = n.PortraitPath || n.ImagePath, ch = esc([...String(n.Name || '？')][0]);
+  if (!src || S.imgDead || /^([a-z]:|\\\\|\/)/i.test(src)) return `<div class="ava" aria-hidden="true">${ch}</div>`;
+  return `<div class="ava" aria-hidden="true" data-ch="${ch}"><img alt="" loading="lazy" src="${esc(String(src).split(/[\\/]+/).map(encodeURIComponent).join('/'))}"></div>`;
+}
+document.addEventListener('error', e => { const b = e.target.closest?.('.ava'); if (b && e.target.tagName === 'IMG') { b.textContent = b.dataset.ch; S.imgDead = !document.querySelector('.ava img'); } }, true);
+function vNpc() {
+  return `<div class="card stack"><label class="f m-0"><span>搜尋姓名、稱號或狀態</span><input id="npcQ" type="search" value="${esc(S.npcQ)}"></label>
+  <div class="row flex-wrap" role="group" aria-label="篩選">${[['all', '全部'], ['comp', '同行'], ['off', '離場'], ['track', '追蹤中']].map(([k, l]) => `<button class="btn sm ${S.npcF === k ? 'pri' : ''}" aria-pressed="${S.npcF === k}" data-act="npcF" data-v="${k}">${l}</button>`).join('')}</div></div><div id="npcList"></div>`;
+}
+function drawNpcs() {
+  const st = offStates(), q = S.npcQ.trim().toLowerCase(), L = npcsOf().map(n => [n, st.get(n.NPCID)?.at(-1)]).filter(([n, s]) =>
+    (!q || [n.Name, n.Title, n.CurrentStatus, n.NPCID].some(x => String(x ?? '').toLowerCase().includes(q))) &&
+    ({ all: true, comp: +n.IsCompanion === 1 && s?.Status !== 'offscreen', off: s?.Status === 'offscreen', track: +n.IsOffscreenTracked === 1 || +n.IsCompanion === 1 }[S.npcF]));
+  $('#npcList').innerHTML = L.map(([n, s]) => `<button class="card" data-act="npc" data-id="${esc(n.NPCID)}"><div class="row items-start">${avatar(n)}<div class="grow"><b>${esc(n.Name)}</b> <span class="dim">${esc(n.Title ?? '')}</span>
+    <span class="clamp line-clamp-2">${esc(n.CurrentStatus ?? '')}</span><div class="row flex-wrap gap-1.5 mt-1.5"><span class="tag">態度 ${esc(n.AttitudeScore ?? '－')}</span><span class="tag">信任 ${esc(n.TrustScore ?? '－')}</span>${npcTags(n, s)}</div></div></div></button>`).join('') || '<p class="card">沒有符合條件的 NPC。</p>';
+}
+const NPC_F = () => [fArea('CurrentStatus', '目前狀態', 2), fArea('ShortTermLog', '短期紀錄（ShortTermLog）', 5), fArea('CurrentCognitiveState', '認知狀態', 4), fArea('MemorySummary', '記憶摘要', 5),
+  fArea('Personality', '個性', 4), fArea('SpeechStyle', '說話風格', 3), fArea('Goals', '目標', 3), ...half(fNum('AttitudeScore', '態度'), fNum('TrustScore', '信任'), fBool('IsCompanion', '同伴'), fBool('IsOffscreenTracked', '場外追蹤'))];
+const MEM_F = () => [fArea('EventDescription', '發生了什麼', 3), ...half(fDate('GameDate', '遊戲時間'), fNum('ImportanceLevel', '重要度'))];
+function showNpc(id) {
+  const n = D.one('SELECT * FROM NPCs WHERE NPCID=?', [id]), s = offStates().get(id)?.at(-1), acts = offActions(id).slice(-5).reverse();
+  const mem = D.has('NPCMemories') ? D.q('SELECT * FROM NPCMemories WHERE NPCID=? ORDER BY GameDate DESC, rowid DESC', [id]) : [];
+  const imp = D.has('NPCMemories') ? D.val('SELECT ImportanceLevel FROM NPCMemories WHERE ImportanceLevel IS NOT NULL GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1') : null;
+  openSheet(n.Name, `<div class="row mb-4">${avatar(n)}<div class="grow"><div>${esc(n.Title ?? '')}</div><div class="dim">${esc(id)}</div><div>${npcTags(n, s)}</div></div></div>
+    <div id="npcForm">${grid(formHTML(NPC_F(), n, 'NPCs'))}</div>
+    ${s ? `<details class="fold"><summary>場外狀態</summary><div class="note"><p>${s.Status === 'offscreen' ? '離場中' : '在場'}，未出場計數 ${esc(s.MissCount ?? 0)}</p>${s.Since ? `<p>離開：${esc(hm(s.Since))} @ ${esc(s.SinceLocation ?? '不明')}</p>` : ''}${s.Goal ? `<p>目的：${esc(s.Goal)}</p>` : ''}${s.Progress ? `<p>進度：${esc(s.Progress)}</p>` : ''}${s.ReturnedAt ? `<p>回歸：${esc(hm(s.ReturnedAt))}</p>` : ''}</div>
+      ${acts.map(a => `<div class="note"><span class="dim">${esc(hm(a.StartAt))} 至 ${esc(hm(a.EndAt))}，${esc(a.Location ?? '')}</span><p>${esc(a.Summary)}</p></div>`).join('')}</details>` : ''}
+    <details class="fold" ${mem.length ? 'open' : ''}><summary>記憶（${mem.length} 筆）</summary>
+      <details class="note"><summary class="min-h-8 cursor-pointer font-semibold">＋ 新增一筆記憶</summary><div class="mt-3" id="memForm">${grid(formHTML(MEM_F(), { GameDate: player().CurrentGameDate, ImportanceLevel: imp ?? 1 }, 'NPCMemories'))}<button class="btn full" data-act="addMem">新增記憶</button></div></details>
+      ${mem.map(m => `<div class="note"><span class="dim">${esc(hm(m.GameDate))}，重要度 ${esc(m.ImportanceLevel ?? '－')}</span><p>${esc(m.EventDescription)}</p></div>`).join('')}</details>`,
+    saveBtn('saveNpc'), { id, n });
+}
+/* ── 分頁 5：工具 ── */
+const LISTS = {
+  Locations: { l: '地點', t: 'Name', s: () => '', d: {}, f: r => { // 上層選單排除自己與所有下層，避免互相循環
+    const M = locTree(), no = new Set(), add = n => { no.add(n.id); n.kids.forEach(add); }, me = M.T.get(String(r?.LocationID)); if (me) add(me);
+    return [fText('Name', '名稱'), fSel('ParentLocationID', '上層地點', [...M.T.values()].filter(n => !no.has(n.id)).map(n => ({ v: n.id, l: M.path(n.id).map(x => x.name).join(' › ') })).sort((a, b) => a.l.localeCompare(b.l, 'zh-Hant')), false), fArea('Description', '說明', 6)]; } },
+  Quests: { l: '任務', t: 'Title', s: r => r.Status, f: () => [fText('Title', '標題'), ...half(fSel('QuestType', '類型', D.distinct('Quests', 'QuestType')), fSel('Status', '狀態', enumOpts(ENUM.QuestStatus, 'Quests', 'Status'))), fArea('Description', '說明', 4), fArea('CompletionGoal', '完成條件', 3), fArea('RelatedCharacters', '相關角色', 2), fNum('RewardCopper', '獎勵（銅幣）')], d: { Status: '進行中' } },
+  Intelligence: { l: '情報', t: 'Title', s: r => r.Status, f: () => [fText('Title', '標題'), fArea('Content', '內容', 5), fText('Source', '來源'), ...half(fSel('Credibility', '可信度', D.distinct('Intelligence', 'Credibility')), fSel('Status', '狀態', enumOpts(['進行中'], 'Intelligence', 'Status')), fSel('Category', '分類', D.distinct('Intelligence', 'Category')), fSel('Magnitude', '重要程度', D.distinct('Intelligence', 'Magnitude')), fBool('IsActive', '啟用'), fBool('IsLocked', '鎖定')), fArea('RelatedLocations', '相關地點（JSON 陣列）', 2), fArea('RelatedCharacters', '相關角色（JSON 陣列）', 2)], d: { Status: '進行中', IsActive: 1, IsLocked: 0 } },
+  Glossary: { l: '詞條', t: 'Name', s: r => r.Type, f: () => [fText('Name', '名稱'), fSel('Type', '類型', enumOpts(ENUM.GlossaryType, 'Glossary', 'Type')), fArea('Description', '說明', 5), fArea('PlayerNotes', '玩家筆記', 3)], d: { Type: '概念' } },
+};
+const STATS = [['StorySegments', '劇情段落'], ['Chapters', '章節'], ['NPCs', 'NPC'], ['NPCMemories', 'NPC 記憶'], ['NPCOffscreenStates', '場外狀態'], ['NPCOffscreenActions', '場外行動'], ['JourneyLogs', '旅程紀錄'], ['Quests', '任務'], ['QuestHistory', '任務紀錄'], ['Intelligence', '情報'], ['Glossary', '詞條'], ['Locations', '地點']];
+const autoTod = () => { const k = SET.tod; SET.tod = 'auto'; const r = todScheme(); SET.tod = k; return r; };
+function clockHint() { // 資料庫最新時間比 UTC 現在還晚 → 電腦版多半用本地時間
+  if (SET.tz !== 'utc') return ''; const m = D.val('SELECT MAX(UpdatedAt) FROM Players');
+  return m && String(m) > new Date(Date.now() + 6e5).toISOString().replace('T', ' ') ? '<div class="note w">資料庫裡的更新時間晚於目前的 UTC 時間，電腦版很可能使用本地時間。建議把下方「系統時間」改成手機本地時間。</div>' : '';
+}
+function vTool() {
+  let canShare = false; try { canShare = !!navigator.canShare?.({ files: [new File(['x'], 'x.db', { type: 'application/octet-stream' })] }); } catch { /* 不支援 */ }
+  const sel = (k, l, o) => `<label class="f"><span>${l}</span><select data-set="${k}">${o.map(([v, t]) => `<option value="${v}" ${SET[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  return `${D.has('Locations') ? `<section class="card stack"><h2 class="h">地圖</h2><p class="dim">查看 ${D.val('SELECT COUNT(*) FROM Locations')} 個地點的上下層關係、說明和發生過的劇情。</p><button class="btn full" data-act="openMap">打開地圖</button></section>` : ''}<section class="card stack"><h2 class="h">資料庫檔案</h2>
+    <button class="btn ${S.exported ? '' : 'warn'} full" data-act="export">匯出 .db 檔案</button><p class="dim">檔名：${esc(outName())}</p>
+    ${canShare ? '<button class="btn full" data-act="share">用系統分享傳送 .db</button>' : ''}
+    <button class="btn full" data-act="import">匯入 .db 檔案</button><button class="btn full" data-act="restore">恢復上次 IndexedDB 暫存</button>
+    ${S.wal ? '<div class="note w">這個資料庫使用 WAL 模式。從電腦複製 .db 之前請先關閉電腦版，否則最新進度可能還留在 .db-wal 裡，沒有進到這個檔案。放回電腦時，若用新檔取代原檔，請先刪掉旁邊舊的 .db-wal 與 .db-shm。</div>' : ''}
+    <p class="dim">最後暫存：${esc(new Date(S.savedAt || Date.now()).toLocaleString('zh-TW', { hour12: false }))}。暫存放在瀏覽器裡，清除網站資料或手機空間不足時可能消失。每次玩完請匯出一份。</p></section>
+  <section class="card"><h2 class="h mb-2">內容</h2>${Object.entries(LISTS).filter(([t]) => D.has(t)).map(([t, d]) => {
+    const rows = D.q(`SELECT * FROM "${t}" ${D.has(t, 'PlayerID') ? 'WHERE PlayerID=?' : ''} ORDER BY rowid DESC`, D.has(t, 'PlayerID') ? [S.pid] : []), pk = D.pk(t);
+    return `<details class="fold" data-fold="${t}" ${S.fold === t ? 'open' : ''}><summary>${d.l}（${rows.length}）</summary><div class="stack pb-4"><button class="btn full" data-act="editRow" data-t="${t}">＋ 新增${d.l}</button>${rows.map(r => `<button class="opt" data-act="editRow" data-t="${t}" data-id="${esc(r[pk])}"><b>${esc(r[d.t])}</b> ${d.s(r) ? `<span class="tag">${esc(d.s(r))}</span>` : ''}<span class="clamp dim line-clamp-2">${esc(r.Description ?? r.Content ?? '')}</span></button>`).join('')}</div></details>`; }).join('')}</section>
+  <section class="card"><h2 class="h mb-2">所有資料表</h2><p class="dim mb-2">點開可以查看實際存進去的資料，最新的在最前面。</p>${D.tables().map(t => `<button class="opt mb-1.5" data-act="table" data-t="${esc(t)}"><span class="row"><span class="grow">${esc(Object.fromEntries(STATS)[t] ?? t)}${Object.fromEntries(STATS)[t] ? ` <span class="dim">${esc(t)}</span>` : ''}</span><b>${D.val(`SELECT COUNT(*) FROM "${t}"`)}</b></span></button>`).join('')}
+    <button class="btn full mt-3" data-act="report">複製資料庫結構報告</button><p class="dim mt-1.5">內容有資料表欄位，以及每種紀錄的一筆範例（會含少量故事文字）。物品等資料寫不進去時，把它貼給 Claude 就能對照修正。</p></section>
+  <section class="card"><h2 class="h mb-3">文字</h2><button class="btn full" data-act="display">調整字體與大小</button></section>
+  <section class="card"><h2 class="h mb-3">相容性設定</h2>${clockHint()}
+    ${sel('tod', '匯入回合時的時段名稱', [['auto', `依資料庫既有用語（目前：${SET.tod === 'auto' && todScheme() === 'desktop' || SET.tod !== 'auto' && autoTod() === 'desktop' ? '清晨、傍晚、夜晚' : '上午、晚上、深夜'}）`], ['spec', '固定：深夜、上午、中午、下午、晚上'], ['desktop', '固定：清晨、上午、中午、下午、傍晚、夜晚']])}
+    ${sel('tz', '系統時間（CreatedAt、UpdatedAt）', [['utc', 'UTC（規格）'], ['local', '手機本地時間']])}
+    <p class="dim">設定存在這支手機的瀏覽器，不會寫進 .db。</p></section>`;
+}
+function showTable(t, n = 20) {
+  const rows = D.q(`SELECT * FROM "${t}" ORDER BY rowid DESC LIMIT ${n}`), total = D.val(`SELECT COUNT(*) FROM "${t}"`), nc = nameColOf(t);
+  openSheet(Object.fromEntries(STATS)[t] ?? t, `<p class="dim mb-3">${esc(t)}，共 ${total} 筆（只能查看）</p>${rows.map(r => `<details class="note"><summary class="min-h-8 cursor-pointer">${esc(String(r[nc] ?? r.Description ?? r.EventDescription ?? r.Summary ?? Object.values(r)[0] ?? '').slice(0, 60))}</summary>${Object.entries(r).map(([k, v]) => `<p class="mt-1.5"><span class="dim">${esc(k)}</span><br>${v === null ? '<span class="dim">NULL</span>' : esc(v instanceof Uint8Array ? `(二進位 ${v.length} bytes)` : String(v).slice(0, 1500))}</p>`).join('')}</details>`).join('') || '<p>這張表是空的。</p>'}
+    ${total > rows.length ? `<button class="btn full" data-act="moreRows" data-t="${esc(t)}" data-n="${n + 40}">載入更多</button>` : ''}`);
+}
+async function copyReport() { // 給開發者對照用：結構、枚舉值、每種 LogType 的一筆真實範例
+  const L = ['【資料庫結構報告】', '', '== 結構 ==', ...D.q("SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map(r => r.sql), '', '== 已出現的類型值 =='];
+  for (const t of D.tables()) for (const c of D.cols(t)) if (/(Type|Status|Mode|TimeOfDay|Category|Rarity)$/.test(c.name) && c.name !== 'CurrentStatus') { const v = D.distinct(t, c.name).filter(x => String(x).length <= 30); if (v.length) L.push(`${t}.${c.name}: ${v.join(' | ')}`); }
+  L.push('', '== 每種紀錄的一筆範例 =='); for (const t of D.distinct('JourneyLogs', 'LogType')) { const x = D.val('SELECT StructuredData FROM JourneyLogs WHERE LogType=? ORDER BY LENGTH(StructuredData) DESC LIMIT 1', [t]); L.push(`[${t}] ${x ? String(x).slice(0, 900) : '（沒有內容）'}`); }
+  if (D.has('NPCs', 'ShortTermLog')) L.push('', '== ShortTermLog 範例 ==', String(D.val("SELECT ShortTermLog FROM NPCs WHERE ShortTermLog<>'' ORDER BY LENGTH(ShortTermLog) DESC LIMIT 1") ?? '').slice(0, 900));
+  (await copyText(L.join('\n'))) ? toast('已複製結構報告') : toast('瀏覽器不允許複製', true);
+}
+function editRow(t, id, preset = {}) {
+  const d = LISTS[t], isNew = id == null, r = isNew ? { ...d.d, ...preset } : D.one(`SELECT * FROM "${t}" WHERE CAST("${D.pk(t)}" AS TEXT)=?`, [String(id)]);
+  const hist = t === 'Quests' && !isNew && D.has('QuestHistory') ? D.q('SELECT * FROM QuestHistory WHERE QuestID=? ORDER BY rowid DESC', [r.QuestID]) : [];
+  openSheet((isNew ? '新增' : '編輯') + d.l, `${isNew ? '' : `<p class="dim mb-3">${esc(r[D.pk(t)])}</p>`}${grid(formHTML(d.f(r), r, t))}${hist.length ? `<h3 class="h my-2">任務紀錄</h3>${hist.map(h => `<div class="note"><span class="dim">${esc(hm(h.GameDate))}</span><p>${esc(h.EventDescription)}</p></div>`).join('')}` : ''}`, saveBtn('saveRow'), { t, isNew, r });
+}
+
+/* ════════════════════════════════════════════════════════════════
+   9. 事件
+   ════════════════════════════════════════════════════════════════ */
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch { const a = Object.assign(document.createElement('textarea'), { value: t, readOnly: true }); a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); a.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch { /* 回傳 false */ } a.remove(); return ok; }
+}
+const saveDraft = () => lsSet('trpg.draft', draft);
+const refreshPrompt = () => { const e = $('#pp'); if (e) e.textContent = buildPrompt(draft.action); };
+const ACT = {
+  tab(b) { S.tab = b.dataset.v; render(); scrollTo(0, 0); },
+  reload() { location.reload(); }, import() { const f = $('#filePick'); f.value = ''; f.click(); },
+  async restore() { if (S.db && !confirm('重新載入最後一次的暫存？')) return; await restore(); }, export() { return doExport(false); }, share() { return doExport(true); },
+  useAct(b) { const acts = arr(jp(lastSeg()?.AvailableActions, [])).map(optText), t = acts[+b.dataset.i], cur = draft.action.trim();
+    draft.action = !cur || acts.includes(cur) ? t : cur + '\n' + t; $('#act').value = draft.action; saveDraft(); refreshPrompt(); toast('已帶入，可再修改'); },
+  async copy() { if (!draft.action.trim() && !confirm('還沒有填寫玩家動作，仍要複製嗎？')) return; (await copyText(buildPrompt(draft.action.trim()))) ? toast('已複製完整 Prompt') : toast('瀏覽器不允許複製，請長按預覽文字手動複製', true); },
+  async paste() { try { draft.json = await navigator.clipboard.readText(); saveDraft(); S.skip = new Set(); } catch { toast('瀏覽器不允許讀取剪貼簿，請長按文字框貼上', true); return $('#js').focus(); } startReview(); },
+  clearJson() { draft.json = ''; saveDraft(); S.jsErr = ''; render(); },
+  review: startReview, toConfirm() { openConfirm(); },
+  jDel(b) { const p = JSON.parse(b.dataset.p), q = jAt(S.turn.j, p.slice(0, -1)); if (Array.isArray(q)) q.splice(p.at(-1), 1); syncTurn(); openReview(); },
+  jAdd(b) { const p = JSON.parse(b.dataset.p), k = p.at(-1), q = jAt(S.turn.j, p.slice(0, -1)); q[k] = arr(q[k]);
+    const blank = v => isObj(v) ? Object.fromEntries(Object.entries(v).map(([a, x]) => [a, blank(x)])) : Array.isArray(v) ? [] : typeof v === 'number' ? 0 : typeof v === 'boolean' ? false : '';
+    q[k].push(k === 'present_npcs' ? { name: '', action: '' } : q[k].length ? blank(q[k][0]) : ''); syncTurn(); openReview(); },
+  jNewLoc() { const j = S.turn.j, ln = pick(j.segment, 'locationName'); j.journey_logs = arr(j.journey_logs); j.journey_logs.push({ type: 'location_discovered', name: ln, description: '', parent_location: locName(player().CurrentLocationID) ?? '' }); syncTurn(); openReview(); const d = $(`[data-dk=log${j.journey_logs.length - 1}]`); $('[data-dk=log]').open = true; d.open = true; d.scrollIntoView({ block: 'center' }); toast('已加入，請確認上層地點'); },
+  commit: doCommit, undo: doUndo, closeSheet() { closeSheet(); },
+  editHero() { const p = player(); openSheet('編輯主角', grid(formHTML(HERO(), p, 'Players')), saveBtn('saveHero'), { p }); },
+  async saveHero() { const o = collect(sheet.root, HERO(), sheet.p, 'Players'); if (o.CurrentLocationID !== undefined && o.CurrentLocationID !== null) o.CurrentLocationID = locOpts().find(l => String(l.v) === o.CurrentLocationID)?.v;
+    if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); } if ((await mutate(() => D.update('Players', S.pid, o), '已儲存主角')).ok) closeSheet(true); },
+  latest() { const s = lastSeg(), k = String(s.ChapterID); if (S.segChap !== k) { S.segChap = ''; S.open.add(k); } render(); const b = segEl(s.SegmentID); b?.scrollIntoView({ block: SET.view === 'full' ? 'start' : 'center' }); b?.focus({ preventScroll: true }); },
+  view(b) { setView(b.dataset.v); },
+  table(b) { showTable(b.dataset.t); }, moreRows(b) { showTable(b.dataset.t, +b.dataset.n); }, report() { return copyReport(); },
+  display() { drawPanel(); $('#panel').showModal(); }, closePanel() { $('#panel').close(); }, size(b) { setDisp(b.dataset.k, SET[b.dataset.k] + +b.dataset.v); },
+  resetDisp() { Object.assign(SET, DISP_DEFAULT); applyDisplay(); lsSet('trpg.settings', SET); drawPanel(); }, seg(b) { showSeg(b.dataset.id); }, editSeg(b) { editSeg(b.dataset.id); }, saveSeg,
+  rmBlock(b) { b.closest('[data-np],[data-ac]').remove(); sheet.touched = true; },
+  addNp() { const x = $('#npBox'); x.insertAdjacentHTML('beforeend', npcCard(null, 'new')); $$('[data-f]', x.lastElementChild).forEach(e => e._o = ''); sheet.touched = true; },
+  addAc() { const x = $('#acBox'); x.insertAdjacentHTML('beforeend', actRow(null, 'new')); $('[data-f]', x.lastElementChild)._o = ''; $('[data-f]', x.lastElementChild).focus(); sheet.touched = true; },
+  npcF(b) { S.npcF = b.dataset.v; render(); }, npc(b) { showNpc(b.dataset.id); },
+  async saveNpc() { const o = collect($('#npcForm'), NPC_F(), sheet.n, 'NPCs'); if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); }
+    if (dirtyForm($('#memForm')) && !confirm('「新增記憶」裡有還沒新增的內容，只儲存 NPC 資料並放棄它？')) return;
+    if ((await mutate(() => D.update('NPCs', sheet.id, o), '已儲存')).ok) closeSheet(true); },
+  async addMem() { if (dirtyForm($('#npcForm'))) return toast('請先按「儲存」保存上方的 NPC 修改，再新增記憶', true);
+    const id = sheet.id, o = collect($('#memForm'), MEM_F(), {}, 'NPCMemories', true); if (!o.EventDescription) return toast('請填寫發生了什麼', true);
+    if ((await mutate(() => D.insert('NPCMemories', { ...o, NPCID: id, CreatedAt: stamp(), SourceSegmentID: player().CurrentSegmentID }), '已新增記憶')).ok) showNpc(id); },
+  editRow(b) { S.fold = b.dataset.t; editRow(b.dataset.t, b.dataset.id, b.dataset.parent ? { ParentLocationID: b.dataset.parent } : {}); },
+  openMap() { S.mapFrom = 'tool'; S.tab = 'map'; render(); scrollTo(0, 0); }, leaveMap() { S.tab = S.mapFrom; render(); scrollTo(0, 0); },
+  loc(b) { if (S.tab !== 'map') S.mapFrom = S.tab; S.loc = b.dataset.id; S.locQ = ''; S.locView = 'map'; if (b.dataset.jump || S.tab !== 'map') { S.tab = 'map'; render(); scrollTo(0, 0); } else { const y = scrollY; drawMap(); scrollTo(0, y); $('.chart').focus({ preventScroll: true }); } },
+  locView(b) { S.locView = b.dataset.v; render(); },
+  async saveRow() { const { t, isNew, r, root } = sheet, d = LISTS[t], o = collect(root, d.f(r), r, t, isNew); if (isNew && !o[d.t]) return toast('請填寫' + (d.t === 'Name' ? '名稱' : '標題'), true);
+    if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); }
+    const ok = await mutate(() => isNew ? D.insert(t, { ...d.d, ...o, PlayerID: S.pid, ...(t === 'Intelligence' ? { AcquiredSegmentID: player().CurrentSegmentID } : {}), CreatedAt: stamp(), UpdatedAt: stamp() }) : D.update(t, r[D.pk(t)], o), '已儲存'); if (ok.ok) closeSheet(true); },
+};
+let busy = false;
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled || busy) return;
+  busy = true; try { await ACT[b.dataset.act](b); } catch (x) { console.error(x); toast(humanErr(x), true); } finally { busy = false; }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'act') { draft.action = t.value; saveDraft(); refreshPrompt(); }
+  else if (t.id === 'js') { draft.json = t.value; saveDraft(); S.skip = new Set(); }
+  else if (t.dataset.p) { const p = JSON.parse(t.dataset.p), ty = t.dataset.ty, v = t.value; jAt(S.turn.j, p.slice(0, -1))[p.at(-1)] = ty === 'boolean' ? v === 'true' : ty === 'number' ? (v.trim() === '' ? null : Number.isFinite(+v) ? +v : v) : ty === 'null' && v === '' ? null : v; syncTurn(); if (t.id === 'jLoc') locHint(); }
+  else if (t.id === 'locQ') { S.locQ = t.value; drawMap(); }
+  else if (t.dataset.disp in SIZES) setDisp(t.dataset.disp, t.value);
+  else if (t.id === 'npcQ') { S.npcQ = t.value; drawNpcs(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'filePick') importFile(t.files[0]);
+  else if (t.dataset.disp) setDisp(t.dataset.disp, t.value);
+  else if (t.dataset.npc) { S.skip[t.checked ? 'delete' : 'add'](t.dataset.npc); openConfirm(true); }
+  else if (t.id === 'jLogNew' && t.value) { const j = S.turn.j; j.journey_logs = arr(j.journey_logs); j.journey_logs.push({ type: t.value, ...LOG_NEW[t.value] }); syncTurn(); openReview(); const d = $(`[data-dk=log${j.journey_logs.length - 1}]`); d.open = true; d.scrollIntoView({ block: 'center' }); }
+  else if (t.id === 'chapSel') { S.segChap = t.value; render(); }
+  else if (t.id === 'pidSel') { S.pid = D.q('SELECT PlayerID FROM Players').find(x => String(x.PlayerID) === t.value).PlayerID; S.preview = null; S.segChap = ''; S.open = new Set(); S.loc = null; persist(S.exported).then(render); }
+  else if (t.dataset.set) { SET[t.dataset.set] = t.value; lsSet('trpg.settings', SET); S.preview = null; render(); toast('已更新設定'); }
+  else if (t.value === '__custom') { const v = prompt('輸入自訂值（請與電腦版使用的文字完全一致）'); if (v?.trim()) { t.add(new Option(v.trim(), v.trim()), t.options.length - 1); t.value = v.trim(); } else t.value = t._o ?? ''; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet && !$('#panel').open) closeSheet(); });
+
+/* ════════════════════════════════════════════════════════════════
+   10. 啟動
+   ════════════════════════════════════════════════════════════════ */
+function installManifest() { // 單檔 PWA：manifest 於執行時產生（需要 http/https 網址）
+  if (!/^https?:/.test(location.protocol)) return;
+  const icon = $('link[rel=icon]').href, url = location.origin + location.pathname, l = document.createElement('link'); l.rel = 'manifest';
+  l.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ name: '跑團推進器', short_name: '跑團推進器', id: url, start_url: url, scope: url.replace(/[^/]*$/, ''), display: 'standalone',
+    background_color: '#131938', theme_color: '#131938', lang: 'zh-Hant', icons: [{ src: icon, sizes: '192x192', type: 'image/png' }] })); document.head.append(l);
+}
+const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('無法載入 ' + src)); }; document.head.append(s); });
+(async () => {
+  applyDisplay(); installManifest(); render();
+  new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('header.top').offsetHeight + 'px')).observe($('header.top')); // 章節標題貼齊頁首
+  try { S.pending = await IDB.get('autosave') || null; } catch { /* 無法使用 IndexedDB 時仍可匯入匯出 */ }
+  if (S.pending) S.pending = { name: S.pending.name, savedAt: S.pending.savedAt, exported: S.pending.exported }; // 不常駐整份位元組
+  let err; for (const base of SQLJS_CDN) { try { await loadScript(base + 'sql-wasm.js'); S.SQL = await initSqlJs({ locateFile: f => base + f }); break; } catch (e) { err = e; } }
+  if (!S.SQL) { S.fatal = '請確認網路連線後再試一次。' + (err?.message ? `（${err.message}）` : ''); return render(); }
+  // 切去 AI App 再回來時，手機常會把分頁整個重載；同一個工作階段就直接接回，不必再按恢復
+  let alive = false; try { alive = sessionStorage.getItem('trpg.alive') === '1'; } catch { /* 可忽略 */ }
+  if (alive && S.pending) await restore(true); else render();
+})();
+</script>
+</body>
+</html>

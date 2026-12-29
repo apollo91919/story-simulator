@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>跑團推進器</title>
-<meta name="description" content="在手機上讀寫跑團 SQLite 資料庫、組裝 Prompt、匯入回合 JSON">
+<title>異世界模擬器</title>
+<meta name="description" content="在手機上讀寫異世界故事的 SQLite 資料庫、組裝 Prompt、匯入回合 JSON">
 <meta name="theme-color" content="#131938">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="跑團推進器">
+<meta name="apple-mobile-web-app-title" content="異世界模擬器">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <!-- Tailwind CSS 官方瀏覽器版（固定版本，避免日後改版跑掉） -->
@@ -28,7 +28,7 @@
     --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M10 1H38A9 9 0 0 0 47 10V38A9 9 0 0 0 38 47H10A9 9 0 0 0 1 38V10A9 9 0 0 0 10 1Z' fill='%231b2349' stroke='%23c4a55f' stroke-width='1'/%3E%3Cpath d='M12.5 4.5H35.5A8 8 0 0 0 43.5 12.5V35.5A8 8 0 0 0 35.5 43.5H12.5A8 8 0 0 0 4.5 35.5V12.5A8 8 0 0 0 12.5 4.5Z' fill='none' stroke='%2356609a' stroke-width='.75'/%3E%3Cpath d='M4 1l3 3-3 3-3-3zM4 41l3 3-3 3-3-3zM44 1l3 3-3 3-3-3zM44 41l3 3-3 3-3-3z' fill='%23e5c578'/%3E%3C/svg%3E"); --plate:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 0.5H19L23.5 5V19L19 23.5H5L0.5 19V5Z' fill='%23222b57' stroke='%2356639f'/%3E%3C/svg%3E"); --plate-gold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 0.5H19L23.5 5V19L19 23.5H5L0.5 19V5Z' fill='%23e5c578' stroke='%23f6e3ad'/%3E%3Cpath d='M7.5 3.0H16.5L21.0 7.5V16.5L16.5 21.0H7.5L3.0 16.5V7.5Z' fill='none' stroke='%23a4854a' stroke-width='.6'/%3E%3C/svg%3E"); --plate-warn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 0.5H19L23.5 5V19L19 23.5H5L0.5 19V5Z' fill='%23f2a873' stroke='%23fbd2b4'/%3E%3Cpath d='M7.5 3.0H16.5L21.0 7.5V16.5L16.5 21.0H7.5L3.0 16.5V7.5Z' fill='none' stroke='%23b4704a' stroke-width='.6'/%3E%3C/svg%3E");
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hh)}
+  html{overflow-anchor:none;-webkit-text-size-adjust:100%;scroll-padding-top:var(--hh)}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.6;font-size:1rem;font-family:var(--f-ui);overflow-wrap:anywhere}
   h1,h2,h3,p{margin:0}
   button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
@@ -121,7 +121,17 @@
   li:last-child>.seg{border-bottom:0}
   .ava{width:3rem;height:3.6rem;flex:none;border-radius:1.5rem 1.5rem 2px 2px;background:var(--well);border:1px solid var(--gold-line);
     display:grid;place-items:center;font-family:var(--f-disp);font-size:1.4rem;color:var(--accent);overflow:hidden}
-  .ava img{width:100%;height:100%;object-fit:cover}
+  .ava{position:relative}
+  .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--well)}
+  .fig{display:block;width:100%;background:none;border:0;padding:0;margin:0 0 1rem}
+  .fig img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:62dvh;border:1px solid var(--gold-line);background:var(--well)}
+  #view .fig.cimg img{max-height:42dvh}
+  .faces{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 0}
+  .faces button{background:none;border:0;padding:0}
+  .noimgc .cimg,.noimgs .simg{display:none!important}
+  dialog.zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0a0e22f2}
+  dialog.zoom[open]{display:grid;place-items:center}
+  dialog.zoom img{max-width:100%;max-height:100dvh;object-fit:contain}
   .row{display:flex;gap:.6rem;align-items:center}
   .row>.grow{flex:1;min-width:0}
   .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem .75rem}
@@ -162,10 +172,28 @@
   .jgrp{border:0;border-left:2px solid var(--line);margin:0 0 .85rem;padding:0 0 0 .8rem;min-width:0}
   .jgrp>legend{padding:0;color:var(--dim);font-size:.875rem;margin-bottom:.35rem}
   textarea[data-p]{field-sizing:content;max-height:70vh}
+  /* 視角（POV） */
+  .povbar{background:#2b2352;box-shadow:inset 0 0 0 1px #7359a8;border-radius:2px;padding:.85rem .95rem;margin-bottom:1.1rem}
+  /* 沉浸閱讀：往下讀時收起上下列，頂端留一條細資訊帶，文字不會貼到螢幕邊緣 */
+  header.top,nav.tabs,.sheet.read .shead,.sheet.read .sfoot{transition:transform .25s ease-out}
+  body.off header.top,.sheet.off .shead{transform:translateY(calc(-100% - .6rem))}
+  body.off nav.tabs,.sheet.off .sfoot{transform:translateY(calc(100% + .6rem))}
+  body.off .tome>summary{position:static}
+  .strip{position:fixed;inset:0 0 auto 0;z-index:15;height:calc(env(safe-area-inset-top) + 2.5rem);padding:calc(env(safe-area-inset-top) + .3rem) 1.1rem 0;background:var(--bg);color:var(--dim);
+    font-size:min(.8rem,15px);line-height:2rem;text-align:center;white-space:nowrap;overflow:visible;pointer-events:none;opacity:0;transition:opacity .2s}
+  .strip span{display:block;overflow:hidden;text-overflow:ellipsis}
+  .strip::after,.sheet.read::after{content:"";position:absolute;left:0;right:0;top:100%;height:1rem;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  body.off .strip{opacity:1}
+  .sheet.read .shead,.sheet.read .sfoot{position:absolute;left:0;right:0;z-index:2;background:var(--bg)}
+  .sheet.read .shead{top:0}.sheet.read .sfoot{bottom:0;background:var(--well)}
+  .sheet.read::before{content:"";position:absolute;inset:0 0 auto 0;height:calc(env(safe-area-inset-top) + 1.75rem);background:var(--bg);z-index:1;pointer-events:none}
+  .sheet.read::after{top:calc(env(safe-area-inset-top) + 1.75rem);z-index:1}
   /* 文字設定：貼在畫面下緣，不蓋暗背景，調整時可以直接看到效果 */
   dialog.panel{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:44rem;max-height:56dvh;overflow:auto;color:var(--ink);background:var(--card);
     border:0;border-top:2px solid var(--accent);padding:1rem 1.1rem calc(env(safe-area-inset-bottom) + 1rem)}
   dialog.panel::backdrop{background:none}
+  dialog.ask{position:fixed;inset:0;margin:auto;width:min(24rem,calc(100% - 2rem));height:fit-content;max-height:80dvh;overflow:auto;color:var(--ink);background:none;border:1px solid transparent;border-image:var(--frame) 16 fill/16px stretch;padding:1.4rem 1.3rem}
+  dialog.ask::backdrop{background:#0a0e22b8}
   .toast{position:fixed;left:1rem;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5.2rem);z-index:60;max-width:32rem;margin:0 auto;
     background:var(--ink);color:#1a1f3c;border-radius:2px;padding:.7rem 1rem;font-weight:600;text-align:center}
   .toast.b{background:#f7bcbb;color:#3a0f1c}
@@ -189,20 +217,24 @@
 <body>
 <header class="top"><div class="wrap row">
   <div class="grow">
-    <h1 class="h" id="hdTitle">跑團推進器</h1>
+    <h1 class="h" id="hdTitle">異世界模擬器</h1>
     <div class="dim" id="hdSub">尚未載入資料庫</div>
   </div>
   <span class="tag" id="hdState" role="status">未載入</span>
-  <button class="btn sm" data-act="display">文字</button>
+  <button class="btn sm" data-act="display" id="hdOpt">文字</button>
 </div></header>
+<div class="strip" id="strip" aria-hidden="true"><span></span></div>
 
 <main><div class="wrap" id="view"></div></main>
 
 <nav class="tabs" aria-label="主要分頁"><div class="wrap" id="tabs"></div></nav>
 <div id="sheetHost"></div>
 <dialog class="panel" id="panel" aria-labelledby="panelT"></dialog>
+<dialog class="ask" id="ask"></dialog>
+<dialog class="zoom" id="zoom" aria-label="放大圖片，點一下關閉"></dialog>
 <div id="toastHost" aria-live="polite"></div>
 <input type="file" id="filePick" hidden>
+<input type="file" id="imgPick" multiple hidden>
 
 <script>
 'use strict';
@@ -237,9 +269,9 @@ const TOD = {
 const TOD_ALL = ['清晨', '上午', '中午', '下午', '傍晚', '晚上', '夜晚', '深夜'];
 
 const S = { SQL: null, db: null, name: '', pid: null, tab: 'go', wal: false, exported: true, savedAt: null, saveErr: false,
-  undo: null, skip: new Set(), turn: null, jsErr: '', loc: null, locView: 'map', locQ: '', mapFrom: 'tool', segChap: '', open: new Set(), lastRead: null, npcQ: '', npcF: 'all', preview: null, pending: null, imgDead: false };
+  undo: null, skip: new Set(), turn: null, jsErr: '', loc: null, locView: 'map', locQ: '', mapFrom: 'tool', segChap: '', open: new Set(), lastRead: null, npcQ: '', npcF: 'all', preview: null, pending: null, imgNote: '' };
 const DISP_DEFAULT = { fDisp: 'classic', fUi: 'sys', fStory: 'serif', sUi: 16, sStory: 18 };
-const SET = Object.assign({ tod: 'auto', tz: 'utc', view: 'sum', ...DISP_DEFAULT }, lsGet('trpg.settings', {}));
+const SET = Object.assign({ tod: 'auto', tz: 'utc', view: 'sum', imgStory: true, imgChar: true, ...DISP_DEFAULT }, lsGet('trpg.settings', {}));
 if (!(SET.v >= 3)) Object.assign(SET, { v: 3, tod: 'auto' }); // 舊版設定升級
 let draft = lsGet('trpg.draft', { action: '', json: '' });
 
@@ -267,6 +299,13 @@ function pick(o, ...keys) {
 function toast(msg, bad = false) {
   const h = $('#toastHost'); h.innerHTML = `<div class="toast ${bad ? 'b' : ''}">${esc(msg)}</div>`;
   clearTimeout(toast.t); toast.t = setTimeout(() => h.innerHTML = '', bad ? 6000 : 2600);
+}
+// 程式內的確認視窗。不用瀏覽器內建的 confirm／prompt：它們可能被擋掉而直接當成「取消」，看起來就像按鈕沒反應
+function ask(msg, okText = '確定', input) {
+  const d = $('#ask'); if (d.open) d.close();
+  d.innerHTML = `<form method="dialog"><p class="whitespace-pre-wrap mb-4">${esc(msg)}</p>${input !== undefined ? `<input id="askIn" class="mb-4" aria-label="${esc(msg)}" value="${esc(input)}">` : ''}<div class="g2"><button class="btn" value="" type="submit" formnovalidate>取消</button><button class="btn pri" value="ok" type="submit">${esc(okText)}</button></div></form>`;
+  d.returnValue = ''; if (input !== undefined) $('input', d).onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); d.close('ok'); } };
+  return new Promise(res => { d.onclose = () => res(d.returnValue === 'ok' ? (input !== undefined ? $('#askIn').value : true) : false); d.showModal(); $(input !== undefined ? '#askIn' : '[value=ok]', d).focus(); });
 }
 // .NET DateTime 7 位小數
 function stamp(d = new Date()) {
@@ -317,16 +356,19 @@ function applyDisplay() {
   const r = document.documentElement.style, F = k => FONTS[SET[k]] || FONTS[DISP_DEFAULT[k]];
   for (const k in SIZES) SET[k] = Math.min(SIZES[k][2], Math.max(SIZES[k][1], +SET[k] || DISP_DEFAULT[k]));
   r.setProperty('--f-disp', F('fDisp').f); r.setProperty('--w-disp', F('fDisp').w || 700); r.setProperty('--f-ui', F('fUi').f); r.setProperty('--f-story', F('fStory').f);
+  document.body.classList.toggle('noimgs', !SET.imgStory); document.body.classList.toggle('noimgc', !SET.imgChar);
   r.fontSize = SET.sUi + 'px'; r.setProperty('--fs-story', SET.sStory + 'px');
   for (const u of new Set(['fDisp', 'fUi', 'fStory'].flatMap(k => F(k).css))) if (!document.querySelector(`link[data-font="${u}"]`)) {
     const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FONT_CDN + u; l.dataset.font = u; document.head.append(l); }
 }
+const imgSwitch = (k, l) => `<label class="check"><input type="checkbox" data-setimg="${k}" ${SET[k] ? 'checked' : ''}><span>${l}</span></label>`;
 function drawPanel() {
   const sel = (k, l) => `<label class="f"><span>${l}</span><select data-disp="${k}">${Object.entries(FONTS).map(([v, f]) => `<option value="${v}" ${SET[k] === v ? 'selected' : ''}>${f.l}</option>`).join('')}</select></label>`;
   const rng = k => `<div class="mb-3"><div class="row"><label class="grow" for="r-${k}">${SIZES[k][0]}</label><output class="dim" id="o-${k}">${SET[k]}</output></div>
     <div class="row"><button class="btn sm" data-act="size" data-k="${k}" data-v="-1" aria-label="${SIZES[k][0]}縮小">－</button><input class="grow" type="range" id="r-${k}" data-disp="${k}" min="${SIZES[k][1]}" max="${SIZES[k][2]}" step="1" value="${SET[k]}"><button class="btn sm" data-act="size" data-k="${k}" data-v="1" aria-label="${SIZES[k][0]}放大">＋</button></div></div>`;
-  $('#panel').innerHTML = `<div class="row mb-3"><h2 class="h grow" id="panelT">文字設定</h2><button class="btn sm" data-act="closePanel">完成</button></div>
-    ${$('.sheet .story') ? '' : '<p class="story mb-3">銀月升上塔樓，書頁自己翻開了。</p>'}${rng('sStory')}${rng('sUi')}${S.tab === 'story' && !sheet ? '<div class="lab">劇情頁</div>' + viewBtns() : ''}${sel('fStory', '故事字體')}${sel('fUi', '介面字體')}${sel('fDisp', '標題字體')}
+  const st = S.db && S.tab === 'story' && !sheet;
+  $('#panel').innerHTML = `<div class="row mb-3"><h2 class="h grow" id="panelT">${st ? '閱讀選項' : '文字設定'}</h2><button class="btn sm" data-act="closePanel">完成</button></div>
+    ${st ? readCtl() + imgSwitch('imgStory', '顯示圖片（插圖與在場 NPC）') : S.db ? imgSwitch('imgChar', '顯示角色圖片') : ''}${$('.sheet .story') || st ? '' : '<p class="story mb-3">銀月升上塔樓，書頁自己翻開了。</p>'}${rng('sStory')}${rng('sUi')}${sel('fStory', '故事字體')}${sel('fUi', '介面字體')}${sel('fDisp', '標題字體')}
     <button class="btn full" data-act="resetDisp">恢復預設文字</button>`;
 }
 function setDisp(k, v) { SET[k] = k in SIZES ? +v : v; applyDisplay(); lsSet('trpg.settings', SET); if (k in SIZES) { $('#r-' + k).value = SET[k]; $('#o-' + k).textContent = SET[k]; } }
@@ -414,7 +456,7 @@ function openBytes(bytes) {
   const db = new S.SQL.Database(bytes);
   try { db.exec('SELECT COUNT(*) FROM sqlite_master'); } catch (e) { db.close(); throw e; }
   if (S.db) S.db.close();
-  S.db = db; schemaCache.clear(); db.run('PRAGMA foreign_keys=ON');
+  S.db = db; schemaCache.clear(); imgColCache.clear(); db.run('PRAGMA foreign_keys=ON');
 }
 function exportBytes() { const b = S.db.export(); S.db.run('PRAGMA foreign_keys=ON'); return b; } // export() 會重設 PRAGMA
 
@@ -428,6 +470,100 @@ const IDB = {
     t.oncomplete = () => ok(r.result); t.onerror = t.onabort = () => no(t.error); }); },
   get: k => IDB.run('readonly', s => s.get(k)), put: (k, v) => IDB.run('readwrite', s => s.put(v, k)), del: k => IDB.run('readwrite', s => s.delete(k)),
 };
+/* ── 圖庫：資料庫只存路徑，圖檔由使用者匯入，存在另一個 IndexedDB；不寫進 .db，也不會隨匯出帶走 ── */
+const IMG = {
+  meta: new Map(), urls: new Map(), // meta：正規化路徑 → [寬, 高]
+  open() { return IMG.p ??= new Promise((ok, no) => { const r = indexedDB.open('trpg-images', 1); r.onupgradeneeded = () => { r.result.createObjectStore('blob'); r.result.createObjectStore('meta'); }; r.onsuccess = () => ok(r.result); r.onerror = () => { IMG.p = null; no(r.error); }; }); },
+  async tx(mode, f) { const db = await IMG.open(); return new Promise((ok, no) => { const t = db.transaction(['blob', 'meta'], mode), r = f(t.objectStore('blob'), t.objectStore('meta')); t.oncomplete = () => ok(r); t.onerror = t.onabort = () => no(t.error || new Error('儲存空間不足')); }); },
+  async init() { const [k, v] = await IMG.tx('readonly', (b, m) => [m.getAllKeys(), m.getAll()]); IMG.meta = new Map(k.result.map((x, i) => [x, v.result[i]])); },
+  async put(k, blob, wh) { await IMG.tx('readwrite', (b, m) => { b.put(blob, k); m.put(wh, k); }); IMG.meta.set(k, wh); const u = IMG.urls.get(k); IMG.urls.delete(k); if (u) u.then(URL.revokeObjectURL); },
+  url(k) { if (!IMG.urls.has(k)) IMG.urls.set(k, IMG.tx('readonly', b => b.get(k)).then(r => r.result ? URL.createObjectURL(r.result) : '')); return IMG.urls.get(k); },
+  async clear() { await IMG.tx('readwrite', (b, m) => { b.clear(); m.clear(); }); IMG.meta.clear(); IMG.urls.clear(); },
+};
+const IMG_EXT = /\.(webp|png|jpe?g|gif|bmp|avif)$/i, imgKey = p => String(p).trim().replace(/[\\/]+/g, '/').replace(/^\.?\//, '').normalize('NFC').toLowerCase();
+const isImgBytes = v => v instanceof Uint8Array && v.length > 64 && ((v[0] === 0x89 && v[1] === 0x50) || (v[0] === 0xff && v[1] === 0xd8) || (v[0] === 0x47 && v[1] === 0x49) || (v[0] === 0x52 && v[8] === 0x57));
+function imgVals(v) { // 欄位值可能是路徑、JSON 清單、data URI，或直接存圖檔內容
+  if (isImgBytes(v)) return [v]; if (typeof v !== 'string' || !v) return [];
+  if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(v)) return [v]; if (/^\s*[[{]/.test(v)) { const out = [], w = x => { if (typeof x === 'string') { if (IMG_EXT.test(x.trim())) out.push(x); } else if (x && typeof x === 'object') Object.values(x).forEach(w); }; w(jp(v, null)); return out; }
+  return IMG_EXT.test(v.trim()) && v.length < 500 ? [v] : [];
+}
+const imgColCache = new Map();
+function imgCols(t) { // 先看欄位名稱，再用實際內容確認；主要資料表若沒有符合的名稱，改從內容判斷
+  if (imgColCache.has(t)) return imgColCache.get(t);
+  const has = c => D.q(`SELECT "${c}" v FROM "${t}" WHERE "${c}" IS NOT NULL AND "${c}"<>'' LIMIT 20`).some(r => imgVals(r.v).length), cols = D.cols(t).map(c => c.name);
+  let L = cols.filter(c => /image|portrait|avatar|picture|photo|illustration|thumb|artwork|圖|立繪/i.test(c) && !/prompt|status|style|seed|model|At$|^Is[A-Z]|Count$/.test(c)).filter(has);
+  if (!L.length && ['Players', 'NPCs', 'StorySegments', 'Locations'].includes(t)) L = cols.filter(c => !['Content', 'Summary', 'Thought'].includes(c) && D.one(`SELECT 1 FROM "${t}" WHERE "${c}" LIKE '%.webp%' OR "${c}" LIKE '%.png%' OR "${c}" LIKE '%.jp%g%' LIMIT 1`)).filter(has);
+  imgColCache.set(t, L); return L;
+}
+const imgReady = v => typeof v !== 'string' || v.startsWith('data:') || IMG.meta.has(imgKey(v)), byteUrl = new Map();
+function imgTag(v, alt = '') {
+  if (v == null || !imgReady(v)) return '';
+  if (typeof v !== 'string') { const k = v.length + ':' + v.slice(-24).join(); if (!byteUrl.has(k)) byteUrl.set(k, URL.createObjectURL(new Blob([v]))); return `<img alt="${esc(alt)}" src="${byteUrl.get(k)}">`; }
+  if (v.startsWith('data:')) return `<img alt="${esc(alt)}" src="${esc(v)}">`;
+  const k = imgKey(v), [w, h] = IMG.meta.get(k); return `<img alt="${esc(alt)}" data-img="${esc(k)}" width="${w}" height="${h}">`;
+}
+const figure = (v, alt, cls) => { const t = imgTag(v, alt); return t ? `<button class="fig ${cls}" data-act="zoom" aria-label="放大圖片：${esc(alt)}">${t}</button>` : ''; };
+// 進入畫面才讀取圖檔
+const imgIO = new IntersectionObserver(L => { for (const e of L) if (e.isIntersecting) { imgIO.unobserve(e.target); IMG.url(e.target.dataset.img).then(u => { if (u) e.target.src = u; else e.target.remove(); }).catch(() => e.target.remove()); } }, { rootMargin: '400px' });
+new MutationObserver(() => $$('img[data-img]:not([data-w])').forEach(i => { i.dataset.w = 1; imgIO.observe(i); })).observe(document.documentElement, { childList: true, subtree: true });
+// 頭像與全身圖：缺一張就用另一張代替，優先用手機上已有的
+function faceOf(t, row) {
+  const C = imgCols(t), isHead = c => /portrait|avatar|head|icon|thumb|頭/i.test(c), get = f => C.filter(f).flatMap(c => imgVals(row[c])), a = get(isHead), b = get(c => !isHead(c)), best = L => L.find(imgReady) ?? L[0];
+  return { head: best([...a, ...b]), full: best([...b, ...a]) };
+}
+function heroFace(p) {
+  if (imgCols('Players').length) return faceOf('Players', p);
+  const t = D.tables().find(t => t !== 'Players' && /player|character|portrait|avatar/i.test(t) && !/npc|item|segment/i.test(t) && imgCols(t).length && ['PlayerID', 'CharacterID'].some(c => D.has(t, c)));
+  const r = t && D.one(`SELECT * FROM "${t}" WHERE "${D.has(t, 'PlayerID') ? 'PlayerID' : 'CharacterID'}"=? ORDER BY rowid DESC LIMIT 1`, [p.PlayerID]); return r ? faceOf(t, r) : {};
+}
+function segImages(ids) { // 段落插圖：StorySegments 自己的欄位，加上其他以 SegmentID 連結的圖片表
+  const m = new Map(ids.map(i => [String(i), []])), add = (i, v) => { const a = m.get(String(i)); if (a) for (const x of imgVals(v)) if (!a.includes(x)) a.push(x); };
+  const own = imgCols('StorySegments'); if (own.length) for (const r of D.q(`SELECT SegmentID i, ${own.map(c => `"${c}"`).join(',')} FROM StorySegments WHERE PlayerID=?`, [S.pid])) own.forEach(c => add(r.i, r[c]));
+  for (const t of D.tables()) { if (t === 'StorySegments' || /npc|item|bestiar|location|player|log/i.test(t)) continue; const sc = D.cols(t).find(c => /SegmentID$/.test(c.name))?.name, C = sc ? imgCols(t) : []; if (C.length) for (const r of D.q(`SELECT "${sc}" i, ${C.map(c => `"${c}"`).join(',')} FROM "${t}" ORDER BY rowid`)) C.forEach(c => add(r.i, r[c])); }
+  return m;
+}
+function imgRefs() { // 資料庫提到的所有圖片路徑
+  const m = new Map(); for (const t of D.tables()) for (const c of imgCols(t)) for (const r of D.q(`SELECT DISTINCT "${c}" v FROM "${t}" WHERE "${c}" IS NOT NULL AND "${c}"<>''`)) for (const v of imgVals(r.v)) if (typeof v === 'string' && !v.startsWith('data:')) m.set(imgKey(v), v);
+  return m;
+}
+async function zipList(f) { // 只讀目錄，內容等用到才解壓，大檔也不會塞爆記憶體
+  const from = Math.max(0, f.size - 65557), t = new DataView(await f.slice(from).arrayBuffer()); let e = t.byteLength - 22; while (e >= 0 && t.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error(`${f.name} 不是有效的 zip 檔。`);
+  const size = t.getUint32(e + 12, true), off = t.getUint32(e + 16, true); if (off === 0xffffffff) throw new Error('zip 超過 4 GB，請分成幾個檔案。');
+  const buf = await f.slice(off, off + size).arrayBuffer(), d = new DataView(buf), out = [];
+  for (let p = 0; p + 46 <= size && d.getUint32(p, true) === 0x02014b50;) {
+    const flag = d.getUint16(p + 8, true), how = d.getUint16(p + 10, true), len = d.getUint32(p + 20, true), nl = d.getUint16(p + 28, true), at = d.getUint32(p + 42, true), raw = new Uint8Array(buf, p + 46, nl);
+    let name; try { name = new TextDecoder('utf-8', { fatal: true }).decode(raw); } catch { name = new TextDecoder('big5').decode(raw); } // Windows 內建壓縮的中文檔名
+    p += 46 + nl + d.getUint16(p + 30, true) + d.getUint16(p + 32, true);
+    if (!IMG_EXT.test(name) || /(^|\/)(__MACOSX\/|\._)/.test(name)) continue;
+    out.push({ name, async get() {
+      if (flag & 1) throw new Error('zip 有設定密碼，請改用沒有密碼的 zip。'); const h = new DataView(await f.slice(at, at + 30).arrayBuffer()), s = at + 30 + h.getUint16(26, true) + h.getUint16(28, true), b = f.slice(s, s + len);
+      if (how === 0) return b; if (how !== 8) throw new Error('zip 使用了不支援的壓縮方式，請用系統內建的壓縮功能。'); if (!self.DecompressionStream) throw new Error('這個瀏覽器不能解壓縮，請更新瀏覽器，或直接多選圖片。');
+      return new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob(); } });
+  }
+  return out;
+}
+async function importImages(files) {
+  if (!files.length || S.imgBusy) return; S.imgBusy = true; const say = m => { S.imgNote = m; const e = $('#imgMsg'); if (e) { e.textContent = m; e.hidden = !m; } };
+  let done = 0, unused = 0, vague = 0, broken = 0;
+  try {
+    say('正在讀取檔案…'); navigator.storage?.persist?.().catch(() => {});
+    const refs = [...imgRefs().keys()], byName = new Map(); for (const k of refs) { const b = k.split('/').pop(); byName.set(b, [...(byName.get(b) || []), k]); }
+    const list = []; for (const f of files) { if (/\.(zip)$/i.test(f.name) || /zip/.test(f.type)) list.push(...await zipList(f)); else if (IMG_EXT.test(f.name)) list.push({ name: f.name, get: async () => f }); else throw new Error(`${f.name} 不是圖片或 zip 檔。`); }
+    const best = new Map(); // 資料庫路徑 → 最吻合的檔案
+    for (const x of list) {
+      const a = imgKey(x.name).split('/').reverse(), c = byName.get(a[0]); if (!c) { unused++; continue; }
+      const score = k => { const b = k.split('/').reverse(); let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; }, top = Math.max(...c.map(score)), win = c.filter(k => score(k) === top);
+      if (top === 1 && win.length > 1) { vague++; continue; } for (const k of win) if (!(best.get(k)?.n >= top)) best.set(k, { n: top, x });
+    }
+    let i = 0; for (const [k, { x }] of best) {
+      say(`正在匯入 ${++i} / ${best.size}…`); const raw = await x.get(), blob = new Blob([raw], { type: 'image/' + x.name.split('.').pop().toLowerCase().replace('jpg', 'jpeg') }); let bmp;
+      try { bmp = await createImageBitmap(blob); } catch { broken++; continue; } const wh = [bmp.width, bmp.height]; bmp.close?.(); await IMG.put(k, blob, wh); done++;
+    }
+    say([`已匯入 ${done} 張圖片`, unused && `${unused} 張資料庫沒有用到，已略過`, vague && `${vague} 張同名但分不出是哪一張，請改用保留資料夾的 zip`, broken && `${broken} 張無法開啟`].filter(Boolean).join('；') + '。');
+  } catch (e) { say(`匯入中斷（已完成 ${done} 張）：${/quota/i.test(e?.name + e?.message) ? '手機儲存空間不足' : e?.message || e}`); }
+  S.imgBusy = false; if (S.tab === 'tool' && !sheet) { const y = scrollY; render(); scrollTo(0, y); }
+}
 async function persist(exported = false) {
   S.exported = exported; S.savedAt = Date.now();
   try {
@@ -461,6 +597,10 @@ const offCfg = p => { const c = jp(p?.OffscreenConfigJson, {}); const o = { ...O
 const SEG_FROM = `FROM StorySegments s LEFT JOIN Chapters c ON c.ChapterID=s.ChapterID WHERE s.PlayerID=?`;
 const SEG_DESC = `ORDER BY COALESCE(c.ChapterNumber,0) DESC, s.SegmentNumber DESC, s.rowid DESC`;
 const lastSeg = () => D.one(`SELECT s.* ${SEG_FROM} ${SEG_DESC} LIMIT 1`, [S.pid]);
+const POV_COLS = ['IsPovMode', 'CurrentPovTarget', 'PovTurnCount', 'AnchorGameDate'];
+const hasPov = () => POV_COLS.every(c => D.has('Players', c)), inPov = p => hasPov() && +p?.IsPovMode === 1;
+// 場景參考段落：回到主角視角後，跳過 POV 段落，Prompt 的在場人物與建議行動才會接回錨點
+const sceneSeg = p => inPov(p) || !D.has('StorySegments', 'IsPov') ? lastSeg() : D.one(`SELECT s.* ${SEG_FROM} AND COALESCE(s.IsPov,0)<>1 ${SEG_DESC} LIMIT 1`, [S.pid]) ?? lastSeg();
 const npcsOf = () => D.has('NPCs') ? D.q('SELECT * FROM NPCs WHERE PlayerID=? ORDER BY Name', [S.pid]) : [];
 const locName = id => id == null ? null : D.val('SELECT Name FROM Locations WHERE LocationID=?', [id]);
 // 段落排名（最新 = 0）；用名次而非 SegmentNumber 相減，跨章重編號時也正確
@@ -508,12 +648,14 @@ function matchLocation(name) {
    4. Prompt 組裝
    ════════════════════════════════════════════════════════════════ */
 function buildPrompt(action) {
-  const p = player(), cfg = offCfg(p), seg = lastSeg(), npcs = npcsOf(), st = offStates(), rank = segRank(), L = [];
+  const p = player(), cfg = offCfg(p), seg = sceneSeg(p), npcs = npcsOf(), st = offStates(), rank = segRank(), L = [];
   const now = gameDT(p.CurrentGameDate) || String(p.CurrentGameDate ?? '');
   const latest = id => { const a = st.get(id); return a ? a[a.length - 1] : null; };
   L.push('--- 當前場景狀態 (Current Scene State) ---');
   L.push('【時間】: ' + [now.slice(0, 10), monthName(now), weekday(now), p.CurrentTimeOfDay, now.slice(11, 16)].filter(Boolean).join(' '));
   L.push('【地點】: ' + (locName(p.CurrentLocationID) ?? '未知'));
+  if (inPov(p)) L.push(`【視角切換模式 (POV)】: 當前視角為「${p.CurrentPovTarget ?? ''}」（第 ${(+p.PovTurnCount || 0) + 1} 回合）`,
+    `- 節奏設定：${p.PovPacing || '依劇情自然推進'}`, `- 當前節拍：${p.PovCurrentBeat || '無'}`, `- 過渡摘要：${p.PovInterimSummary || '無'}`);
 
   // 同伴還沒有任何狀態紀錄時視為同行，否則新加入的同伴永遠不會出現
   const comp = npcs.filter(n => +n.IsCompanion === 1 && (latest(n.NPCID)?.Status ?? 'present') === 'present');
@@ -686,7 +828,13 @@ function applyTurn(j, skip = new Set()) {
   if (gd && !when) throw new Error(`無法辨識遊戲時間：${gd} ${gt ?? ''}`);
   if (!when) { when = cur; warn.push('JSON 沒有遊戲時間，沿用目前時間。'); }
   if (!when) throw new Error('JSON 和資料庫都沒有有效的遊戲時間。');
-  if (cur && when < cur) warn.push(`時間倒退：${hm(cur)} → ${hm(when)}`);
+  /* POV：電腦版以 narrative_commands 的 pov_switch 切換。active=true 時，在寫入本段之前先記下錨點，本段就是新視角的第一回合 */
+  const cmds = arr(j.narrative_commands), was = inPov(p), sw = hasPov() ? cmds.find(c => /^pov_switch$/i.test(c?.type ?? '')) : null, sd = sw ? (isObj(sw.data) ? sw.data : sw) : null;
+  const isOff = v => v === false || v === 0 || v === 'false', tgt = sd && !isOff(sd.active) ? pick(sd, 'target_pov', 'pov_target', 'target') : undefined, P0 = { ...p }, enter = tgt !== undefined && (!was || String(tgt) !== String(p.CurrentPovTarget)), pov = was || enter;
+  if (enter) Object.assign(p, was ? {} : { AnchorLocationID: p.CurrentLocationID, AnchorGameDate: p.CurrentGameDate, AnchorTimeOfDay: p.CurrentTimeOfDay, AnchorChapterID: p.CurrentChapterID, PovPacing: null }, { CurrentPovTarget: String(tgt), CurrentPovPerson: pick(sd, 'person', 'pov_person') ?? null, PovCurrentBeat: null, PovInterimSummary: null, PovTurnCount: 0 });
+  else if (sd && !isOff(sd.active) && tgt === undefined) warn.push('pov_switch 沒有視角目標（target_pov），視角沒有切換。');
+  const needPov = !pov && !!povPending(); if (needPov) warn.push('你要求了切換視角，但 AI 沒有回傳 pov_switch，寫入後仍是主角視角。可以按下方的「補上切換指令」。');
+  if (cur && when < cur && !pov) warn.push(`時間倒退：${hm(cur)} → ${hm(when)}`);
   const ctx = { warn, when, segId: null }, logs = arr(j.journey_logs).filter(isObj).map(log => ({ log, src: logSrc(log), type: String(log.type ?? log.log_type ?? log.logType ?? 'unknown') }));
   // 每一筆各自包在 SAVEPOINT 裡：單筆有問題只放棄那一筆，並在預覽說明原因
   const attempt = (label, fn) => { S.db.run('SAVEPOINT one'); try { const m = fn(); S.db.run('RELEASE one'); if (m) sum.push(m); } catch (e) { S.db.run('ROLLBACK TO one'); S.db.run('RELEASE one'); warn.push(`${label} 沒有寫進主表（只留在 JourneyLogs）：${humanErr(e)}`); } };
@@ -705,8 +853,18 @@ function applyTurn(j, skip = new Set()) {
   if (ln && !loc) warn.push(`地點「${ln}」在 Locations 找不到，LocationID 寫入 NULL，主角位置維持不變。`);
 
   /* ── 高壓模式：有指令就照指令，沒有則延續目前狀態 ── */
-  const cmds = arr(j.narrative_commands); let hp = +p.IsHighPressure === 1 ? 1 : 0;
+  let hp = +p.IsHighPressure === 1 ? 1 : 0;
+  /* POV：節拍、過渡摘要可寫在 segment、segment.pov、最外層 pov 或 pov 類的 narrative_commands；進出視角一律由使用者按按鈕決定 */
+  const pv = {}; const takePov = o => { if (!isObj(o)) return; pv.beat ??= pick(o, 'pov_current_beat', 'pov_beat', 'current_beat', 'beat'); pv.sum ??= pick(o, 'pov_interim_summary', 'interim_summary'); pv.short ??= pick(o, 'pov_summary', 'summary'); };
+  if (pov) { // 欄位可直接放在 segment 或最外層（此時只認 pov_ 開頭的名稱），也可包在 pov 物件裡
+    for (const o of [seg, j]) takePov({ pov_current_beat: pick(o, 'pov_current_beat', 'pov_beat'), pov_interim_summary: pick(o, 'pov_interim_summary'), pov_summary: pick(o, 'pov_summary') }); [seg.pov, j.pov].forEach(takePov);
+  }
   for (const c of cmds) {
+    if (/pov/i.test(c?.type ?? '')) {
+      const d = isObj(c.data) ? c.data : c, off = pick(d, 'active') === false || /end|exit|return|stop/i.test(c.type);
+      if (pov && !off) takePov(d); if (pov && off) warn.push('AI 建議結束 POV。寫入後請按「結束 POV 並回歸錨點」，程式不會自動結束。');
+      continue;
+    }
     if (c?.type === 'high_pressure') { const a = pick(c.data, 'active') ?? pick(c, 'active'); hp = a === true || a === 1 || a === 'true' ? 1 : 0; }
     else warn.push(`narrative_commands「${c?.type ?? '未知'}」沒有對應的處理，已略過。`);
   }
@@ -721,7 +879,8 @@ function applyTurn(j, skip = new Set()) {
     Thought: j._thought === undefined ? null : JSON.stringify(j._thought), GameDate: when, TimeOfDay: tod, LocationID: loc?.LocationID ?? null,
     PresentNpcs: JSON.stringify(pOut), OffscreenNpcs: offs.length ? JSON.stringify(offs) : null,
     ActiveEncounters: JSON.stringify(arr(seg.active_encounters)), AvailableActions: JSON.stringify(arr(seg.actions)),
-    IsHighPressure: hp, IsConfirmed: conf ?? 1, CreatedAt: ts, UpdatedAt: ts,
+    IsHighPressure: hp, IsConfirmed: conf ?? 1, CreatedAt: ts, UpdatedAt: ts, IsPov: pov ? 1 : 0,
+    ...(pov ? { PovTarget: p.CurrentPovTarget, PovPerson: p.CurrentPovPerson, PovCurrentBeat: pv.beat ?? p.PovCurrentBeat, PovSummary: pv.short ?? seg.summary ?? null } : {}),
   });
   ctx.segId = segId;
   sum.push(`新增第 ${no} 段劇情（${seg.content.length} 字）`);
@@ -730,6 +889,17 @@ function applyTurn(j, skip = new Set()) {
 
   /* ── Players（連同位置一起更新，否則下一回合 Prompt 的【地點】會是舊的）── */
   const up = { CurrentGameDate: when, CurrentTimeOfDay: tod, CurrentSegmentID: segId, IsHighPressure: hp, UpdatedAt: ts };
+  if (enter) {
+    for (const k of ['AnchorLocationID', 'AnchorGameDate', 'AnchorTimeOfDay', 'AnchorChapterID', 'CurrentPovTarget', 'CurrentPovPerson', 'PovPacing', 'PovCurrentBeat', 'PovInterimSummary']) if (String(p[k]) !== String(P0[k])) up[k] = p[k];
+    up.IsPovMode = 1; const ob = pick(sd, 'pov_objective', 'objective'); if (ob !== undefined) up.PovObjective = up.CurrentPovObjective = String(ob); // 有這個欄位才會寫入
+    const pc = pick(sd, 'pacing', 'pov_pacing'); if (pc !== undefined) up.PovPacing = String(pc);
+    sum.push(was ? `視角改為：${tgt}（錨點不變）` : `切換視角：主角 → ${tgt}`); if (!was) sum.push(`記下錨點：${hm(p.AnchorGameDate)} ${p.AnchorTimeOfDay ?? ''}，${locName(p.AnchorLocationID) ?? '位置未知'}`);
+  }
+  if (pov) {
+    up.PovTurnCount = (+p.PovTurnCount || 0) + 1; if (pv.beat !== undefined) up.PovCurrentBeat = String(pv.beat); if (pv.sum !== undefined) up.PovInterimSummary = String(pv.sum);
+    sum.push(`POV 段落：${p.CurrentPovTarget ?? '未命名'}（第 ${up.PovTurnCount} 回合）`); if (pv.beat !== undefined) sum.push(`POV 節拍更新：${String(pv.beat).slice(0, 30)}`); if (pv.sum !== undefined) sum.push('POV 過渡摘要更新');
+    if (cfg.Enabled) sum.push('同伴離場計數暫停（POV 期間主角不在場）');
+  }
   if (loc) { up.CurrentLocationID = loc.LocationID; if (String(loc.LocationID) !== String(p.CurrentLocationID)) sum.push(`地點：${locName(p.CurrentLocationID) ?? '未知'} → ${loc.Name}`); }
   D.update('Players', S.pid, up);
   if (hp !== (+p.IsHighPressure || 0)) sum.push(hp ? '開啟高壓生存模式' : '解除高壓生存模式');
@@ -838,7 +1008,7 @@ function applyTurn(j, skip = new Set()) {
     offs.forEach(e => { const n = resolve(e); if (n && modeOf(e) === 'depart') leaving.add(n.NPCID); });
     const newState = o => D.insert('NPCOffscreenStates', { PlayerID: S.pid, SegmentID: segId, CreatedAt: ts, ...o });
     let miss = 0;
-    for (const n of npcs) {
+    for (const n of pov ? [] : npcs) { // POV 段落沒有主角在場，不能拿來判斷同伴離隊或回歸
       if (leaving.has(n.NPCID)) continue; // 本段明確宣告離場，交給下面處理
       const st = last(n.NPCID), was = st?.Status ?? 'present';
       const tracked = +n.IsOffscreenTracked === 1 || (+n.IsCompanion === 1 && cfg.CompanionsTrackedByDefault);
@@ -894,14 +1064,14 @@ function applyTurn(j, skip = new Set()) {
   }
   const onlyTxt = Object.entries(only).map(([k, v]) => `${k}×${v}`).join('、');
   if (onlyTxt) warn.push(`以下類型沒有對應的資料表，只寫入 JourneyLogs：${onlyTxt}`);
-  return { sum, warn, segId, no, newNpcs };
+  return { sum, warn, segId, no, newNpcs, needPov };
 }
 /* ── 步驟一：把 JSON 攤成表單。每次輸入都直接改 S.turn.j 並同步回草稿，中途離開也不會遺失 ── */
 const LOG_L = { time_change: '時間變化', location_discovered: '發現地點', npc_discovered: '認識 NPC', glossary_discovered: '發現詞條', intelligence_acquired: '取得情報', npc_memory_added: 'NPC 記憶', npc_update: 'NPC 更新', scene_end: '場景結束',
   npc_offscreen_state: '場外狀態', npc_offscreen_plan: '場外行動', quest_created: '新任務', quest_history_added: '任務紀錄', offscreen_rejected: '場外駁回', item_gained: '獲得物品', bestiary_recorded: '圖鑑' };
 const LOG_NEW = { npc_memory_added: { npc_name: '', event_description: '', importance_level: 1 }, npc_discovered: { name: '', title: '', description: '' }, npc_update: { npc_name: '', current_status: '' }, item_gained: { item_name: '', item_type: 'Misc', quantity: 1, item_description: '' },
   quest_created: { title: '', description: '', completion_goal: '' }, quest_history_added: { quest_title: '', event_description: '' }, intelligence_acquired: { title: '', content: '', source: '' }, location_discovered: { name: '', description: '', parent_location: '' }, glossary_discovered: { name: '', description: '' } };
-const JL = { content: '內容', summary: '摘要', gamedate: '日期', gametime: '時間', locationname: '地點', location: '地點', name: '名稱', npcid: 'NPC 編號', npcname: 'NPC', id: '編號', action: '動作', actions: '行動', combatsummary: '戰鬥摘要', staminadelta: '體力變化', injurystate: '傷勢', morale: '士氣', tacticalnote: '戰術備註',
+const JL = { targetpov: '視角目標', person: '敘事人稱', povobjective: '視角目的', currentbeat: '節拍', povcurrentbeat: '節拍', povsummary: 'POV 摘要', content: '內容', summary: '摘要', gamedate: '日期', gametime: '時間', locationname: '地點', location: '地點', name: '名稱', npcid: 'NPC 編號', npcname: 'NPC', id: '編號', action: '動作', actions: '行動', combatsummary: '戰鬥摘要', staminadelta: '體力變化', injurystate: '傷勢', morale: '士氣', tacticalnote: '戰術備註',
   title: '標題', description: '說明', status: '狀態', type: '類型', questid: '任務編號', questtitle: '任務', eventdescription: '發生了什麼', importancelevel: '重要度', importance: '重要度', itemname: '物品', itemtype: '物品類型', itemdescription: '物品說明', quantity: '數量', source: '來源', credibility: '可信度', category: '分類', magnitude: '重要程度',
   relatedlocations: '相關地點', relatedcharacters: '相關角色', parentlocation: '上層地點', goal: '目的', progress: '進度', mode: '模式', startat: '開始', endat: '結束', attributes: '屬性', strength: '力量', agility: '敏捷', endurance: '體質', intelligence: '智力', updates: '更新內容', currentstatus: '目前狀態', completiongoal: '完成條件', rewardcopper: '獎勵（銅幣）',
   personality: '個性', appearance: '外貌', active: '啟用', data: '資料', timeofday: '時段', presentnpcs: '在場 NPC', offscreennpcs: '場外 NPC', activeencounters: '交戰中的敵人', memory: '記憶', item: '物品', npc: 'NPC', quest: '任務', term: '詞條', profile: '背景' };
@@ -975,7 +1145,7 @@ function showConfirm() {
   const pv = S.preview;
   openSheet('確認異動（2/2）', `<div id="pv">${pv.err ? `<div class="note b"><b>無法寫入，資料庫沒有變動</b><p>${esc(pv.err)}</p></div>` : `<div class="note"><b>確認後會執行</b><ul>${pv.sum.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
       ${pv.newNpcs.length ? `<div class="note"><b>資料庫裡還沒有的 NPC</b><p class="dim">打勾的會新增到 NPCs。路人不想留就取消。</p>${pv.newNpcs.map(n => `<label class="check"><input type="checkbox" data-npc="${esc(n.name)}" ${n.on ? 'checked' : ''}><span>${esc(n.name)}</span></label>`).join('')}</div>` : ''}
-      ${pv.warn.length ? `<div class="note w"><b>請留意</b><ul>${pv.warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`}</div>`,
+      ${pv.warn.length ? `<div class="note w"><b>請留意</b><ul>${pv.warn.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${pv.needPov ? '<button class="btn sm mt-2.5" data-act="povInject">補上切換指令</button>' : ''}</div>` : ''}`}</div>`,
     `<div class="g2"><button class="btn" data-act="closeSheet">回去調整</button><button class="btn pri" data-act="commit" ${pv.err ? 'disabled' : ''}>確認寫入</button></div>`, { onBack: openReview });
 }
 function startReview() { S.jsErr = ''; try { loadTurn(); } catch (e) { S.jsErr = humanErr(e); render(); $('#jsErr')?.scrollIntoView({ block: 'center' }); return; } render(); openReview(); }
@@ -989,7 +1159,7 @@ async function doCommit(btn) {
   await persist(); render(); scrollTo(0, 0); if (!S.saveErr) playSeal(r.no);
 }
 async function doUndo() {
-  if (!S.undo || !confirm(`復原第 ${S.undo.no} 段的寫入，回到寫入前的狀態？`)) return;
+  if (!S.undo || !await ask(`復原第 ${S.undo.no} 段的寫入，回到寫入前的狀態？`, '復原')) return;
   openBytes(S.undo.bytes); draft = S.undo.draft; lsSet('trpg.draft', draft); S.undo = null; IDB.del('undo').catch(() => {});
   await persist(); render(); toast('已復原到寫入前');
 }
@@ -1000,7 +1170,7 @@ async function doUndo() {
 async function importFile(f) {
   if (!f) return;
   const hasWork = S.db ? !S.exported : S.pending && !S.pending.exported;
-  if (hasWork && !confirm('目前有尚未匯出的進度。匯入新檔會蓋掉它，確定要繼續嗎？')) return;
+  if (hasWork && !await ask('目前有尚未匯出的進度。匯入新檔會蓋掉它，確定要繼續嗎？', '繼續匯入')) return;
   try {
     const b = new Uint8Array(await f.arrayBuffer());
     if (/-(wal|shm)$/i.test(f.name)) throw new Error('這是 SQLite 的附屬檔，請選擇主要的 .db 檔。');
@@ -1082,20 +1252,38 @@ const locOpts = () => D.has('Locations') ? D.q('SELECT LocationID v, Name l FROM
 let sheet = null;
 function openSheet(title, body, foot = '', opt = {}) {
   const h = $('#sheetHost'), first = !sheet;
-  h.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="shead"><button class="btn sm" data-act="closeSheet">返回</button><h2 class="h grow min-w-0">${esc(title)}</h2><button class="btn sm" data-act="display">文字</button></div>
+  h.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="shead"><button class="btn sm" data-act="closeSheet">返回</button><h2 class="h grow min-w-0">${esc(title)}${opt.tag ?? ''}</h2><button class="btn sm" data-act="display">文字</button></div>
     <div class="sbody"><div class="wrap">${body}</div></div>${foot ? `<div class="sfoot"><div class="wrap">${foot}</div></div>` : ''}</div>`;
-  sheet = opt; sheet.root = h.firstElementChild; mountForm(sheet.root); document.body.style.overflow = 'hidden';
+  sheet = opt; sheet.root = h.firstElementChild; if (opt.read) fitRead(); setOff(false); mountForm(sheet.root); document.body.style.overflow = 'hidden';
   if (first) { sheetFrom = document.activeElement; history.pushState({ sheet: 1 }, ''); }
   $('[data-act=closeSheet]', h).focus({ preventScroll: true });
 }
 let sheetFrom = null;
-function killSheet() { sheet = null; $('#sheetHost').innerHTML = ''; document.body.style.overflow = ''; if (sheetFrom?.isConnected) sheetFrom.focus({ preventScroll: true });
+/* ── 沉浸閱讀：往下讀收起上下列；往上滑、點一下內文、到頂或到底就叫回來 ── */
+function fitRead() { // 上下列疊在內文上，內文預留同樣高度，收合時版面不會跳動
+  const R = sheet.root, a = $('.shead', R), z = $('.sfoot', R), b = $('.sbody', R); R.classList.add('read');
+  new ResizeObserver(() => { b.style.paddingTop = a.offsetHeight + 18 + 'px'; b.style.paddingBottom = (z?.offsetHeight ?? 0) + 32 + 'px'; }).observe(a);
+}
+let off = false, acc = 0;
+function setOff(v) { off = v; acc = 0; document.body.classList.toggle('off', v && !sheet && S.tab === 'story'); if (sheet?.read) sheet.root.classList.toggle('off', v); if (v) strip(); }
+function strip() {
+  if (sheet || S.tab !== 'story') return; const e = document.elementFromPoint(innerWidth / 2, 90)?.closest('.seg'), t = e && $('b', e)?.firstChild?.textContent.trim(), tome = e?.closest('.tome'), ch = (tome ? $('.h', tome) : $('#view > .h'))?.textContent.trim();
+  if (t) $('#strip span').textContent = [ch, t].filter(Boolean).join('　');
+}
+document.addEventListener('scroll', e => {
+  const main = e.target === document; if (main ? sheet || S.tab !== 'story' : !(sheet?.read && e.target.matches?.('.sbody'))) return;
+  const el = main ? document.scrollingElement : e.target, y = Math.max(0, el.scrollTop), d = y - (el._y ?? 0); el._y = y; acc = Math.sign(d) === Math.sign(acc) ? acc + d : d;
+  const edge = y < 60 || y + el.clientHeight >= el.scrollHeight - 8;
+  if (edge ? off : off ? acc < -60 : acc > 24) setOff(edge ? false : !off); else if (off) strip();
+}, { capture: true, passive: true });
+document.addEventListener('focusin', e => { if (off && e.target.closest('header.top,nav.tabs,.shead,.sfoot')) setOff(false); });
+function killSheet() { sheet = null; setOff(false); $('#sheetHost').innerHTML = ''; document.body.style.overflow = ''; if (sheetFrom?.isConnected) sheetFrom.focus({ preventScroll: true });
   if (S.tab === 'story' && S.lastRead) { const b = segEl(S.lastRead); b?.scrollIntoView({ block: 'nearest' }); b?.focus({ preventScroll: true }); S.lastRead = null; } } // 回到剛才讀到的那一段
 function closeSheet(force) { if (sheet) { sheet.force = force; history.back(); } }
 addEventListener('popstate', () => {
   if (!sheet) return;
   if (!sheet.force && sheet.onBack) { history.pushState({ sheet: 1 }, ''); sheet.onBack(); return; }
-  if (!sheet.force && (dirtyForm(sheet.root) || sheet.touched) && !confirm('有尚未儲存的修改，確定要離開？')) { history.pushState({ sheet: 1 }, ''); return; }
+  if (!sheet.force && (dirtyForm(sheet.root) || sheet.touched)) { history.pushState({ sheet: 1 }, ''); if (!$('#ask').open) ask('有尚未儲存的修改，確定要離開？', '放棄修改').then(ok => ok && closeSheet(true)); return; }
   killSheet();
 });
 const saveBtn = (act, label = '儲存', data = '') => `<button class="btn pri full" data-act="${act}" ${data}>${label}</button>`;
@@ -1109,11 +1297,12 @@ const TABS = [['go', '推進', '<path d="M20 3C12 4 7.5 9 6.5 16.5L4 21M6.5 16.5
   ['npc', 'NPC', '<path d="M12 3C8 3 6 6.5 6 10c0 2-.5 3-1.5 4.5h15C18.5 13 18 12 18 10c0-3.5-2-7-6-7zM9.5 9.5a2.5 3 0 005 0M3.5 21c.5-3 2.5-5 5-6.5M20.5 21c-.5-3-2.5-5-5-6.5"/>'],
   ['tool', '工具', '<path d="M3 11c0-4 2-6 4.5-6h9C19 5 21 7 21 11v8.5H3zM3 11h7M14 11h7M10 9.5h4v4h-4z"/>']];
 function header() {
+  const st = S.db && S.tab === 'story'; $('#hdOpt').textContent = st ? '選項' : '文字'; $('#hdOpt').setAttribute('aria-label', st ? '閱讀選項' : '文字設定');
   $('#tabs').innerHTML = TABS.map(([k, l, s]) => `<button data-act="tab" data-v="${k}" ${S.tab === k || (k === 'tool' && S.tab === 'map') ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${s}</svg>${l}</button>`).join('');
   const t = $('#hdState');
-  if (!S.db) { $('#hdTitle').textContent = '跑團推進器'; $('#hdSub').textContent = S.SQL ? '尚未載入資料庫' : '正在載入 SQLite 引擎…'; t.textContent = '未載入'; t.className = 'tag'; return; }
+  if (!S.db) { $('#hdTitle').textContent = '異世界模擬器'; $('#hdSub').textContent = S.SQL ? '尚未載入資料庫' : '正在載入 SQLite 引擎…'; t.textContent = '未載入'; t.className = 'tag'; return; }
   const p = player();
-  $('#hdTitle').textContent = p.Name; $('#hdSub').textContent = `${hm(p.CurrentGameDate)} ${p.CurrentTimeOfDay ?? ''}`;
+  $('#hdTitle').textContent = p.Name; $('#hdSub').textContent = `${hm(p.CurrentGameDate)} ${p.CurrentTimeOfDay ?? ''}${inPov(p) ? `　視角：${p.CurrentPovTarget ?? '未命名'}` : ''}`;
   const c = new Date(S.savedAt || Date.now());
   [t.textContent, t.className] = S.saveErr ? ['暫存失敗', 'tag bad'] : S.exported ? ['已同步', 'tag on'] : ['未匯出', 'tag off'];
   t.title = `最後暫存 ${p2(c.getHours())}:${p2(c.getMinutes())}`;
@@ -1135,9 +1324,30 @@ function welcome() {
   <p class="dim">複製 .db 前請先關閉電腦版軟體，確保最新進度都已寫進檔案。</p></div>`;
 }
 /* ── 分頁 1：推進 ── */
+const POV_MARK = '[系統指令：執行視角切換]';
+const povCmd = o => ({ type: 'pov_switch', data: { active: true, target_pov: o.target, person: o.person, pov_objective: o.objective, current_beat: o.beat } });
+const povText = o => `${POV_MARK}
+請根據以下參數執行 POV 轉場。你必須在 \`narrative_commands\` 中完整輸出此 \`pov_switch\` 指令結構。
+**注意**：請根據 \`pov_objective\` 的背景，**自主決定**視角切換後的初始地點名稱，並確保在 \`segment.locationName\` 中更新，且在 \`journey_logs\` 中註冊（若為新地點）。
+
+\`\`\`json
+${JSON.stringify(povCmd(o), null, 2)}
+\`\`\``;
+const POV_RE = /\[系統指令：執行視角切換\][\s\S]*?```json\s*([\s\S]*?)```\n*/;
+const povPending = () => { const m = POV_RE.exec(draft.action); return m ? jp(m[1], null) : null; }; // 動作欄裡有切換指令，但 AI 還沒回傳
+function povBar(p) {
+  if (!hasPov()) return '';
+  const wait = inPov(p) ? null : povPending();
+  if (wait) return `<section class="povbar stack" aria-label="視角狀態"><p><b>準備切換視角：${esc(pick(wait.data, 'target_pov') ?? '')}</b></p><p class="dim">指令已放進下方的玩家動作。複製 Prompt 給 AI，匯入它回傳的 JSON 後，才會正式切換並記下錨點。</p><button class="btn sm" data-act="povCancel">取消切換</button></section>`;
+  if (!inPov(p)) return `<div class="note row"><span class="grow">目前視角：<b>主角</b></span><button class="btn sm" data-act="povStart">切換視角 (POV)</button></div>`;
+  return `<section class="povbar stack" aria-label="視角狀態"><p><b>視角切換中：${esc(p.CurrentPovTarget ?? '未命名')}</b>（第 ${+p.PovTurnCount || 0} 回合）</p>
+    <p class="dim">錨點：${esc(p.AnchorGameDate ? `${hm(p.AnchorGameDate)} ${p.AnchorTimeOfDay ?? ''}` : '沒有紀錄')}${locName(p.AnchorLocationID) ? `，${esc(locName(p.AnchorLocationID))}` : ''}${p.PovCurrentBeat ? `<br>當前節拍：${esc(p.PovCurrentBeat)}` : ''}</p>
+    <div class="flex flex-wrap gap-2"><button class="btn sm grow" data-act="povEdit">編輯 POV 狀態</button><button class="btn sm grow" data-act="povEnd">結束 POV 並回歸錨點</button></div></section>`;
+}
+const POV_EDIT = () => [fArea('PovCurrentBeat', '當前節拍', 3), fArea('PovPacing', '節奏說明', 3), fArea('PovInterimSummary', '過渡摘要', 5)];
 function vGo() {
-  const seg = lastSeg(), acts = arr(jp(seg?.AvailableActions, []));
-  return `${S.undo ? `<div class="note row"><span class="grow">第 ${S.undo.no} 段已寫入。</span><button class="btn sm" data-act="undo">復原這次寫入</button></div>` : ''}
+  const p = player(), seg = sceneSeg(p), acts = arr(jp(seg?.AvailableActions, []));
+  return `${povBar(p)}${S.undo ? `<div class="note row"><span class="grow">第 ${S.undo.no} 段已寫入。</span><button class="btn sm" data-act="undo">復原這次寫入</button></div>` : ''}
   <section class="card stack"><h2 class="h">1. 產生 Prompt</h2>
     ${seg ? `<details class="fold"><summary>上一段：第 ${seg.SegmentNumber} 段</summary><div class="story pb-3">${esc(seg.Content)}</div></details>` : ''}
     <label class="f mb-0"><span>玩家執行的動作</span><textarea id="act" rows="4" placeholder="輸入主角要做的事，或點選下方建議再修改">\n${esc(draft.action)}</textarea></label>
@@ -1170,13 +1380,14 @@ const HERO = () => [...half(fText('Name', '名稱'), fText('Race', '種族'), fN
   fJson('OffscreenConfigJson', '場外同步設定（OffscreenConfigJson）', 5)];
 const grid = html => `<div class="g2">${html.replace(/class="f full"/g, 'class="f" style="grid-column:1/-1"')}</div>`;
 function vHero() {
+  const face = heroFace(player());
   const p = player(), all = D.q('SELECT PlayerID, Name FROM Players'), cfg = jp(p.AttributeConfigJson, {});
   const bar = (l, a, b, c) => `<div><div class="row"><span class="grow">${l}</span><span class="dim">${esc(p[a] ?? '－')} / ${esc(p[b] ?? '－')}</span></div><div class="bar"><i style="--c:${c};width:${Math.max(0, Math.min(100, 100 * p[a] / p[b] || 0))}%"></i></div></div>`;
   const at = (l, k) => { const [t, c] = tierOf(p, +p[k] || 0); return `<div class="attr" style="--c:${c}"><div class="dim">${l}</div><div class="row flex-wrap gap-y-0"><b class="grow">${esc(p[k] ?? '－')}</b><span class="tier">${esc(t)}</span></div></div>`; };
   const cap = [['凡人上限', 'MortalMax'], ['絕對上限', 'AbsoluteMax']].map(([l, k]) => pick(cfg, k) !== undefined ? `${l} ${pick(cfg, k)}` : '').filter(Boolean).join('，');
   const ses = D.has('GameSessions') ? D.q(`SELECT * FROM GameSessions ${D.has('GameSessions', 'PlayerID') ? 'WHERE PlayerID=?' : ''} ORDER BY rowid DESC LIMIT 5`, D.has('GameSessions', 'PlayerID') ? [S.pid] : []) : [];
   return `${all.length > 1 ? `<label class="f"><span>目前主角</span><select id="pidSel">${all.map(x => `<option value="${esc(x.PlayerID)}" ${x.PlayerID === S.pid ? 'selected' : ''}>${esc(x.Name)}</option>`).join('')}</select></label>` : ''}
-  <section class="card stack"><h2 class="h">${esc(p.Name)}</h2><p class="dim">${esc([p.Race, p.Gender, p.Age != null ? p.Age + ' 歲' : ''].filter(Boolean).join('，'))}</p>
+  ${inPov(p) ? `<div class="povbar">POV 模式中，下方的時間和地點屬於「${esc(p.CurrentPovTarget ?? '')}」的場景。主角停在 ${esc(hm(p.AnchorGameDate))}${locName(p.AnchorLocationID) ? `，${esc(locName(p.AnchorLocationID))}` : ''}。</div>` : ''}<section class="card stack"><div class="row">${face.head && imgReady(face.head) ? avaBox(p.Name, face.head) : ''}<h2 class="h grow">${esc(p.Name)}</h2></div>${figure(face.full, p.Name, 'cimg')}<p class="dim">${esc([p.Race, p.Gender, p.Age != null ? p.Age + ' 歲' : ''].filter(Boolean).join('，'))}</p>
     <p>${esc(hm(p.CurrentGameDate))} ${esc(weekday(p.CurrentGameDate))} ${esc(p.CurrentTimeOfDay ?? '')}<br>${locName(p.CurrentLocationID) ? `<button class="link underline" data-act="loc" data-jump="1" data-id="${esc(p.CurrentLocationID)}">${esc(locName(p.CurrentLocationID))}</button>` : '位置未知'}${+p.IsHighPressure === 1 ? ' <span class="tag bad">高壓生存模式</span>' : ''}</p>
     ${bar('HP', 'CurrentHP', 'MaxHP', '#e8727c')}${bar('MP', 'CurrentMP', 'MaxMP', '#6ea6f5')}${bar('SP', 'CurrentSP', 'MaxSP', '#b18bf0')}${bar('Stamina', 'CurrentStamina', 'MaxStamina', '#7ccf9c')}
     <div class="g2">${at('力量', 'Strength')}${at('敏捷', 'Agility')}${at('體質', 'Endurance')}${at('智力', 'Intelligence')}</div>${cap ? `<p class="dim">${esc(cap)}</p>` : ''}
@@ -1191,11 +1402,16 @@ function chapterGroups() { // 依章節由小到大；找不到章節的段落�
   for (const [k, x] of g) out.push({ ...x, l: '未分章', t: '', k });
   return out;
 }
+function faces(r, res) { // 在場 NPC 的頭像列；只列手機上有圖的
+  const L = [...new Map(arr(jp(r.PresentNpcs, [])).map(res).filter(Boolean).map(n => [n.NPCID, n])).values()].map(n => [n, faceOf('NPCs', n)]).filter(([, f]) => f.head && imgReady(f.head));
+  return L.length ? `<div class="faces simg">${L.map(([n, f]) => `<button data-act="zoom" data-full="${esc(typeof f.full === 'string' ? f.full : '')}" aria-label="${esc(n.Name)}的圖片">${avaBox(n.Name, f.head, '')}</button>`).join('')}</div>` : '';
+}
 function segList(c) {
-  const full = SET.view === 'full', rows = D.q(`SELECT SegmentID, SegmentNumber, GameDate, TimeOfDay, Summary, ${full ? 'Content' : 'SUBSTR(Content,1,160)'} c FROM StorySegments WHERE PlayerID=? AND ChapterID IS ? ORDER BY SegmentNumber, rowid`, [S.pid, c.id]), last = String(lastSeg()?.SegmentID);
-  const top = r => `<span class="row flex-wrap gap-y-0"><b class="grow">第 ${esc(r.SegmentNumber)} 段${String(r.SegmentID) === last ? ' <span class="tag gold">最新</span>' : ''}</b><span class="dim">${esc(hm(r.GameDate))} ${esc(r.TimeOfDay ?? '')}</span></span>`;
+  const full = SET.view === 'full', rows = D.q(`SELECT SegmentID, SegmentNumber, GameDate, TimeOfDay, Summary, ${full ? 'PresentNpcs, Content' : 'SUBSTR(Content,1,160)'} c ${D.has('StorySegments', 'IsPov') && D.has('StorySegments', 'PovTarget') ? ', IsPov, PovTarget' : ''} FROM StorySegments WHERE PlayerID=? AND ChapterID IS ? ORDER BY SegmentNumber, rowid`, [S.pid, c.id]), last = String(lastSeg()?.SegmentID);
+  const top = r => `<span class="row flex-wrap gap-y-0"><b class="grow">第 ${esc(r.SegmentNumber)} 段${String(r.SegmentID) === last ? ' <span class="tag gold">最新</span>' : ''}${+r.IsPov === 1 ? ' <span class="tag gold">POV</span>' : ''}</b><span class="dim">${esc(hm(r.GameDate))} ${esc(r.TimeOfDay ?? '')}</span></span>`;
+  const pics = full ? segImages(rows.map(r => r.SegmentID)) : null, res = full ? makeResolver(npcsOf()) : null;
   return rows.length ? `<ol class="thread">${rows.map(r => full
-    ? `<li><article class="seg" tabindex="-1" data-sid="${esc(r.SegmentID)}">${top(r)}<div class="story lead my-3">${esc(r.c)}</div><button class="btn sm" data-act="seg" data-id="${esc(r.SegmentID)}">詳情與編輯</button></article></li>`
+    ? `<li><article class="seg" tabindex="-1" data-sid="${esc(r.SegmentID)}">${top(r)}${faces(r, res)}${pics.get(String(r.SegmentID)).map(v => figure(v, `第 ${r.SegmentNumber} 段插圖`, 'simg mt-3')).join('')}<div class="story lead my-3">${esc(r.c)}</div><button class="btn sm" data-act="seg" data-id="${esc(r.SegmentID)}">詳情與編輯</button></article></li>`
     : `<li><button class="seg" data-act="seg" data-id="${esc(r.SegmentID)}" data-sid="${esc(r.SegmentID)}">${top(r)}<span class="clamp">${esc(r.Summary || r.c)}</span></button></li>`).join('')}</ol>` : '<p class="dim py-4">這一章還沒有劇情。</p>';
 }
 const segEl = id => $$('.seg').find(x => x.dataset.sid === String(id));
@@ -1204,13 +1420,15 @@ function setView(v) { // 切換後停在原本讀到的那一段
   const hh = $('header.top').offsetHeight + 70, at = S.tab === 'story' && scrollY > 200 ? $$('.seg').find(x => x.getBoundingClientRect().bottom > hh)?.dataset.sid : null;
   SET.view = v; lsSet('trpg.settings', SET); if (S.db) render(); if (at) segEl(at)?.scrollIntoView(); if ($('#panel').open) drawPanel();
 }
+function readCtl() { // 閱讀選項：平常收起來，需要時從右上角叫出
+  const G = chapterGroups(); return `<label class="f"><span>章節</span><select id="chapSel"><option value="">全部章節</option>${G.map(c => `<option value="${esc(c.k)}" ${c.k === S.segChap ? 'selected' : ''}>${esc(c.l)}${c.t ? '：' + esc(c.t) : ''}</option>`).join('')}</select></label>
+    ${viewBtns()}${G.some(c => c.n) ? '<button class="btn full mb-4" data-act="latest">跳到最新一段</button>' : ''}`;
+}
 function vStory() {
   const G = chapterGroups(), one = G.find(c => c.k === S.segChap), span = c => c.n ? [...new Set([c.a, c.b].map(x => hm(x).slice(0, 10)))].join(' 至 ') : '';
-  const head = `<label class="f"><span>章節</span><select id="chapSel"><option value="">全部章節</option>${G.map(c => `<option value="${esc(c.k)}" ${c === one ? 'selected' : ''}>${esc(c.l)}${c.t ? '：' + esc(c.t) : ''}</option>`).join('')}</select></label>
-    ${viewBtns()}${G.some(c => c.n) ? '<button class="btn full mb-4" data-act="latest">跳到最新一段</button>' : ''}`;
   if (!G.length) return '<p class="card">這裡還沒有劇情。到「推進」匯入第一段。</p>';
-  if (one) return `${head}<h2 class="h">${esc(one.l)} ${esc(one.t ?? '')}</h2><p class="dim mb-2">共 ${one.n} 段${one.n ? '，' + esc(span(one)) : ''}</p>${segList(one)}`;
-  return head + G.map(c => `<details class="tome" data-ch="${esc(c.k)}" ${S.open.has(c.k) ? 'open' : ''}><summary><span class="grow min-w-0"><span class="h">${esc(c.l)} ${esc(c.t ?? '')}</span><br><span class="dim">共 ${c.n} 段${c.n ? '，' + esc(span(c)) : ''}</span></span></summary><div>${S.open.has(c.k) ? segList(c) : ''}</div></details>`).join('');
+  if (one) return `<h2 class="h">${esc(one.l)} ${esc(one.t ?? '')}</h2><p class="dim mb-2">共 ${one.n} 段${one.n ? '，' + esc(span(one)) : ''}</p>${segList(one)}`;
+  return G.map(c => `<details class="tome" data-ch="${esc(c.k)}" ${S.open.has(c.k) ? 'open' : ''}><summary><span class="grow min-w-0"><span class="h">${esc(c.l)} ${esc(c.t ?? '')}</span><br><span class="dim">共 ${c.n} 段${c.n ? '，' + esc(span(c)) : ''}</span></span></summary><div>${S.open.has(c.k) ? segList(c) : ''}</div></details>`).join('');
 }
 document.addEventListener('toggle', e => { // 點開才讀取該章段落
   const d = e.target; if (!d.matches?.('.tome')) return; const k = d.dataset.ch, box = d.lastElementChild;
@@ -1226,14 +1444,15 @@ function showSeg(id) {
   const r = segRow(id), pn = arr(jp(r.PresentNpcs, [])), ac = arr(jp(r.AvailableActions, []));
   const ids = D.q(`SELECT s.SegmentID id ${SEG_FROM} ${SEG_ASC}`, [S.pid]).map(x => String(x.id)), at = ids.indexOf(String(r.SegmentID)), ch = D.one('SELECT ChapterNumber n, Title t FROM Chapters WHERE ChapterID=?', [r.ChapterID]);
   const step = (i, l) => `<button class="btn" data-act="seg" ${ids[i] === undefined ? 'disabled' : `data-id="${esc(ids[i])}"`}>${l}</button>`; S.lastRead = String(r.SegmentID);
-  openSheet(`第 ${r.SegmentNumber} 段`, `<p class="dim">${ch ? `第 ${esc(ch.n)} 章 ${esc(ch.t ?? '')}<br>` : ''}${esc(hm(r.GameDate))} ${esc(r.TimeOfDay ?? '')}　${esc(locName(r.LocationID) ?? '')}</p>
-    <div class="story lead mt-3 mb-6">${esc(r.Content)}</div>
+  const pics = segImages([r.SegmentID]).get(String(r.SegmentID)), res = makeResolver(npcsOf());
+  openSheet(`第 ${r.SegmentNumber} 段`, `<p class="dim">${+r.IsPov === 1 ? `視角：${esc(r.PovTarget ?? '未命名')}<br>` : ''}${ch ? `第 ${esc(ch.n)} 章 ${esc(ch.t ?? '')}<br>` : ''}${esc(hm(r.GameDate))} ${esc(r.TimeOfDay ?? '')}　${esc(locName(r.LocationID) ?? '')}</p>
+    ${pics.map(v => figure(v, `第 ${r.SegmentNumber} 段插圖`, 'simg mt-3')).join('')}${pics.some(v => !imgReady(v)) ? '<p class="dim simg mt-3">這一段有圖片，但還沒匯入手機。可到「工具 → 圖片」匯入。</p>' : ''}<div class="story lead mt-3 mb-6">${esc(r.Content)}</div>
     ${r.Summary ? `<div class="note"><b>摘要</b><p>${esc(r.Summary)}</p></div>` : ''}
-    ${pn.length ? `<h3 class="h mt-4 mb-2">在場 NPC</h3>${pn.map(n => { const c = csOf(n); return `<div class="note"><b>${esc(npcLabel(n))}</b><p>${esc(pick(n, 'action', 'current_action') ?? '')}</p>${isObj(c) ? `<div class="g2 mt-1.5">${CS.map(([k, l]) => c[k] == null ? '' : `<div ${k === 'tactical_note' ? 'style="grid-column:1/-1"' : ''}><span class="dim">${l}</span><br>${esc(c[k])}</div>`).join('')}</div>` : ''}</div>`; }).join('')}` : ''}
+    ${pn.length ? `<h3 class="h mt-4 mb-2">在場 NPC</h3>${pn.map(n => { const c = csOf(n); const who = res(n), fv = who && faceOf('NPCs', who).head; return `<div class="note"><div class="row items-start">${fv && imgReady(fv) ? `<div class="simg">${avaBox(who.Name, fv, '')}</div>` : ''}<div class="grow"><b>${esc(npcLabel(n))}</b><p>${esc(pick(n, 'action', 'current_action') ?? '')}</p></div></div>${isObj(c) ? `<div class="g2 mt-1.5">${CS.map(([k, l]) => c[k] == null ? '' : `<div ${k === 'tactical_note' ? 'style="grid-column:1/-1"' : ''}><span class="dim">${l}</span><br>${esc(c[k])}</div>`).join('')}</div>` : ''}</div>`; }).join('')}` : ''}
     ${ac.length ? `<h3 class="h mt-4 mb-2">建議行動</h3><ul class="plain">${ac.map(a => `<li>${esc(optText(a))}</li>`).join('')}</ul>` : ''}
     ${r.PlayerChoice ? `<div class="note mt-4"><b>玩家選擇</b><p>${esc(r.PlayerChoice)}</p></div>` : ''}
     ${r.Thought ? `<details class="fold mt-4"><summary>AI 思考紀錄</summary><pre class="prompt">${esc(pretty(r.Thought))}</pre></details>` : ''}`,
-    `<div class="grid grid-cols-3 gap-2">${step(at - 1, '上一段')}<button class="btn" data-act="editSeg" data-id="${esc(id)}">編輯</button>${step(at + 1, '下一段')}</div>`);
+    `<div class="grid grid-cols-3 gap-2">${step(at - 1, '上一段')}<button class="btn" data-act="editSeg" data-id="${esc(id)}">編輯</button>${step(at + 1, '下一段')}</div>`, { read: true, tag: +r.IsPov === 1 ? ' <span class="tag gold">POV</span>' : '' });
 }
 const SEG_F = () => [fArea('Content', '內容', 14), fArea('Summary', '摘要', 4), ...half(fDate('GameDate', '遊戲時間'), fSel('TimeOfDay', '時段', todOpts())), fArea('Thought', '思考紀錄（Thought）', 8)];
 const npcCard = (n, i) => { const c = csOf(n) || {}; return `<div class="note" data-np="${i}"><div class="row mb-1.5"><b class="grow">${esc(n === null ? '新增 NPC' : npcLabel(n))}</b><button class="btn sm" data-act="rmBlock">移除</button></div>
@@ -1287,7 +1506,7 @@ function locTree() {
   const c = new Map(D.q('SELECT LocationID id, COUNT(*) n FROM StorySegments WHERE PlayerID=? AND LocationID IS NOT NULL GROUP BY LocationID', [S.pid]).map(r => [String(r.id), r.n]));
   const sum = n => n.all = (n.own = c.get(n.id) || 0) + n.kids.reduce((a, k) => a + sum(k), 0); top.forEach(sum);
   const path = id => { const a = []; for (let n = T.get(id); n; n = T.get(n.up)) a.unshift(n); return a; };
-  const cur = player().CurrentLocationID; return { T, top, path, cur: cur == null ? null : String(cur), curPath: new Set(cur == null ? [] : path(String(cur)).map(n => n.id)) };
+  const P = player(), cur = inPov(P) && P.AnchorGameDate ? P.AnchorLocationID : P.CurrentLocationID; return { T, top, path, cur: cur == null ? null : String(cur), curPath: new Set(cur == null ? [] : path(String(cur)).map(n => n.id)) };
 }
 const locPath = id => locTree().path(String(id)).map(n => n.name).join(' › ');
 function vMap() { // 從「工具」或主角頁的地點連結進入
@@ -1329,7 +1548,7 @@ function locCard(f, M) {
   const chips = L => `<div class="row flex-wrap">${L.map(([i, n]) => `<button class="btn sm" data-act="npc" data-id="${esc(i)}">${esc(n)}</button>`).join('')}</div>`;
   return `<section class="card stack"><h2 class="h">${esc(f.name)}</h2><div class="row flex-wrap">${f.id === M.cur ? '<span class="tag on">主角在此</span>' : ''}<span class="tag">下層地點 ${f.kids.length}</span><span class="tag">劇情 ${f.own} 段${f.all > f.own ? `，含下層 ${f.all} 段` : ''}</span></div>
     ${f.bad ? '<div class="note w">這個地點的上層資料不存在或互相循環，暫時放在最上層。可按「編輯地點」重新指定。</div>' : ''}
-    <p class="whitespace-pre-wrap">${esc(f.r.Description) || '<span class="dim">還沒有說明。</span>'}</p>
+    ${figure(faceOf('Locations', f.r).full, f.name, 'simg')}<p class="whitespace-pre-wrap">${esc(f.r.Description) || '<span class="dim">還沒有說明。</span>'}</p>
     ${extra.map(([k, v]) => `<p><span class="dim">${esc(k)}</span><br><span class="whitespace-pre-wrap">${esc(pretty(String(v)))}</span></p>`).join('')}
     ${now.length ? `<h3 class="dim">目前在這裡的 NPC</h3>${chips(now.map(n => [n.NPCID, n.Name]))}` : ''}${who.size ? `<h3 class="dim">在這裡出現過的 NPC</h3>${chips([...who])}` : ''}
     ${segs.length ? `<details class="fold" ${segs.length <= 3 ? 'open' : ''}><summary>在這裡發生的劇情（${f.own}）</summary><div class="stack pb-3">${segs.slice(0, 30).map(s => `<button class="opt" data-act="seg" data-id="${esc(s.SegmentID)}"><b>第 ${esc(s.SegmentNumber)} 段</b> <span class="dim">${esc(hm(s.GameDate))}</span><span class="clamp line-clamp-2">${esc(s.Summary || s.c)}</span></button>`).join('')}${segs.length > 30 ? '<p class="dim">只列出最近 30 段。</p>' : ''}</div></details>` : ''}
@@ -1341,13 +1560,9 @@ function npcTags(n, s) {
   if (+n.IsOffscreenTracked === 1 || +n.IsCompanion === 1) { if (s?.Status !== 'offscreen' && s?.MissCount) t.push(`<span class="tag">未出場 ${s.MissCount} 段</span>`); if (+n.IsOffscreenTracked === 1) t.push('<span class="tag">追蹤</span>'); }
   return t.join(' ');
 }
-// 圖片是 Windows 相對路徑；同站台剛好有放 Images 資料夾才會顯示，否則用姓名首字佔位。原欄位值永遠不改
-function avatar(n) {
-  const src = n.PortraitPath || n.ImagePath, ch = esc([...String(n.Name || '？')][0]);
-  if (!src || S.imgDead || /^([a-z]:|\\\\|\/)/i.test(src)) return `<div class="ava" aria-hidden="true">${ch}</div>`;
-  return `<div class="ava" aria-hidden="true" data-ch="${ch}"><img alt="" loading="lazy" src="${esc(String(src).split(/[\\/]+/).map(encodeURIComponent).join('/'))}"></div>`;
-}
-document.addEventListener('error', e => { const b = e.target.closest?.('.ava'); if (b && e.target.tagName === 'IMG') { b.textContent = b.dataset.ch; S.imgDead = !document.querySelector('.ava img'); } }, true);
+// 有圖顯示圖，沒有就用姓名首字佔位。原欄位值永遠不改
+const avaBox = (name, v, cls = 'cimg') => { const t = imgTag(v); return `<div class="ava" aria-hidden="true">${esc([...String(name || '？')][0])}${t ? t.replace('<img ', `<img class="${cls}" `) : ''}</div>`; };
+const avatar = n => avaBox(n.Name, faceOf('NPCs', n).head);
 function vNpc() {
   return `<div class="card stack"><label class="f m-0"><span>搜尋姓名、稱號或狀態</span><input id="npcQ" type="search" value="${esc(S.npcQ)}"></label>
   <div class="row flex-wrap" role="group" aria-label="篩選">${[['all', '全部'], ['comp', '同行'], ['off', '離場'], ['track', '追蹤中']].map(([k, l]) => `<button class="btn sm ${S.npcF === k ? 'pri' : ''}" aria-pressed="${S.npcF === k}" data-act="npcF" data-v="${k}">${l}</button>`).join('')}</div></div><div id="npcList"></div>`;
@@ -1366,7 +1581,7 @@ function showNpc(id) {
   const n = D.one('SELECT * FROM NPCs WHERE NPCID=?', [id]), s = offStates().get(id)?.at(-1), acts = offActions(id).slice(-5).reverse();
   const mem = D.has('NPCMemories') ? D.q('SELECT * FROM NPCMemories WHERE NPCID=? ORDER BY GameDate DESC, rowid DESC', [id]) : [];
   const imp = D.has('NPCMemories') ? D.val('SELECT ImportanceLevel FROM NPCMemories WHERE ImportanceLevel IS NOT NULL GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 1') : null;
-  openSheet(n.Name, `<div class="row mb-4">${avatar(n)}<div class="grow"><div>${esc(n.Title ?? '')}</div><div class="dim">${esc(id)}</div><div>${npcTags(n, s)}</div></div></div>
+  openSheet(n.Name, `<div class="row mb-4">${avatar(n)}<div class="grow"><div>${esc(n.Title ?? '')}</div><div class="dim">${esc(id)}</div><div>${npcTags(n, s)}</div></div></div>${figure(faceOf('NPCs', n).full, n.Name, 'cimg')}
     <div id="npcForm">${grid(formHTML(NPC_F(), n, 'NPCs'))}</div>
     ${s ? `<details class="fold"><summary>場外狀態</summary><div class="note"><p>${s.Status === 'offscreen' ? '離場中' : '在場'}，未出場計數 ${esc(s.MissCount ?? 0)}</p>${s.Since ? `<p>離開：${esc(hm(s.Since))} @ ${esc(s.SinceLocation ?? '不明')}</p>` : ''}${s.Goal ? `<p>目的：${esc(s.Goal)}</p>` : ''}${s.Progress ? `<p>進度：${esc(s.Progress)}</p>` : ''}${s.ReturnedAt ? `<p>回歸：${esc(hm(s.ReturnedAt))}</p>` : ''}</div>
       ${acts.map(a => `<div class="note"><span class="dim">${esc(hm(a.StartAt))} 至 ${esc(hm(a.EndAt))}，${esc(a.Location ?? '')}</span><p>${esc(a.Summary)}</p></div>`).join('')}</details>` : ''}
@@ -1390,6 +1605,17 @@ function clockHint() { // 資料庫最新時間比 UTC 現在還晚 → 電腦�
   if (SET.tz !== 'utc') return ''; const m = D.val('SELECT MAX(UpdatedAt) FROM Players');
   return m && String(m) > new Date(Date.now() + 6e5).toISOString().replace('T', ' ') ? '<div class="note w">資料庫裡的更新時間晚於目前的 UTC 時間，電腦版很可能使用本地時間。建議把下方「系統時間」改成手機本地時間。</div>' : '';
 }
+function imgCard() {
+  const R = imgRefs(), miss = [...R].filter(([k]) => !IMG.meta.has(k)).map(([, v]) => v);
+  return `<section class="card stack"><h2 class="h">圖片</h2>
+    <p>${R.size ? `資料庫記錄了 ${R.size} 張圖片，手機上已有 ${R.size - miss.length} 張。` : '在資料庫裡沒有找到圖片路徑。'}</p>
+    ${R.size ? `<p class="dim">資料庫只存圖片的路徑，圖檔在電腦的 Images 資料夾。把整個資料夾壓縮成 .zip 傳到手機，再從這裡匯入。圖片只存在這支手機，不會上傳。</p>
+    <button class="btn full" data-act="pickImg">匯入圖片（.zip 或多選圖片）</button>` : ''}
+    <p class="note" id="imgMsg" role="status" ${S.imgNote ? '' : 'hidden'}>${esc(S.imgNote)}</p>
+    ${imgSwitch('imgStory', '劇情與地點顯示圖片')}${imgSwitch('imgChar', '主角與 NPC 顯示圖片')}
+    ${miss.length ? `<details class="fold"><summary>手機上缺少的圖片（${miss.length}）</summary><div class="dim pb-3">${miss.slice(0, 40).map(esc).join('<br>')}${miss.length > 40 ? `<br>…還有 ${miss.length - 40} 張` : ''}</div></details>` : ''}
+    ${IMG.meta.size ? '<button class="btn full" data-act="clearImg">刪除手機上的圖片</button>' : ''}</section>`;
+}
 function vTool() {
   let canShare = false; try { canShare = !!navigator.canShare?.({ files: [new File(['x'], 'x.db', { type: 'application/octet-stream' })] }); } catch { /* 不支援 */ }
   const sel = (k, l, o) => `<label class="f"><span>${l}</span><select data-set="${k}">${o.map(([v, t]) => `<option value="${v}" ${SET[k] === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`;
@@ -1404,6 +1630,7 @@ function vTool() {
     return `<details class="fold" data-fold="${t}" ${S.fold === t ? 'open' : ''}><summary>${d.l}（${rows.length}）</summary><div class="stack pb-4"><button class="btn full" data-act="editRow" data-t="${t}">＋ 新增${d.l}</button>${rows.map(r => `<button class="opt" data-act="editRow" data-t="${t}" data-id="${esc(r[pk])}"><b>${esc(r[d.t])}</b> ${d.s(r) ? `<span class="tag">${esc(d.s(r))}</span>` : ''}<span class="clamp dim line-clamp-2">${esc(r.Description ?? r.Content ?? '')}</span></button>`).join('')}</div></details>`; }).join('')}</section>
   <section class="card"><h2 class="h mb-2">所有資料表</h2><p class="dim mb-2">點開可以查看實際存進去的資料，最新的在最前面。</p>${D.tables().map(t => `<button class="opt mb-1.5" data-act="table" data-t="${esc(t)}"><span class="row"><span class="grow">${esc(Object.fromEntries(STATS)[t] ?? t)}${Object.fromEntries(STATS)[t] ? ` <span class="dim">${esc(t)}</span>` : ''}</span><b>${D.val(`SELECT COUNT(*) FROM "${t}"`)}</b></span></button>`).join('')}
     <button class="btn full mt-3" data-act="report">複製資料庫結構報告</button><p class="dim mt-1.5">內容有資料表欄位，以及每種紀錄的一筆範例（會含少量故事文字）。物品等資料寫不進去時，把它貼給 Claude 就能對照修正。</p></section>
+  ${imgCard()}
   <section class="card"><h2 class="h mb-3">文字</h2><button class="btn full" data-act="display">調整字體與大小</button></section>
   <section class="card"><h2 class="h mb-3">相容性設定</h2>${clockHint()}
     ${sel('tod', '匯入回合時的時段名稱', [['auto', `依資料庫既有用語（目前：${SET.tod === 'auto' && todScheme() === 'desktop' || SET.tod !== 'auto' && autoTod() === 'desktop' ? '清晨、傍晚、夜晚' : '上午、晚上、深夜'}）`], ['spec', '固定：深夜、上午、中午、下午、晚上'], ['desktop', '固定：清晨、上午、中午、下午、傍晚、夜晚']])}
@@ -1419,6 +1646,7 @@ async function copyReport() { // 給開發者對照用：結構、枚舉值、�
   const L = ['【資料庫結構報告】', '', '== 結構 ==', ...D.q("SELECT sql FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name").map(r => r.sql), '', '== 已出現的類型值 =='];
   for (const t of D.tables()) for (const c of D.cols(t)) if (/(Type|Status|Mode|TimeOfDay|Category|Rarity)$/.test(c.name) && c.name !== 'CurrentStatus') { const v = D.distinct(t, c.name).filter(x => String(x).length <= 30); if (v.length) L.push(`${t}.${c.name}: ${v.join(' | ')}`); }
   L.push('', '== 每種紀錄的一筆範例 =='); for (const t of D.distinct('JourneyLogs', 'LogType')) { const x = D.val('SELECT StructuredData FROM JourneyLogs WHERE LogType=? ORDER BY LENGTH(StructuredData) DESC LIMIT 1', [t]); L.push(`[${t}] ${x ? String(x).slice(0, 900) : '（沒有內容）'}`); }
+  L.push('', '== 圖片欄位 =='); for (const t of D.tables()) for (const c of imgCols(t)) { const v = D.q(`SELECT "${c}" v FROM "${t}" WHERE "${c}" IS NOT NULL AND "${c}"<>'' LIMIT 20`).flatMap(r => imgVals(r.v))[0]; L.push(`${t}.${c}: ${typeof v === 'string' ? v.slice(0, 120) : '（圖檔內容）'}`); }
   if (D.has('NPCs', 'ShortTermLog')) L.push('', '== ShortTermLog 範例 ==', String(D.val("SELECT ShortTermLog FROM NPCs WHERE ShortTermLog<>'' ORDER BY LENGTH(ShortTermLog) DESC LIMIT 1") ?? '').slice(0, 900));
   (await copyText(L.join('\n'))) ? toast('已複製結構報告') : toast('瀏覽器不允許複製', true);
 }
@@ -1438,12 +1666,12 @@ async function copyText(t) {
 const saveDraft = () => lsSet('trpg.draft', draft);
 const refreshPrompt = () => { const e = $('#pp'); if (e) e.textContent = buildPrompt(draft.action); };
 const ACT = {
-  tab(b) { S.tab = b.dataset.v; render(); scrollTo(0, 0); },
+  tab(b) { setOff(false); S.tab = b.dataset.v; render(); scrollTo(0, 0); },
   reload() { location.reload(); }, import() { const f = $('#filePick'); f.value = ''; f.click(); },
-  async restore() { if (S.db && !confirm('重新載入最後一次的暫存？')) return; await restore(); }, export() { return doExport(false); }, share() { return doExport(true); },
-  useAct(b) { const acts = arr(jp(lastSeg()?.AvailableActions, [])).map(optText), t = acts[+b.dataset.i], cur = draft.action.trim();
+  async restore() { if (S.db && !await ask('重新載入最後一次的暫存？', '重新載入')) return; await restore(); }, export() { return doExport(false); }, share() { return doExport(true); },
+  useAct(b) { const acts = arr(jp(sceneSeg(player())?.AvailableActions, [])).map(optText), t = acts[+b.dataset.i], cur = draft.action.trim();
     draft.action = !cur || acts.includes(cur) ? t : cur + '\n' + t; $('#act').value = draft.action; saveDraft(); refreshPrompt(); toast('已帶入，可再修改'); },
-  async copy() { if (!draft.action.trim() && !confirm('還沒有填寫玩家動作，仍要複製嗎？')) return; (await copyText(buildPrompt(draft.action.trim()))) ? toast('已複製完整 Prompt') : toast('瀏覽器不允許複製，請長按預覽文字手動複製', true); },
+  async copy() { if (!draft.action.trim() && !await ask('還沒有填寫玩家動作，仍要複製嗎？', '仍要複製')) return; (await copyText(buildPrompt(draft.action.trim()))) ? toast('已複製完整 Prompt') : toast('瀏覽器不允許複製，請長按預覽文字手動複製', true); },
   async paste() { try { draft.json = await navigator.clipboard.readText(); saveDraft(); S.skip = new Set(); } catch { toast('瀏覽器不允許讀取剪貼簿，請長按文字框貼上', true); return $('#js').focus(); } startReview(); },
   clearJson() { draft.json = ''; saveDraft(); S.jsErr = ''; render(); },
   review: startReview, toConfirm() { openConfirm(); },
@@ -1456,7 +1684,7 @@ const ACT = {
   editHero() { const p = player(); openSheet('編輯主角', grid(formHTML(HERO(), p, 'Players')), saveBtn('saveHero'), { p }); },
   async saveHero() { const o = collect(sheet.root, HERO(), sheet.p, 'Players'); if (o.CurrentLocationID !== undefined && o.CurrentLocationID !== null) o.CurrentLocationID = locOpts().find(l => String(l.v) === o.CurrentLocationID)?.v;
     if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); } if ((await mutate(() => D.update('Players', S.pid, o), '已儲存主角')).ok) closeSheet(true); },
-  latest() { const s = lastSeg(), k = String(s.ChapterID); if (S.segChap !== k) { S.segChap = ''; S.open.add(k); } render(); const b = segEl(s.SegmentID); b?.scrollIntoView({ block: SET.view === 'full' ? 'start' : 'center' }); b?.focus({ preventScroll: true }); },
+  latest() { $('#panel').close(); const s = lastSeg(), k = String(s.ChapterID); if (S.segChap !== k) { S.segChap = ''; S.open.add(k); } render(); const b = segEl(s.SegmentID); b?.scrollIntoView({ block: SET.view === 'full' ? 'start' : 'center' }); b?.focus({ preventScroll: true }); },
   view(b) { setView(b.dataset.v); },
   table(b) { showTable(b.dataset.t); }, moreRows(b) { showTable(b.dataset.t, +b.dataset.n); }, report() { return copyReport(); },
   display() { drawPanel(); $('#panel').showModal(); }, closePanel() { $('#panel').close(); }, size(b) { setDisp(b.dataset.k, SET[b.dataset.k] + +b.dataset.v); },
@@ -1466,12 +1694,39 @@ const ACT = {
   addAc() { const x = $('#acBox'); x.insertAdjacentHTML('beforeend', actRow(null, 'new')); $('[data-f]', x.lastElementChild)._o = ''; $('[data-f]', x.lastElementChild).focus(); sheet.touched = true; },
   npcF(b) { S.npcF = b.dataset.v; render(); }, npc(b) { showNpc(b.dataset.id); },
   async saveNpc() { const o = collect($('#npcForm'), NPC_F(), sheet.n, 'NPCs'); if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); }
-    if (dirtyForm($('#memForm')) && !confirm('「新增記憶」裡有還沒新增的內容，只儲存 NPC 資料並放棄它？')) return;
+    if (dirtyForm($('#memForm')) && !await ask('「新增記憶」裡有還沒新增的內容，只儲存 NPC 資料並放棄它？', '只儲存 NPC')) return;
     if ((await mutate(() => D.update('NPCs', sheet.id, o), '已儲存')).ok) closeSheet(true); },
   async addMem() { if (dirtyForm($('#npcForm'))) return toast('請先按「儲存」保存上方的 NPC 修改，再新增記憶', true);
     const id = sheet.id, o = collect($('#memForm'), MEM_F(), {}, 'NPCMemories', true); if (!o.EventDescription) return toast('請填寫發生了什麼', true);
     if ((await mutate(() => D.insert('NPCMemories', { ...o, NPCID: id, CreatedAt: stamp(), SourceSegmentID: player().CurrentSegmentID }), '已新增記憶')).ok) showNpc(id); },
   editRow(b) { S.fold = b.dataset.t; editRow(b.dataset.t, b.dataset.id, b.dataset.parent ? { ParentLocationID: b.dataset.parent } : {}); },
+  povStart() {
+    const L = npcsOf(), who = [...new Set(['第一人稱', '第三人稱', ...D.distinct('StorySegments', 'PovPerson')])];
+    openSheet('切換視角 (POV)', `<p class="dim mb-4">按下按鈕後，會把切換指令放進「玩家執行的動作」。AI 回傳並匯入後，視角才會真正切換。</p>
+      ${L.length ? `<label class="f"><span>從 NPC 選擇</span><select id="povPick"><option value="">（自行輸入）</option>${L.map(n => `<option value="${esc(n.Name)}">${esc(n.Name)}${n.Title ? `，${esc(n.Title)}` : ''}</option>`).join('')}</select></label>` : ''}
+      <label class="f"><span>視角目標</span><input id="povT"></label>
+      <label class="f"><span>敘事人稱</span><select id="povP">${who.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>
+      <label class="f"><span>視角目的與背景（選填，AI 會依此決定開場地點）</span><textarea id="povO" rows="3"></textarea></label>
+      <label class="f"><span>起始節拍（選填）</span><textarea id="povB" rows="2"></textarea></label>`, saveBtn('povEnter', '加入切換指令'));
+  },
+  povEnter() {
+    const v = id => $(id).value.trim(), o = { target: v('#povT'), person: v('#povP'), objective: v('#povO'), beat: v('#povB') }; if (!o.target) return toast('請填寫視角目標', true);
+    draft.action = [povText(o), draft.action.replace(POV_RE, '').trim()].filter(Boolean).join('\n\n'); saveDraft(); closeSheet(true); render(); scrollTo(0, 0); toast('已加入切換指令，請複製 Prompt');
+  },
+  povCancel() { draft.action = draft.action.replace(POV_RE, '').trim(); saveDraft(); render(); toast('已取消切換'); },
+  povInject() { const j = S.turn.j, w = povPending(); if (!w) return; j.narrative_commands = [...arr(j.narrative_commands), w]; syncTurn(); openConfirm(true); },
+  povEdit() { const p = player(); openSheet('編輯 POV 狀態', grid(formHTML(POV_EDIT(), p, 'Players')), saveBtn('povSave'), { p }); },
+  async povSave() { const o = collect(sheet.root, POV_EDIT(), sheet.p, 'Players'); if (!Object.keys(o).length) { toast('沒有變更'); return closeSheet(true); } if ((await mutate(() => D.update('Players', S.pid, o), '已儲存 POV 狀態')).ok) closeSheet(true); },
+  async povEnd() {
+    const p = player(), ok = !!gameDT(p.AnchorGameDate), chOk = p.AnchorChapterID == null || D.one('SELECT 1 FROM Chapters WHERE ChapterID=?', [p.AnchorChapterID]), locOk = p.AnchorLocationID == null || locName(p.AnchorLocationID) != null;
+    if (!await ask(ok ? `結束「${p.CurrentPovTarget ?? ''}」的視角，主角回到 ${hm(p.AnchorGameDate)} ${p.AnchorTimeOfDay ?? ''}，${locName(p.AnchorLocationID) ?? '位置未知'}？\n\nPOV 期間寫入的劇情會保留。` : '資料庫裡沒有有效的錨點時間，無法還原。仍要結束 POV，並讓主角停留在目前的時間與地點嗎？', '結束 POV')) return;
+    const row = { IsPovMode: 0, PovTurnCount: 0, CurrentPovTarget: null, CurrentPovPerson: null, PovPacing: null, PovCurrentBeat: null, PovInterimSummary: null }; // Anchor* 欄位保留不動
+    if (ok) Object.assign(row, { CurrentGameDate: p.AnchorGameDate, CurrentTimeOfDay: p.AnchorTimeOfDay }, locOk ? { CurrentLocationID: p.AnchorLocationID } : {}, chOk && p.AnchorChapterID != null ? { CurrentChapterID: p.AnchorChapterID } : {});
+    await mutate(() => D.update('Players', S.pid, row), ok ? '已回到主角視角' : '已結束 POV');
+  },
+  pickImg() { const f = $('#imgPick'); f.value = ''; f.click(); },
+  async clearImg() { if (!await ask(`刪除手機上的 ${IMG.meta.size} 張圖片？資料庫和電腦上的圖檔不受影響。`, '刪除圖片')) return; await IMG.clear(); S.imgNote = ''; const y = scrollY; render(); scrollTo(0, y); toast('已刪除手機上的圖片'); },
+  async zoom(b) { const z = $('#zoom'), f = b.dataset.full, src = f && IMG.meta.has(imgKey(f)) ? await IMG.url(imgKey(f)) : $('img', b)?.src; if (!src) return; z.innerHTML = `<img alt="${esc(b.getAttribute('aria-label') ?? '')}" src="${esc(src)}">`; z.onclick = () => z.close(); z.showModal(); },
   openMap() { S.mapFrom = 'tool'; S.tab = 'map'; render(); scrollTo(0, 0); }, leaveMap() { S.tab = S.mapFrom; render(); scrollTo(0, 0); },
   loc(b) { if (S.tab !== 'map') S.mapFrom = S.tab; S.loc = b.dataset.id; S.locQ = ''; S.locView = 'map'; if (b.dataset.jump || S.tab !== 'map') { S.tab = 'map'; render(); scrollTo(0, 0); } else { const y = scrollY; drawMap(); scrollTo(0, y); $('.chart').focus({ preventScroll: true }); } },
   locView(b) { S.locView = b.dataset.v; render(); },
@@ -1480,6 +1735,10 @@ const ACT = {
     const ok = await mutate(() => isNew ? D.insert(t, { ...d.d, ...o, PlayerID: S.pid, ...(t === 'Intelligence' ? { AcquiredSegmentID: player().CurrentSegmentID } : {}), CreatedAt: stamp(), UpdatedAt: stamp() }) : D.update(t, r[D.pk(t)], o), '已儲存'); if (ok.ok) closeSheet(true); },
 };
 let busy = false;
+document.addEventListener('click', e => { // 點內文切換上下列；正在選字時不動作
+  if (!e.target.closest('.story,article.seg,.sheet.read .sbody') || e.target.closest('[data-act],summary,dialog') || String(getSelection())) return;
+  if (sheet ? sheet.read : S.tab === 'story') setOff(!off);
+});
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b || b.disabled || busy) return;
   busy = true; try { await ACT[b.dataset.act](b); } catch (x) { console.error(x); toast(humanErr(x), true); } finally { busy = false; }
@@ -1496,15 +1755,21 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'filePick') importFile(t.files[0]);
+  else if (t.id === 'imgPick') importImages([...t.files]);
+  else if (t.dataset.setimg) { // 用 CSS 切換，不重畫頁面；劇情頁會停在原本那一段
+    const hh = $('header.top').offsetHeight + 20, a = S.tab === 'story' && !sheet ? $$('article.seg .story').find(x => x.getBoundingClientRect().bottom > hh) : null, y = a?.getBoundingClientRect().top;
+    SET[t.dataset.setimg] = t.checked; lsSet('trpg.settings', SET); applyDisplay(); $$(`[data-setimg=${t.dataset.setimg}]`).forEach(x => x.checked = t.checked); if (a) scrollBy(0, a.getBoundingClientRect().top - y);
+  }
   else if (t.dataset.disp) setDisp(t.dataset.disp, t.value);
   else if (t.dataset.npc) { S.skip[t.checked ? 'delete' : 'add'](t.dataset.npc); openConfirm(true); }
+  else if (t.id === 'povPick') { if (t.value) $('#povT').value = t.value; }
   else if (t.id === 'jLogNew' && t.value) { const j = S.turn.j; j.journey_logs = arr(j.journey_logs); j.journey_logs.push({ type: t.value, ...LOG_NEW[t.value] }); syncTurn(); openReview(); const d = $(`[data-dk=log${j.journey_logs.length - 1}]`); d.open = true; d.scrollIntoView({ block: 'center' }); }
-  else if (t.id === 'chapSel') { S.segChap = t.value; render(); }
+  else if (t.id === 'chapSel') { S.segChap = t.value; $('#panel').close(); render(); scrollTo(0, 0); }
   else if (t.id === 'pidSel') { S.pid = D.q('SELECT PlayerID FROM Players').find(x => String(x.PlayerID) === t.value).PlayerID; S.preview = null; S.segChap = ''; S.open = new Set(); S.loc = null; persist(S.exported).then(render); }
   else if (t.dataset.set) { SET[t.dataset.set] = t.value; lsSet('trpg.settings', SET); S.preview = null; render(); toast('已更新設定'); }
-  else if (t.value === '__custom') { const v = prompt('輸入自訂值（請與電腦版使用的文字完全一致）'); if (v?.trim()) { t.add(new Option(v.trim(), v.trim()), t.options.length - 1); t.value = v.trim(); } else t.value = t._o ?? ''; }
+  else if (t.value === '__custom') { t.value = t._o ?? ''; ask('輸入自訂值（請與電腦版使用的文字完全一致）', '使用', '').then(v => { if (v && v.trim()) { t.add(new Option(v.trim(), v.trim()), t.options.length - 1); t.value = v.trim(); } }); }
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet && !$('#panel').open) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet && !$('#panel').open && !$('#ask').open && !$('#zoom').open) closeSheet(); });
 
 /* ════════════════════════════════════════════════════════════════
    10. 啟動
@@ -1512,13 +1777,14 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet && !
 function installManifest() { // 單檔 PWA：manifest 於執行時產生（需要 http/https 網址）
   if (!/^https?:/.test(location.protocol)) return;
   const icon = $('link[rel=icon]').href, url = location.origin + location.pathname, l = document.createElement('link'); l.rel = 'manifest';
-  l.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ name: '跑團推進器', short_name: '跑團推進器', id: url, start_url: url, scope: url.replace(/[^/]*$/, ''), display: 'standalone',
+  l.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ name: '異世界模擬器', short_name: '異世界模擬器', id: url, start_url: url, scope: url.replace(/[^/]*$/, ''), display: 'standalone',
     background_color: '#131938', theme_color: '#131938', lang: 'zh-Hant', icons: [{ src: icon, sizes: '192x192', type: 'image/png' }] })); document.head.append(l);
 }
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(new Error('無法載入 ' + src)); }; document.head.append(s); });
 (async () => {
   applyDisplay(); installManifest(); render();
   new ResizeObserver(() => document.documentElement.style.setProperty('--hh', $('header.top').offsetHeight + 'px')).observe($('header.top')); // 章節標題貼齊頁首
+  await IMG.init().catch(() => {}); // 圖庫打不開時照樣能用，只是沒有圖
   try { S.pending = await IDB.get('autosave') || null; } catch { /* 無法使用 IndexedDB 時仍可匯入匯出 */ }
   if (S.pending) S.pending = { name: S.pending.name, savedAt: S.pending.savedAt, exported: S.pending.exported }; // 不常駐整份位元組
   let err; for (const base of SQLJS_CDN) { try { await loadScript(base + 'sql-wasm.js'); S.SQL = await initSqlJs({ locateFile: f => base + f }); break; } catch (e) { err = e; } }
